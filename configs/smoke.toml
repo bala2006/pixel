@@ -1,0 +1,40 @@
+# Tiny end-to-end configuration: verifies the pipeline, not model quality.
+# Pair with: python scripts/prepare.py --out-dir data/smoke --vocab-size 300
+
+experiment_id = "PX-000"
+run_id = "smoke"
+
+[model]
+vocab_size = 320
+max_seq_len = 48
+d_model = 64
+n_layers = 2
+n_heads = 4
+n_kv_heads = 2
+head_dim = 16
+ffn_hidden = 128
+param_budget = 10_000_000
+param_tolerance = 0
+
+[data]
+data_dir = "data/smoke"
+batch_size = 4
+pad_id = 0
+seed = 1234
+
+[train]
+steps = 40
+lr = 3e-3
+min_lr_ratio = 0.1
+weight_decay = 0.1
+warmup_steps = 5
+grad_clip = 1.0
+grad_accum = 2
+eval_interval = 20
+eval_batches = 4
+log_interval = 10
+checkpoint_interval = 20
+device = "auto"
+amp = false
+seed = 42
+out_dir = "runs"

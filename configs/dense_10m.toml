@@ -1,0 +1,59 @@
+# Dense control model, PX-000. 9,964,800 unique parameters (see ARCHITECTURE.md §4).
+# This is the baseline floor: no MoE, no recurrence, no working memory.
+#
+# Corpus: TinyStories V2 (GPT-4), the dataset cited in ARCHITECTURE.md §2 as
+# evidence that sub-10M models can produce coherent text. Build it with:
+#   python scripts/prepare.py --out-dir data/v1 --vocab-size 8192 \
+#       --input data/raw/TinyStoriesV2-GPT4-train.head.txt \
+#       --valid-input data/raw/TinyStoriesV2-GPT4-valid.txt --max-chars 150000000
+#
+# Sized for the RTX 4050 Laptop (6 GB): batch 32 x 512 tokens fits with room to
+# spare. Verify with: python -m pixel.evaluate --config configs/dense_10m.toml --mode benchmark
+
+experiment_id = "PX-000"
+run_id = "r02-packed"
+
+[model]
+vocab_size = 8192
+max_seq_len = 512
+d_model = 256
+n_layers = 6
+n_heads = 8
+n_kv_heads = 2
+head_dim = 32
+ffn_hidden = 2240
+rope_theta = 10000.0
+norm_eps = 1e-5
+tie_embeddings = true
+param_budget = 10_000_000
+param_tolerance = 0
+
+[data]
+data_dir = "data/v1"
+batch_size = 32
+pad_id = 0
+seed = 1234
+# Measured 2026-09-16: packing gives 100,869 tok/s vs 45,638 unpacked at the
+# same 3,345 MB peak, with token utilization 99.4% vs 39.5%.
+pack = true
+
+[train]
+# Measured on the RTX 4050: ~160 ms/optimizer-step at batch 32 x 512 packed,
+# i.e. ~102k tok/s and ~5.2 min per epoch over data/v1's 31.7M tokens.
+# Batch 48+ degrades sharply as VRAM saturates. 12,000 steps = ~6.2 epochs.
+steps = 12000
+lr = 3e-3
+min_lr_ratio = 0.1
+weight_decay = 0.1
+warmup_steps = 200
+grad_clip = 1.0
+grad_accum = 1
+eval_interval = 250
+eval_batches = 20
+log_interval = 100
+checkpoint_interval = 500
+device = "auto"
+amp = true
+amp_dtype = "bf16"
+seed = 42
+out_dir = "runs"

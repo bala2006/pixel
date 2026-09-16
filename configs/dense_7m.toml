@@ -1,0 +1,52 @@
+# PX-001a — dense control, parameter-matched to the MoE block budget.
+#
+# 7,027,968 unique parameters, all active per token. This is the control the MoE
+# arm must be compared against: same total parameters, same data, same tokens.
+# ffn_hidden = 1284 is solved from the PRD's MoE block size (821,760 params),
+# not chosen for roundness.
+#
+#   python -m pixel.train --config configs/dense_7m.toml
+
+experiment_id = "PX-001"
+run_id = "dense-7m"
+
+[model]
+vocab_size = 8192
+max_seq_len = 512
+d_model = 256
+n_layers = 6
+n_heads = 8
+n_kv_heads = 2
+head_dim = 32
+ffn_hidden = 1284
+ffn_type = "dense"
+rope_theta = 10000.0
+norm_eps = 1e-5
+tie_embeddings = true
+param_budget = 10_000_000
+param_tolerance = 0
+
+[data]
+data_dir = "data/v1"
+batch_size = 32
+pad_id = 0
+seed = 1234
+pack = true
+
+[train]
+steps = 5000
+lr = 3e-3
+min_lr_ratio = 0.1
+weight_decay = 0.1
+warmup_steps = 200
+grad_clip = 1.0
+grad_accum = 1
+eval_interval = 250
+eval_batches = 20
+log_interval = 100
+checkpoint_interval = 500
+device = "auto"
+amp = true
+amp_dtype = "bf16"
+seed = 42
+out_dir = "runs"
