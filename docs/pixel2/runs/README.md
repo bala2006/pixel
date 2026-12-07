@@ -14,7 +14,7 @@ Start here for the reproducible research history. Each Kaggle version is a disti
 | [test3-v2](test3-v2/README.md) | Weight compression | CANCELLED | Observed cancellation |
 | [test3-v3](test3-v3/README.md) | Weight compression | COMPLETE / FIDELITY POOR | All 12 cases + logs + plots |
 | [test4-v2](test4-v2/README.md) | Full depth | FAILED | Full log + error trace |
-| [test4-v3](test4-v3/README.md) | Full depth | RUNNING | Cache recovery + sequence distillation; results pending |
+| [test4-v3](test4-v3/README.md) | Full depth | PASSED | All 40 updates + logs + plots |
 
 ## Verified results
 
@@ -25,6 +25,10 @@ Start here for the reproducible research history. Each Kaggle version is a disti
 ![Test 3 prediction agreement](test3-v3/agreement.svg)
 
 ![Test 3 KL divergence](test3-v3/kl.svg)
+
+![Test 4 text loss](test4-v3/text-loss.svg)
+
+![Test 4 vision loss](test4-v3/vision-loss.svg)
 
 ## How to read these results
 
