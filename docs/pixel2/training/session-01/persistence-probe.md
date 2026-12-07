@@ -19,3 +19,12 @@ The optimization sweep's short cached run favors the original optimized PyTorch 
 Use the inherited initialization only as a candidate, not a validated default: Tests 12–14 show substantially lower coarse KL/CE but 1.04% initial teacher argmax agreement versus 32.81% for random on a very small split. A new disjoint held-out full-vocabulary comparison must diagnose this before authorization.
 
 The dedicated private checkpoint dataset is ready for a real production-pipeline checkpoint. Still required: publish a complete checkpoint, verify a subsequent Kaggle dataset version and its privacy, retrieve it from a separate notebook, validate hashes and restore model/optimizer/scheduler/scaler/RNG/data position, perform additional updates, test corrupt/interrupted generations, and retain two verified generations. Until these pass alongside exact-path data, quality, stability, and source-bound gate checks, the eight-hour run stays fail-closed.
+
+
+## Follow-up: production smoke submission blocked
+
+At 2026-12-07 20:24 UTC, Kaggle reports 5,629.605 seconds used, zero reserved, and 108,000 seconds available until the 2026-12-12 refresh. The listed prior Pixel 2 runs (Test 8, Tests 9–14, Optimization Sweep, and Test 7/6) report `COMPLETE`. The latest stream-readiness notebook version is saved but its session status and output log are empty. No notebook is confirmed running.
+
+Before smoke submission, source review found that the worker deleted the update loss tensor before reading it for metrics. Fixed by caching scalar loss and gradient values before deletion in commit `827487fca044a6dab27c43e7ae737c1dcf4c631a`. The exact dual-T4 production smoke was then submitted through Kaggle MCP and rejected before launch with `Maximum batch GPU session count of 2 reached`. The saved readiness notebook therefore has no new smoke output. No fallback or unrelated notebook was started.
+
+Dataset `sekhar826/pixel-2-session1-checkpoints` remains private, version 1 Ready, 96 bytes, README only. Checkpoint publication, independent download/restore, production smoke, and eight-hour authorization remain pending. Retry only the exact production smoke after Kaggle's session cap permits it.
