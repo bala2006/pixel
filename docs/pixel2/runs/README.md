@@ -13,7 +13,7 @@ Start here for the reproducible research history. Each Kaggle version is a disti
 | [test4-v1](test4-v1/README.md) | Full depth | CANCELLED | Observed cancellation + exact source |
 | [test3-v2](test3-v2/README.md) | Weight compression | CANCELLED | Observed cancellation |
 | [test3-v3](test3-v3/README.md) | Weight compression | COMPLETE / FIDELITY POOR | All 12 cases + logs + plots |
-| [test4-v2](test4-v2/README.md) | Full depth | RUNNING | Latest status; analysis pending |
+| [test4-v2](test4-v2/README.md) | Full depth | FAILED | Full log + error trace |
 
 ## Verified results
 
