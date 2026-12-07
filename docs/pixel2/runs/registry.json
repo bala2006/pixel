@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "smoke-v1",
+      "experiment": "Smoke test",
+      "version": 1,
+      "status": "FAILED",
+      "evidence": "Historical handoff only",
+      "metrics": "Failure and lessons",
+      "notes": "Non-finite gradient at update 7; full original logs unavailable. See historical record."
+    },
+    {
+      "id": "smoke-v2",
+      "experiment": "Smoke test",
+      "version": 2,
+      "status": "FAILED",
+      "evidence": "Historical handoff + exact source",
+      "metrics": "Failure and lessons",
+      "notes": "Unsupported PyTorch Tensor.maximum_ operation; source preserved."
+    },
+    {
+      "id": "smoke-v3",
+      "experiment": "Smoke test",
+      "version": 3,
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation + exact source",
+      "metrics": "No execution results",
+      "notes": "Queued session cancelled; version 4 used same source."
+    },
+    {
+      "id": "smoke-v4",
+      "experiment": "Smoke test",
+      "version": 4,
+      "status": "PASSED",
+      "evidence": "Full log + structured results + CSV",
+      "metrics": "200 updates",
+      "notes": "All optimizer attempts succeeded; in-process restore passed."
+    },
+    {
+      "id": "test2-v1",
+      "experiment": "Throughput",
+      "version": 1,
+      "status": "PASSED",
+      "evidence": "Full log + structured results + CSV",
+      "metrics": "8 configurations",
+      "notes": "Sorted dispatch batch 8: 9471.01 token occurrences/s."
+    },
+    {
+      "id": "test3-v1",
+      "experiment": "Weight compression",
+      "version": 1,
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation + exact source",
+      "metrics": "No execution results",
+      "notes": "Cancelled while queued."
+    },
+    {
+      "id": "test4-v1",
+      "experiment": "Full depth",
+      "version": 1,
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation + exact source",
+      "metrics": "No execution results",
+      "notes": "Cancelled while queued; do not restart until user explicitly requests."
+    },
+    {
+      "id": "test3-v2",
+      "experiment": "Weight compression",
+      "version": 2,
+      "status": "SUBMITTED",
+      "evidence": "Exact source + submission",
+      "metrics": "Awaiting metrics",
+      "notes": "Only experiment relaunched; 600s limit. API status may be empty."
+    }
+  ]
+}
