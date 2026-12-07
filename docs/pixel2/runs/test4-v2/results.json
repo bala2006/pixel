@@ -1,0 +1,65 @@
+{
+  "status": "ERROR",
+  "stages": [
+    {
+      "stage": "hardware",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpus": [
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        },
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "overflow_scan_preflight",
+      "status": "passed"
+    },
+    {
+      "stage": "teacher_350M",
+      "parameters": 354483968,
+      "seconds": 15.15,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_230M",
+      "parameters": 229693184,
+      "seconds": 4.77,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_cache",
+      "tokens": 1536,
+      "top_k": 32,
+      "temperature": 2,
+      "teacher_weights": [
+        0.8,
+        0.2
+      ],
+      "note": "Small authored examples only; not a training corpus"
+    }
+  ],
+  "error": "AssertionError: Vision vocabulary mapping differs",
+  "failure_elapsed_s": 473.669432917,
+  "not_reached": [
+    "vision teacher forward",
+    "12-layer DDP training",
+    "fresh-process checkpoint recovery"
+  ],
+  "limitations": "Strict exact token-to-ID check failed; actual differing tokens and IDs have not been measured. No full-depth model performance conclusions."
+}
