@@ -28,3 +28,10 @@ At 2026-12-07 20:24 UTC, Kaggle reports 5,629.605 seconds used, zero reserved, a
 Before smoke submission, source review found that the worker deleted the update loss tensor before reading it for metrics. Fixed by caching scalar loss and gradient values before deletion in commit `827487fca044a6dab27c43e7ae737c1dcf4c631a`. The exact dual-T4 production smoke was then submitted through Kaggle MCP and rejected before launch with `Maximum batch GPU session count of 2 reached`. The saved readiness notebook therefore has no new smoke output. No fallback or unrelated notebook was started.
 
 Dataset `sekhar826/pixel-2-session1-checkpoints` remains private, version 1 Ready, 96 bytes, README only. Checkpoint publication, independent download/restore, production smoke, and eight-hour authorization remain pending. Retry only the exact production smoke after Kaggle's session cap permits it.
+
+
+## Exact smoke notebook preparation
+
+The initial attempt to QuickSave raw script text as a notebook became version 6 and failed Kaggle's nbconvert step because the source was not notebook JSON. This consumed no GPU quota. Re-encoded the same exact production smoke as valid nbformat 4 notebook JSON and QuickSaved version 7; Kaggle reports version 7 `COMPLETE`, with no cell execution and no quota change. The notebook pins source revision `827487fca044a6dab27c43e7ae737c1dcf4c631a`, the inherited Tests 9–14 output, dual T4, the exact production worker, three optimizer steps, and test-mode private checkpoint publication.
+
+Two subsequent SaveAndRunAll submissions of this exact notebook were rejected before launch with `Maximum batch GPU session count of 2 reached`. Kaggle quota remains 5,629.605/108,000 seconds used and 0 reserved. No current Pixel 2 job is confirmed running; version 7 is prepared but has not executed. Do not start an interactive idle session or unrelated job. Resume with SaveAndRunAll once Kaggle accepts a GPU batch session.
