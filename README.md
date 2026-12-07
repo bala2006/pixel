@@ -7,6 +7,10 @@ Research toward a compact nested multimodal language model for Android and local
 - Sorted expert dispatch with canonical aggregation validated on Test 5 inputs.
 - Miniature vision encoder only; final vision, long context, mobile runtime and full teacher transfer remain research.
 
+## Integration branch
+
+**`pixel-2-research-plan` is the canonical integration branch for all Pixel 2 models.** Create feature branches from it and open PRs back into it. Do not merge Pixel 2 work into `master`. See [contribution policy](docs/pixel2/CONTRIBUTING.md) and [research handoff](docs/pixel2/HANDOFF.md).
+
 ## Repository
 
 ```
@@ -17,4 +21,4 @@ docs/pixel2/         research plans and chronological terminal results
 src/pixel/           legacy Pixel 1 implementation
 ```
 
-Install with `pip install -e ".[dev]"`. See [research results](docs/pixel2/runs/README.md) and [training plan](docs/pixel2/training.md). Test 5 reached 3496.65 training token occurrences/s on dual T4, not mobile decoding. Test 6 supports weighted SVD plus recovery as a candidate, not validated student initialization. Production training is gated on real data, exact code, throughput and checkpoint recovery. [Pixel 1 archive](docs/legacy/pixel1-README.md).
+Install with `pip install -e ".[dev]"`. See [research results](docs/pixel2/runs/README.md) and [training plan](docs/pixel2/training.md). Test 7 reached 6236.69 training token occurrences/s on dual T4 with a repeated text cache, not mobile decoding or sustained production throughput. Test 6 supports weighted SVD plus recovery as a candidate, not validated student initialization. Production training is gated on real data, exact code, throughput and checkpoint recovery. [Pixel 1 archive](docs/legacy/pixel1-README.md).
