@@ -4,7 +4,7 @@ ROOT=Path(os.environ.get('PIXEL_RUN_DIR','/kaggle/working'))
 ROOT.mkdir(exist_ok=True)
 START=time.monotonic()
 REPORT=ROOT/'pilot-report.json'
-report={'version':3,'status':'starting','stages':{},'scope':'text-only reduced-depth prototype; not final Pixel or a quality benchmark'}
+report={'version':3,'status':'starting','stages':{},'scope':'12-layer GQA text throughput sweep; not final Pixel or a quality benchmark'}
 def update(stage, **kw):
     report['stages'][stage]=kw
     report['elapsed_seconds']=round(time.monotonic()-START,2)
