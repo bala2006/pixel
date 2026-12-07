@@ -99,6 +99,14 @@
       "evidence": "Full logs, 256 updates, eight cases and chart",
       "metrics": "Best held-out agreement 40%; KL 1.212679",
       "notes": "Weighted SVD preferred over random, frozen teacher backbone only."
+    },
+    {
+      "id": "test7-v2",
+      "version": 2,
+      "experiment": "Training optimization",
+      "status": "PASSED",
+      "metrics": "6236.69 tok/s, 9.06 GiB, 81 updates",
+      "evidence": "Full logs and nine cases"
     }
   ]
 }
