@@ -1,0 +1,685 @@
+{
+  "status": "ERROR",
+  "version": 4,
+  "provenance": "Exact numerical events transcribed from previously retrieved V4 Kaggle logs. Historical version lookup by label 4 failed after V5 submission; full raw logs not recovered.",
+  "stages": [
+    {
+      "stage": "hardware",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpus": [
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        },
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "overflow_scan_preflight",
+      "status": "passed"
+    },
+    {
+      "stage": "teacher_350M",
+      "parameters": 354483968,
+      "seconds": 15.66,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_230M",
+      "parameters": 229693184,
+      "seconds": 5.12,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_cache",
+      "tokens": 1536,
+      "top_k": 32,
+      "temperature": 2,
+      "teacher_weights": [
+        0.8,
+        0.2
+      ]
+    },
+    {
+      "stage": "dispatch_equivalence",
+      "rank": 0,
+      "amp": false,
+      "max_abs_difference": 0.0000013113021850585938,
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "logits_pass": true,
+      "layers": [
+        {
+          "branch": "flash",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 5.960464477539063e-8
+        },
+        {
+          "branch": "pro",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 2.60770320892334e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 2.980232238769531e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 3.5762786865234375e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.3213367462158203e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.172325134277344e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.470348358154297e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.470348358154297e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.6938657760620117e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 5.364418029785156e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.991888999938965e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 5.066394805908203e-7
+        }
+      ]
+    },
+    {
+      "stage": "dispatch_equivalence",
+      "rank": 1,
+      "amp": false,
+      "max_abs_difference": 0.0000013113021850585938,
+      "atol": 0.0001,
+      "rtol": 0.0001,
+      "logits_pass": true,
+      "layers": [
+        {
+          "branch": "flash",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 5.960464477539063e-8
+        },
+        {
+          "branch": "pro",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 2.60770320892334e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 2.980232238769531e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 3.5762786865234375e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.3213367462158203e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.172325134277344e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.470348358154297e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.470348358154297e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.6938657760620117e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 5.364418029785156e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 4.991888999938965e-7
+        },
+        {
+          "branch": "pro",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 5.066394805908203e-7
+        }
+      ]
+    },
+    {
+      "stage": "dispatch_equivalence",
+      "rank": 0,
+      "amp": true,
+      "max_abs_difference": 0.034510187804698944,
+      "atol": 0.02,
+      "rtol": 0.02,
+      "logits_pass": false,
+      "layers": [
+        {
+          "branch": "flash",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.00006103515625
+        },
+        {
+          "branch": "pro",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.000244140625
+        },
+        {
+          "branch": "pro",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.00048828125
+        },
+        {
+          "branch": "pro",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.000518798828125
+        },
+        {
+          "branch": "pro",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.000732421875
+        },
+        {
+          "branch": "pro",
+          "layer": 5,
+          "routing_agreement": 0.99609375,
+          "dispatch_max_abs": 0.0009765625
+        },
+        {
+          "branch": "pro",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.00079345703125
+        },
+        {
+          "branch": "pro",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.0009765625
+        },
+        {
+          "branch": "pro",
+          "layer": 8,
+          "routing_agreement": 0.998046875,
+          "dispatch_max_abs": 0.049163818359375
+        },
+        {
+          "branch": "pro",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.011749267578125
+        },
+        {
+          "branch": "pro",
+          "layer": 10,
+          "routing_agreement": 0.998046875,
+          "dispatch_max_abs": 0.0398406982421875
+        },
+        {
+          "branch": "pro",
+          "layer": 11,
+          "routing_agreement": 0.99609375,
+          "dispatch_max_abs": 0.0688323974609375
+        }
+      ]
+    },
+    {
+      "stage": "dispatch_equivalence",
+      "rank": 1,
+      "amp": true,
+      "max_abs_difference": 0.034510187804698944,
+      "atol": 0.02,
+      "rtol": 0.02,
+      "logits_pass": false,
+      "layers": [
+        {
+          "branch": "flash",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.00006103515625
+        },
+        {
+          "branch": "pro",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.000244140625
+        },
+        {
+          "branch": "pro",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.00048828125
+        },
+        {
+          "branch": "pro",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.000518798828125
+        },
+        {
+          "branch": "pro",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.000732421875
+        },
+        {
+          "branch": "pro",
+          "layer": 5,
+          "routing_agreement": 0.99609375,
+          "dispatch_max_abs": 0.0009765625
+        },
+        {
+          "branch": "pro",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.00079345703125
+        },
+        {
+          "branch": "pro",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.0009765625
+        },
+        {
+          "branch": "pro",
+          "layer": 8,
+          "routing_agreement": 0.998046875,
+          "dispatch_max_abs": 0.049163818359375
+        },
+        {
+          "branch": "pro",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0.011749267578125
+        },
+        {
+          "branch": "pro",
+          "layer": 10,
+          "routing_agreement": 0.998046875,
+          "dispatch_max_abs": 0.0398406982421875
+        },
+        {
+          "branch": "pro",
+          "layer": 11,
+          "routing_agreement": 0.99609375,
+          "dispatch_max_abs": 0.0688323974609375
+        }
+      ]
+    }
+  ],
+  "error": "AssertionError: End-to-end output equivalence failed on both ranks",
+  "output_files": [
+    "pilot-report.json",
+    "pilot_worker.py",
+    "teacher-cache.pt"
+  ],
+  "benchmark_cases": 0
+}
