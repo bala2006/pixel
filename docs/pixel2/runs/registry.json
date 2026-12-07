@@ -167,10 +167,19 @@
       "id": "test5-standalone-v4",
       "experiment": "Full-depth throughput",
       "version": 4,
-      "status": "RUNNING",
-      "evidence": "Kaggle RUNNING response",
-      "metrics": "8 cases planned; FP32/AMP/gradient preflight",
-      "notes": "V3 cancellation confirmed. V4 uses identical corrected V2 source; dual T4, 600s cap. No results yet."
+      "status": "FAILED",
+      "evidence": "Exact captured diagnostics; historical raw logs unavailable",
+      "metrics": "FP32 pass; FP16 max difference 0.03451; zero timed cases",
+      "notes": "Pro top-2 routing divergence; V5 unifies slot reduction."
+    },
+    {
+      "id": "test5-standalone-v5",
+      "experiment": "Full-depth throughput",
+      "version": 5,
+      "status": "SUBMITTED",
+      "evidence": "Corrected source and Kaggle submission",
+      "metrics": "8 cases planned; strict routing/output/gradient checks",
+      "notes": "Common canonical FP32 slot reduction for both dispatch paths; actual correction not yet validated."
     }
   ]
 }

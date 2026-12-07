@@ -1,0 +1,34 @@
+{
+  "id": "test5-standalone-v6",
+  "version": 6,
+  "status": "COMPLETE",
+  "metadata": {
+    "id": 150311865,
+    "ref": "sekhar826/pixel-2-test5-full-depth-throughput",
+    "title": "Pixel 2 Test5 Full Depth Throughput",
+    "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "slug": "pixel-2-test5-full-depth-throughput",
+    "last_run_time": "2026-12-04T17:45:21.716755700Z",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "category_ids": [
+      "gpu"
+    ],
+    "enable_tpu": false,
+    "current_version_number": 6,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "source_snapshot": "../../../../experiments/pixel2/test5-full-depth-throughput-v3.py",
+  "output_files": [
+    "benchmark-results.json",
+    "ddp-result.json",
+    "pilot-report.json",
+    "pilot_worker.py",
+    "teacher-cache.pt"
+  ],
+  "last_log_seconds": 148.637288795
+}

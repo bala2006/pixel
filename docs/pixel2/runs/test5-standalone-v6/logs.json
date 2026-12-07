@@ -1,0 +1,202 @@
+[
+  {
+    "stream_name": "stdout",
+    "time": 10.043548285,
+    "data": "{\"stage\": \"hardware\", \"torch\": \"2.11.0+cu130\", \"cuda\": \"13.0\", \"gpus\": [{\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}, {\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}]}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 10.347176028,
+    "data": "{\"stage\": \"overflow_scan_preflight\", \"status\": \"passed\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 34.163283488,
+    "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 37.645954473,
+    "data": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 49.00515999,
+    "data": "\rLoading weights:   0%|          | 0/148 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00<00:28,  5.08it/s]\rLoading weights:  76%|███████▌  | 112/148 [00:00<00:00, 469.48it/s]\rLoading weights: 100%|██████████| 148/148 [00:00<00:00, 414.42it/s]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 49.918221251,
+    "data": "[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 55.252429983,
+    "data": "{\"stage\": \"teacher_350M\", \"parameters\": 354483968, \"seconds\": 17.82, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 59.922885694,
+    "data": "\rLoading weights:   0%|          | 0/132 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/132 [00:00<00:27,  4.81it/s]\rLoading weights: 100%|██████████| 132/132 [00:00<00:00, 525.56it/s]\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 60.869971513,
+    "data": "{\"stage\": \"teacher_230M\", \"parameters\": 229693184, \"seconds\": 5.33, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 61.336836279,
+    "data": "{\"stage\": \"teacher_cache\", \"tokens\": 1536, \"top_k\": 32, \"temperature\": 2, \"teacher_weights\": [0.8, 0.2], \"note\": \"Small authored examples only; not a training corpus\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.219351232,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.219380791,
+    "data": "*****************************************\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.219387048,
+    "data": "Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.219399184,
+    "data": "*****************************************\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 68.370330161,
+    "data": "{\"stage\": \"dispatch_equivalence\", \"rank\": 1, \"amp\": false, \"max_abs_difference\": 0.0, \"atol\": 0.0001, \"rtol\": 0.0001, \"logits_pass\": true, \"layers\": [{\"branch\": \"flash\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}]}{\"stage\": \"dispatch_equivalence\", \"rank\": 0, \"amp\": false, \"max_abs_difference\": 0.0, \"atol\": 0.0001, \"rtol\": 0.0001, \"logits_pass\": true, \"layers\": [{\"branch\": \"flash\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}]}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 68.370436055,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 69.15081152,
+    "data": "{\"stage\": \"dispatch_equivalence\", \"rank\": 0, \"amp\": true, \"max_abs_difference\": 0.0, \"atol\": 0.02, \"rtol\": 0.02, \"logits_pass\": true, \"layers\": [{\"branch\": \"flash\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}]}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 69.154241083,
+    "data": "{\"stage\": \"dispatch_equivalence\", \"rank\": 1, \"amp\": true, \"max_abs_difference\": 0.0, \"atol\": 0.02, \"rtol\": 0.02, \"logits_pass\": true, \"layers\": [{\"branch\": \"flash\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}]}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 73.211150456,
+    "data": "{\"stage\": \"dispatch_gradient_equivalence\", \"rank\": 0, \"same_gradient_keys\": true, \"max_abs_difference\": 0.0, \"failed_parameters\": [], \"rtol\": 0.01, \"atol\": 0.0001}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 73.306804981,
+    "data": "{\"stage\": \"dispatch_gradient_equivalence\", \"rank\": 1, \"same_gradient_keys\": true, \"max_abs_difference\": 0.0, \"failed_parameters\": [], \"rtol\": 0.01, \"atol\": 0.0001}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 73.355464355,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 73.3555,
+    "data": "  return func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 73.357977777,
+    "data": "[rank0]:[W1207 17:43:23.708596920 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 79.480793475,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 79.480839126,
+    "data": "  return func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 83.179653429,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 1, \"timed_updates\": 6, \"tokens_per_second\": 415.61866811346715, \"peak_allocated_gib\": 3.096095085144043, \"last_loss_rank0\": 7.645446300506592, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.9290838241577148, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 90.077986588,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 1, \"timed_updates\": 6, \"tokens_per_second\": 456.2041685871527, \"peak_allocated_gib\": 3.0960960388183594, \"last_loss_rank0\": 7.645446300506592, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.9290838241577148, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 97.971380661,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 2, \"timed_updates\": 6, \"tokens_per_second\": 820.0043828088352, \"peak_allocated_gib\": 3.383307933807373, \"last_loss_rank0\": 6.36575174331665, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.6813193559646606, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 104.863192653,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 2, \"timed_updates\": 6, \"tokens_per_second\": 928.3231710291224, \"peak_allocated_gib\": 3.3839640617370605, \"last_loss_rank0\": 6.36575174331665, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.6813193559646606, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 113.169492808,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 4, \"timed_updates\": 6, \"tokens_per_second\": 1585.591897656001, \"peak_allocated_gib\": 4.049652576446533, \"last_loss_rank0\": 7.026811599731445, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4944363832473755, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 120.156944743,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 4, \"timed_updates\": 6, \"tokens_per_second\": 1836.9758012771963, \"peak_allocated_gib\": 4.0507731437683105, \"last_loss_rank0\": 7.026811599731445, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4944363832473755, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 128.962290443,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 8, \"timed_updates\": 6, \"tokens_per_second\": 3023.532551972421, \"peak_allocated_gib\": 5.393330097198486, \"last_loss_rank0\": 6.72926139831543, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4433653354644775, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 136.390580703,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 8, \"timed_updates\": 6, \"tokens_per_second\": 3496.6479043460736, \"peak_allocated_gib\": 5.39877462387085, \"last_loss_rank0\": 6.72926139831543, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4433653354644775, \"parameters\": 162181760, \"sequence_length\": 128}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 142.801725891,
+    "data": "{\"stage\": \"ddp\", \"status\": \"passed\", \"cases\": [{\"dispatch\": \"reference\", \"microbatch\": 1, \"timed_updates\": 6, \"tokens_per_second\": 415.61866811346715, \"peak_allocated_gib\": 3.096095085144043, \"last_loss_rank0\": 7.645446300506592, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.9290838241577148, \"parameters\": 162181760, \"sequence_length\": 128}, {\"dispatch\": \"sorted\", \"microbatch\": 1, \"timed_updates\": 6, \"tokens_per_second\": 456.2041685871527, \"peak_allocated_gib\": 3.0960960388183594, \"last_loss_rank0\": 7.645446300506592, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.9290838241577148, \"parameters\": 162181760, \"sequence_length\": 128}, {\"dispatch\": \"reference\", \"microbatch\": 2, \"timed_updates\": 6, \"tokens_per_second\": 820.0043828088352, \"peak_allocated_gib\": 3.383307933807373, \"last_loss_rank0\": 6.36575174331665, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.6813193559646606, \"parameters\": 162181760, \"sequence_length\": 128}, {\"dispatch\": \"sorted\", \"microbatch\": 2, \"timed_updates\": 6, \"tokens_per_second\": 928.3231710291224, \"peak_allocated_gib\": 3.3839640617370605, \"last_loss_rank0\": 6.36575174331665, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.6813193559646606, \"parameters\": 162181760, \"sequence_length\": 128}, {\"dispatch\": \"reference\", \"microbatch\": 4, \"timed_updates\": 6, \"tokens_per_second\": 1585.591897656001, \"peak_allocated_gib\": 4.049652576446533, \"last_loss_rank0\": 7.026811599731445, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4944363832473755, \"parameters\": 162181760, \"sequence_length\": 128}, {\"dispatch\": \"sorted\", \"microbatch\": 4, \"timed_updates\": 6, \"tokens_per_second\": 1836.9758012771963, \"peak_allocated_gib\": 4.0507731437683105, \"last_loss_rank0\": 7.026811599731445, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4944363832473755, \"parameters\": 162181760, \"sequence_length\": 128}, {\"dispatch\": \"reference\", \"microbatch\": 8, \"timed_updates\": 6, \"tokens_per_second\": 3023.532551972421, \"peak_allocated_gib\": 5.393330097198486, \"last_loss_rank0\": 6.72926139831543, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4433653354644775, \"parameters\": 162181760, \"sequence_length\": 128}, {\"dispatch\": \"sorted\", \"microbatch\": 8, \"timed_updates\": 6, \"tokens_per_second\": 3496.6479043460736, \"peak_allocated_gib\": 5.39877462387085, \"last_loss_rank0\": 6.72926139831543, \"amp_scale\": 128.0, \"last_grad_norm_rank0\": 1.4433653354644775, \"parameters\": 162181760, \"sequence_length\": 128}], \"initial_output_max_abs_difference\": 0.0, \"diagnostics_rank0\": [{\"stage\": \"dispatch_equivalence\", \"rank\": 0, \"amp\": false, \"max_abs_difference\": 0.0, \"atol\": 0.0001, \"rtol\": 0.0001, \"logits_pass\": true, \"layers\": [{\"branch\": \"flash\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}]}, {\"stage\": \"dispatch_equivalence\", \"rank\": 0, \"amp\": true, \"max_abs_difference\": 0.0, \"atol\": 0.02, \"rtol\": 0.02, \"logits_pass\": true, \"layers\": [{\"branch\": \"flash\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"flash\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 0, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 1, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 2, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 3, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 4, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 5, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 6, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 7, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 8, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 9, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 10, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}, {\"branch\": \"pro\", \"layer\": 11, \"routing_agreement\": 1.0, \"dispatch_max_abs\": 0.0}]}], \"gradient_diagnostic_rank0\": {\"stage\": \"dispatch_gradient_equivalence\", \"rank\": 0, \"same_gradient_keys\": true, \"max_abs_difference\": 0.0, \"failed_parameters\": [], \"rtol\": 0.01, \"atol\": 0.0001}, \"scope\": \"12-layer GQA nested model with unused prototype vision encoder; text-only cached benchmark; no quality conclusions\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 146.525038121,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 146.525078444,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 146.768942773,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 146.768969898,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 147.61011454,
+    "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 148.637288795,
+    "data": "[NbConvertApp] Writing 319346 bytes to __results__.html\n"
+  }
+]
