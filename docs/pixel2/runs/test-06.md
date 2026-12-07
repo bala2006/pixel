@@ -4,7 +4,7 @@ Only completed and failed executions appear here, in version order.
 
 ## Notebook V5 — execution passed; partial functional recovery
 
-[Exact source](../experiments/test6-functional-compression.py) · [Metadata](test6-standalone-v5/metadata.json) · [Raw logs](test6-standalone-v5/logs.json) · [Full results](test6-standalone-v5/results.json) · [Eight cases](test6-standalone-v5/metrics.csv) · [256 updates](test6-standalone-v5/updates.csv)
+[Exact source](../../../experiments/pixel2/test6-functional-compression.py) · [Metadata](test6-standalone-v5/metadata.json) · [Raw logs](test6-standalone-v5/logs.json) · [Full results](test6-standalone-v5/results.json) · [Eight cases](test6-standalone-v5/metrics.csv) · [256 updates](test6-standalone-v5/updates.csv)
 
 ![Final KL](test6-standalone-v5/kl.svg)
 

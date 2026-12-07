@@ -20,15 +20,6 @@
       "notes": "Unsupported PyTorch Tensor.maximum_ operation; source preserved."
     },
     {
-      "id": "smoke-v3",
-      "experiment": "Smoke test",
-      "version": 3,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation + exact source",
-      "metrics": "No execution results",
-      "notes": "Queued session cancelled; version 4 used same source."
-    },
-    {
       "id": "smoke-v4",
       "experiment": "Smoke test",
       "version": 4,
@@ -45,33 +36,6 @@
       "evidence": "Full log + structured results + CSV",
       "metrics": "8 configurations",
       "notes": "Sorted dispatch batch 8: 9471.01 token occurrences/s."
-    },
-    {
-      "id": "test3-v1",
-      "experiment": "Weight compression",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation + exact source",
-      "metrics": "No execution results",
-      "notes": "Cancelled while queued."
-    },
-    {
-      "id": "test4-v1",
-      "experiment": "Full depth",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation + exact source",
-      "metrics": "No execution results",
-      "notes": "Cancelled while queued; do not restart until user explicitly requests."
-    },
-    {
-      "id": "test3-v2",
-      "experiment": "Weight compression",
-      "version": 2,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation",
-      "metrics": "No verified execution results",
-      "notes": "User cancelled queued run; cancellation acknowledged before V3 restart."
     },
     {
       "id": "test3-v3",
@@ -101,33 +65,6 @@
       "notes": "Sequence-level vision distillation passed; cache mount unavailable, regenerated text targets; prototype only. Step-20 checkpoint persisted."
     },
     {
-      "id": "test5-v1",
-      "experiment": "Full-depth throughput",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "User cancellation acknowledged by Kaggle",
-      "metrics": "No verified results",
-      "notes": "Cancelled before fresh standalone Test 5 submission."
-    },
-    {
-      "id": "test6-v1",
-      "experiment": "Functional compression recovery",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "User cancellation acknowledged by Kaggle",
-      "metrics": "No verified results",
-      "notes": "Cancelled before fresh standalone Test 5 submission."
-    },
-    {
-      "id": "test6-standalone-v1",
-      "experiment": "Functional compression recovery",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "User cancellation acknowledged by Kaggle",
-      "metrics": "No verified results",
-      "notes": "Cancelled before fresh standalone Test 5 submission."
-    },
-    {
       "id": "test5-standalone-v1",
       "experiment": "Full-depth throughput",
       "version": 1,
@@ -135,33 +72,6 @@
       "evidence": "Logs, metadata, error",
       "metrics": "No timed cases",
       "notes": "Both ranks failed initial output equivalence check; actual discrepancy not logged."
-    },
-    {
-      "id": "test6-standalone-v2",
-      "experiment": "Functional compression recovery",
-      "version": 2,
-      "status": "SUBMITTED",
-      "evidence": "Fresh standalone submission",
-      "metrics": "8 cases and 256 planned updates",
-      "notes": "Same source as standalone V1; dual T4, 600-second cap; user requested fresh restart."
-    },
-    {
-      "id": "test5-standalone-v2",
-      "experiment": "Full-depth throughput",
-      "version": 2,
-      "status": "CANCELLED",
-      "evidence": "Kaggle cancellation acknowledged; empty logs",
-      "metrics": "No verified results",
-      "notes": "Cancelled before V3 fresh submission; source unchanged."
-    },
-    {
-      "id": "test5-standalone-v3",
-      "experiment": "Full-depth throughput",
-      "version": 3,
-      "status": "CANCELLED",
-      "evidence": "Kaggle cancellation acknowledged",
-      "metrics": "No verified results",
-      "notes": "Cancelled before V4 fresh submission; source unchanged."
     },
     {
       "id": "test5-standalone-v4",
@@ -173,13 +83,22 @@
       "notes": "Pro top-2 routing divergence; V5 unifies slot reduction."
     },
     {
-      "id": "test5-standalone-v5",
+      "id": "test5-standalone-v6",
       "experiment": "Full-depth throughput",
+      "version": 6,
+      "status": "PASSED",
+      "evidence": "Full logs, eight cases, diagnostics and chart",
+      "metrics": "3496.65 tok/s; zero output and FP32 gradient differences",
+      "notes": "Sorted dispatch preferred candidate, matched canonical aggregation."
+    },
+    {
+      "id": "test6-standalone-v5",
+      "experiment": "Functional compression recovery",
       "version": 5,
-      "status": "SUBMITTED",
-      "evidence": "Corrected source and Kaggle submission",
-      "metrics": "8 cases planned; strict routing/output/gradient checks",
-      "notes": "Common canonical FP32 slot reduction for both dispatch paths; actual correction not yet validated."
+      "status": "COMPLETE / PARTIAL FIDELITY",
+      "evidence": "Full logs, 256 updates, eight cases and chart",
+      "metrics": "Best held-out agreement 40%; KL 1.212679",
+      "notes": "Weighted SVD preferred over random, frozen teacher backbone only."
     }
   ]
 }
