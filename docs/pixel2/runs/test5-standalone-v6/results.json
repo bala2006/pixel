@@ -1,0 +1,809 @@
+{
+  "stages": [
+    {
+      "stage": "hardware",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpus": [
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        },
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "overflow_scan_preflight",
+      "status": "passed"
+    },
+    {
+      "stage": "teacher_350M",
+      "parameters": 354483968,
+      "seconds": 17.82,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_230M",
+      "parameters": 229693184,
+      "seconds": 5.33,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_cache",
+      "tokens": 1536,
+      "top_k": 32,
+      "temperature": 2,
+      "teacher_weights": [
+        0.8,
+        0.2
+      ],
+      "note": "Small authored examples only; not a training corpus"
+    },
+    {
+      "stage": "dispatch_equivalence",
+      "rank": 0,
+      "amp": true,
+      "max_abs_difference": 0,
+      "atol": 0.02,
+      "rtol": 0.02,
+      "logits_pass": true,
+      "layers": [
+        {
+          "branch": "flash",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        }
+      ]
+    },
+    {
+      "stage": "dispatch_equivalence",
+      "rank": 1,
+      "amp": true,
+      "max_abs_difference": 0,
+      "atol": 0.02,
+      "rtol": 0.02,
+      "logits_pass": true,
+      "layers": [
+        {
+          "branch": "flash",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "flash",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 0,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 1,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 2,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 3,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 4,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 5,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 6,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 7,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 8,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 9,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 10,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        },
+        {
+          "branch": "pro",
+          "layer": 11,
+          "routing_agreement": 1,
+          "dispatch_max_abs": 0
+        }
+      ]
+    },
+    {
+      "stage": "dispatch_gradient_equivalence",
+      "rank": 0,
+      "same_gradient_keys": true,
+      "max_abs_difference": 0,
+      "failed_parameters": [],
+      "rtol": 0.01,
+      "atol": 0.0001
+    },
+    {
+      "stage": "dispatch_gradient_equivalence",
+      "rank": 1,
+      "same_gradient_keys": true,
+      "max_abs_difference": 0,
+      "failed_parameters": [],
+      "rtol": 0.01,
+      "atol": 0.0001
+    }
+  ],
+  "result": {
+    "stage": "ddp",
+    "status": "passed",
+    "cases": [
+      {
+        "dispatch": "reference",
+        "microbatch": 1,
+        "timed_updates": 6,
+        "tokens_per_second": 415.61866811346715,
+        "peak_allocated_gib": 3.096095085144043,
+        "last_loss_rank0": 7.645446300506592,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.9290838241577148,
+        "parameters": 162181760,
+        "sequence_length": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 1,
+        "timed_updates": 6,
+        "tokens_per_second": 456.2041685871527,
+        "peak_allocated_gib": 3.0960960388183594,
+        "last_loss_rank0": 7.645446300506592,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.9290838241577148,
+        "parameters": 162181760,
+        "sequence_length": 128
+      },
+      {
+        "dispatch": "reference",
+        "microbatch": 2,
+        "timed_updates": 6,
+        "tokens_per_second": 820.0043828088352,
+        "peak_allocated_gib": 3.383307933807373,
+        "last_loss_rank0": 6.36575174331665,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.6813193559646606,
+        "parameters": 162181760,
+        "sequence_length": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 2,
+        "timed_updates": 6,
+        "tokens_per_second": 928.3231710291224,
+        "peak_allocated_gib": 3.3839640617370605,
+        "last_loss_rank0": 6.36575174331665,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.6813193559646606,
+        "parameters": 162181760,
+        "sequence_length": 128
+      },
+      {
+        "dispatch": "reference",
+        "microbatch": 4,
+        "timed_updates": 6,
+        "tokens_per_second": 1585.591897656001,
+        "peak_allocated_gib": 4.049652576446533,
+        "last_loss_rank0": 7.026811599731445,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.4944363832473755,
+        "parameters": 162181760,
+        "sequence_length": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 4,
+        "timed_updates": 6,
+        "tokens_per_second": 1836.9758012771963,
+        "peak_allocated_gib": 4.0507731437683105,
+        "last_loss_rank0": 7.026811599731445,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.4944363832473755,
+        "parameters": 162181760,
+        "sequence_length": 128
+      },
+      {
+        "dispatch": "reference",
+        "microbatch": 8,
+        "timed_updates": 6,
+        "tokens_per_second": 3023.532551972421,
+        "peak_allocated_gib": 5.393330097198486,
+        "last_loss_rank0": 6.72926139831543,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.4433653354644775,
+        "parameters": 162181760,
+        "sequence_length": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 8,
+        "timed_updates": 6,
+        "tokens_per_second": 3496.6479043460736,
+        "peak_allocated_gib": 5.39877462387085,
+        "last_loss_rank0": 6.72926139831543,
+        "amp_scale": 128,
+        "last_grad_norm_rank0": 1.4433653354644775,
+        "parameters": 162181760,
+        "sequence_length": 128
+      }
+    ],
+    "initial_output_max_abs_difference": 0,
+    "diagnostics_rank0": [
+      {
+        "stage": "dispatch_equivalence",
+        "rank": 0,
+        "amp": false,
+        "max_abs_difference": 0,
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "logits_pass": true,
+        "layers": [
+          {
+            "branch": "flash",
+            "layer": 0,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 1,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 2,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 3,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 4,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 5,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 6,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 7,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 8,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 9,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 10,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 11,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 0,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 1,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 2,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 3,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 4,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 5,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 6,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 7,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 8,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 9,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 10,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 11,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          }
+        ]
+      },
+      {
+        "stage": "dispatch_equivalence",
+        "rank": 0,
+        "amp": true,
+        "max_abs_difference": 0,
+        "atol": 0.02,
+        "rtol": 0.02,
+        "logits_pass": true,
+        "layers": [
+          {
+            "branch": "flash",
+            "layer": 0,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 1,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 2,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 3,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 4,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 5,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 6,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 7,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 8,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 9,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 10,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "flash",
+            "layer": 11,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 0,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 1,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 2,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 3,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 4,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 5,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 6,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 7,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 8,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 9,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 10,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          },
+          {
+            "branch": "pro",
+            "layer": 11,
+            "routing_agreement": 1,
+            "dispatch_max_abs": 0
+          }
+        ]
+      }
+    ],
+    "gradient_diagnostic_rank0": {
+      "stage": "dispatch_gradient_equivalence",
+      "rank": 0,
+      "same_gradient_keys": true,
+      "max_abs_difference": 0,
+      "failed_parameters": [],
+      "rtol": 0.01,
+      "atol": 0.0001
+    },
+    "scope": "12-layer GQA nested model with unused prototype vision encoder; text-only cached benchmark; no quality conclusions"
+  }
+}
