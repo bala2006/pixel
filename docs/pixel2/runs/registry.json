@@ -99,6 +99,24 @@
       "evidence": "Full logs, metadata, 40 updates CSV and plots",
       "metrics": "40/40 updates; 162.18M parameters; 3.1022 GiB peak; fresh-process restore",
       "notes": "Sequence-level vision distillation passed; cache mount unavailable, regenerated text targets; prototype only. Step-20 checkpoint persisted."
+    },
+    {
+      "id": "test5-v1",
+      "experiment": "Full-depth throughput",
+      "version": 1,
+      "status": "SUBMITTED",
+      "evidence": "Source + combined notebook submission",
+      "metrics": "8 cases planned",
+      "notes": "12-layer matched GQA reference/sorted; batch 1/2/4/8; 3 warmup + 6 timed updates per case."
+    },
+    {
+      "id": "test6-v1",
+      "experiment": "Functional compression recovery",
+      "version": 1,
+      "status": "SUBMITTED / AFTER TEST 5",
+      "evidence": "Source + combined notebook submission",
+      "metrics": "8 cases, 256 updates planned",
+      "notes": "Two independent teachers; weighted SVD vs random initialization; ranks 128/256; held-out CE/KL/agreement; frozen teacher backbone."
     }
   ]
 }
