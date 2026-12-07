@@ -40,3 +40,17 @@ Rerun bounded V3, 200 attempts or time budget, all ranks checkpoint restore and 
 Archived exact script: experiments/smoke-v3.py (commit c7630bf16b0773476be2c7287251db49fdf35641). Replaced unsupported maximum_ with stacked scalar nonfinite flags and amax, preserving cross-rank MAX reduction and AMP skip gate. Added T4 identity and overflow-operation preflight before teacher loading. Same private Kaggle notebook kernel 150293647, version 3; NvidiaTeslaT4, internet on, 600-second session cap, internal pilot deadline 480 seconds. No full training authorized by this experiment. Pre-submit quota 140.052 seconds used out of 108000 seconds. Latest API snapshot: {}. Output snapshot: {
   "log": ""
 }. Empty status or logs are not a pass. Validate 195+ successful updates, checkpoint reload and continued training, finite losses and gradients, peak memory and throughput before proceeding. This still tests only two text teachers and a four-layer prototype on authored examples; not production quality or full three-teacher distillation.
+
+## V4 smoke: PASS
+Kaggle notebook version 4 completed with the corrected V3 source. 200/200 optimizer updates, zero skipped AMP overflows, checkpoint restored on both ranks at step 100; 59,878,912 Pro prototype parameters, max allocated VRAM 1.41766 GiB/rank, 1,037.505 input token occurrences/sec, student training 49.35s. Rank-0 Flash/Pro first-step losses 9.1180/9.1207; step 200 2.7285/2.7278; first-12 means 7.8140/7.8024, last-12 means 2.6333/2.6328. No held-out quality conclusion.
+## Optimization experiments
+Test2 notebook 150301237 (sekhar826/pixel-2-test2-throughput) COMPLETE, 8 cases. Warmup excluded, 12 timed updates each, four-layer cached-text prototype. Source experiments/test2-throughput.py.
+| Batch/GPU | Reference tok/s | Sorted tok/s | Sorted peak GiB |
+|---|---:|---:|---:|
+|1|1220.52|1492.10|1.2806|
+|2|2419.07|2999.03|1.5549|
+|4|4748.22|5538.42|2.1055|
+|8|8317.66|9471.01|3.2089|
+Initial output max absolute difference 0.00108152, tested tolerance passed. Sorted batch 8 is fastest tested, 9.13x V4 throughput but different timing methodology; same-batch sorted vs reference speedup 13.9–24.0%. No quality claim.
+Test3 notebook 150301338 (sekhar826/pixel-2-test3-weight-transfer) submitted; empty status/logs on latest check. Source experiments/test3-weight-transfer.py. Actual teacher embedding factorization, not full model transfer.
+Test4 notebook 150301466 (sekhar826/pixel-2-test4-full-depth) submitted after Test2 completed; initial attempt rejected due to Kaggle maximum batch GPU session count of 2. Latest status/logs empty. Source experiments/test4-full-depth.py. Full-depth reference text model and reduced vision encoder, not final 150M/200M architecture. All requested session caps 600s. No eight-hour run launched.
