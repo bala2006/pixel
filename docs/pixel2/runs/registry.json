@@ -68,10 +68,28 @@
       "id": "test3-v2",
       "experiment": "Weight compression",
       "version": 2,
-      "status": "SUBMITTED",
-      "evidence": "Exact source + submission",
-      "metrics": "Awaiting metrics",
-      "notes": "Only experiment relaunched; 600s limit. API status may be empty."
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation",
+      "metrics": "No verified execution results",
+      "notes": "User cancelled queued run; cancellation acknowledged before V3 restart."
+    },
+    {
+      "id": "test3-v3",
+      "experiment": "Weight compression",
+      "version": 3,
+      "status": "COMPLETE / FIDELITY POOR",
+      "evidence": "Full log + structured results + CSV",
+      "metrics": "12 cases",
+      "notes": "Best top-1 agreement 16.22%; best KL 2.9011. Reject direct untrained truncation as validated knowledge preservation."
+    },
+    {
+      "id": "test4-v2",
+      "experiment": "Full depth",
+      "version": 2,
+      "status": "RUNNING",
+      "evidence": "Submission and latest status",
+      "metrics": "Awaiting analysis",
+      "notes": "Relaunched at user request after Test 3 completed; original source, 600s cap."
     }
   ]
 }
