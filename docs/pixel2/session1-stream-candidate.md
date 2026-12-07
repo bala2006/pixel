@@ -1,0 +1,3 @@
+# Session 1 streaming candidate
+
+Pinned FineWeb-Edu and two text teachers; exact teacher mixture, top128 + tail, full KL evaluation, FP16 output projection guarded by comparison, fused AdamW, B16, per-rank teachers, unique rows, checksum + stream state. Pilot uses 20 matched inherited/random updates and 20 resumed updates. Full quality is not established, near duplicate leakage and license verification pending, independent production checkpoint restore pending. Papers: https://arxiv.org/abs/1710.03740, https://arxiv.org/abs/2101.03961, https://arxiv.org/abs/2503.16870, https://arxiv.org/abs/2306.08543, https://arxiv.org/abs/2608.03796. Long run must not begin before actual evidence. 
