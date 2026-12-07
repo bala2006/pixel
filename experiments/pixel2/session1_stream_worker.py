@@ -172,9 +172,10 @@ def main():
             torch.cuda.synchronize();student_time+=time.monotonic()-tt;step+=1
             mem=torch.tensor([torch.cuda.max_memory_allocated(d)/2**30,torch.cuda.max_memory_reserved(d)/2**30],device=d);dist.all_reduce(mem,op=dist.ReduceOp.MAX)
             if mem[0]>13 or mem[1]>14.3:raise MemoryError('Memory guard')
-            emit({'stage':'update','step':step,'loss':float(loss.detach()),'grad':float(norm),'allocated_gib':float(mem[0]),'reserved_gib':float(mem[1]),'tokens_per_second':(step-begin)*4096/(time.monotonic()-ts)})
+            loss_value=float(loss.detach());grad_value=float(norm)
+            emit({'stage':'update','step':step,'loss':loss_value,'grad':grad_value,'allocated_gib':float(mem[0]),'reserved_gib':float(mem[1]),'tokens_per_second':(step-begin)*4096/(time.monotonic()-ts)})
             del loss,x,y,p,i,tail,ps,ix,tails
-            last_metrics={'step':step,'loss':float(loss.detach()),'grad_norm':float(norm),'lr':opt.param_groups[0]['lr']}
+            last_metrics={'step':step,'loss':loss_value,'grad_norm':grad_value,'lr':opt.param_groups[0]['lr']}
             if a.publish_test: persist(publish=False)
             if a.long and time.monotonic()-last>=900:
                 last_metrics={'step':step,'validation':eval_model(dv),'lr':opt.param_groups[0]['lr']};emit({'stage':'dev','step':step,'metrics':last_metrics['validation']});persist(publish=True);last=time.monotonic()
