@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pixel"
-version = "0.0.1"
-description = "Pixel: a ~10M-parameter reasoning-oriented language model (research prototype)"
-readme = "ARCHITECTURE.md"
+version = "2.0.0.dev0"
+description = "Pixel 2 nested model research and legacy Pixel 1"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.1",
+    "torch>=2.4",
     "numpy>=1.24",
 ]
 
