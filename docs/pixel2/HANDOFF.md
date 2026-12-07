@@ -49,3 +49,7 @@ Unfinished (do not infer completion from code presence):
 ## Next action
 
 Test8 V7 terminal results archived. Complete the shared gate and production data/initialization path. Use separate feature branches and PRs into `pixel-2-research-plan`. Do not merge into `master`.
+
+## Fused Tests 9–14 V1 — terminal results
+
+All six stages executed in 51.95s internal time. [Reports](runs/README.md). Actual partial inherited checkpoint from 350M projection/FFNs and fitted mixers now exists in Kaggle, with 230M soft targets and 450M vision feature fitting. **Not validated production initialization.** Key failure of fidelity: inherited Pro top-1 agreement 1.04% versus random 32.81% after equal eight recovery updates despite lower coarse KL/CE. Joint six extra updates restore 32.81% agreement, but no equal-total-update control; CE regresses slightly. Convolution local errors remain large. Vision only synthetic feature fitting; no task evaluation. Next: diagnose argmax distribution, full KL and teacher accuracy, normalization/scale and layer rollout alignment, stronger matched controls on disjoint real data; verify checkpoint content and cross-notebook restore. Production data and fail-closed gate still pending. No eight-hour authorization.

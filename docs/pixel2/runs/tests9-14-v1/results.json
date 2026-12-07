@@ -1,0 +1,363 @@
+{
+  "stages": {
+    "9": {
+      "t": 57.142489914,
+      "test": 9,
+      "status": "executed",
+      "alignment": [
+        {
+          "teacher": "LiquidAI/LFM2.5-350M",
+          "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+          "width": 1024,
+          "layers": 16,
+          "train_energy": 0.9989081621170044,
+          "heldout_final_energy": 0.8407851755619049
+        },
+        {
+          "teacher": "LiquidAI/LFM2.5-230M",
+          "revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+          "width": 1024,
+          "layers": 14,
+          "train_energy": 0.9772359728813171,
+          "heldout_final_energy": 0.7423980534076691
+        }
+      ],
+      "embedding_heldout_relative_mse": 0.4906297028064728,
+      "rank": 128
+    },
+    "10": {
+      "t": 58.930677848,
+      "test": 10,
+      "status": "executed",
+      "layers": [
+        {
+          "student_layer": 0,
+          "teacher_layer": 0,
+          "type": "conv",
+          "random_error": 21.866228103637695,
+          "fitted_error": 12.686198234558105
+        },
+        {
+          "student_layer": 1,
+          "teacher_layer": 1,
+          "type": "conv",
+          "random_error": 234.78329467773438,
+          "fitted_error": 164.69595336914062
+        },
+        {
+          "student_layer": 2,
+          "teacher_layer": 2,
+          "type": "attention",
+          "random_error": 3.1147046089172363,
+          "fitted_error": 1.9934799671173096
+        },
+        {
+          "student_layer": 3,
+          "teacher_layer": 4,
+          "type": "conv",
+          "random_error": 742.8955688476562,
+          "fitted_error": 468.0111389160156
+        },
+        {
+          "student_layer": 4,
+          "teacher_layer": 6,
+          "type": "conv",
+          "random_error": 1502.19580078125,
+          "fitted_error": 821.7432250976562
+        },
+        {
+          "student_layer": 5,
+          "teacher_layer": 8,
+          "type": "attention",
+          "random_error": 9.953550338745117,
+          "fitted_error": 3.2473251819610596
+        },
+        {
+          "student_layer": 6,
+          "teacher_layer": 9,
+          "type": "conv",
+          "random_error": 769.4255981445312,
+          "fitted_error": 396.8116455078125
+        },
+        {
+          "student_layer": 7,
+          "teacher_layer": 9,
+          "type": "conv",
+          "random_error": 771.567138671875,
+          "fitted_error": 380.6026916503906
+        },
+        {
+          "student_layer": 8,
+          "teacher_layer": 10,
+          "type": "attention",
+          "random_error": 9.315492630004883,
+          "fitted_error": 4.091297626495361
+        },
+        {
+          "student_layer": 9,
+          "teacher_layer": 13,
+          "type": "conv",
+          "random_error": 608.6412353515625,
+          "fitted_error": 351.1228942871094
+        },
+        {
+          "student_layer": 10,
+          "teacher_layer": 13,
+          "type": "conv",
+          "random_error": 599.641845703125,
+          "fitted_error": 356.22247314453125
+        },
+        {
+          "student_layer": 11,
+          "teacher_layer": 14,
+          "type": "attention",
+          "random_error": 3.7060062885284424,
+          "fitted_error": 2.1697635650634766
+        }
+      ],
+      "method": "local projected activation fitting; not exact mixer tensor copy"
+    },
+    "11": {
+      "t": 58.931162599,
+      "test": 11,
+      "status": "executed",
+      "layers": [
+        {
+          "layer": 0,
+          "teacher_layer": 0,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 1.1287845373153687,
+          "projected_error": 0.8727418780326843,
+          "recovered_error": 0.8476014137268066
+        },
+        {
+          "layer": 1,
+          "teacher_layer": 1,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 1.2318965196609497,
+          "projected_error": 0.7510700821876526,
+          "recovered_error": 0.5847756266593933
+        },
+        {
+          "layer": 2,
+          "teacher_layer": 2,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 1.7237019538879395,
+          "projected_error": 0.8876457214355469,
+          "recovered_error": 0.8586441278457642
+        },
+        {
+          "layer": 3,
+          "teacher_layer": 4,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 1.5222539901733398,
+          "projected_error": 0.7699975371360779,
+          "recovered_error": 0.610461413860321
+        },
+        {
+          "layer": 4,
+          "teacher_layer": 6,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 2.0207951068878174,
+          "projected_error": 0.8110547065734863,
+          "recovered_error": 0.6172749996185303
+        },
+        {
+          "layer": 5,
+          "teacher_layer": 8,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 2.1461336612701416,
+          "projected_error": 0.7772035598754883,
+          "recovered_error": 0.586855947971344
+        },
+        {
+          "layer": 6,
+          "teacher_layer": 9,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 2.0131335258483887,
+          "projected_error": 0.8531250953674316,
+          "recovered_error": 0.7002754807472229
+        },
+        {
+          "layer": 7,
+          "teacher_layer": 9,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 1.8655577898025513,
+          "projected_error": 0.8527228236198425,
+          "recovered_error": 0.699941098690033
+        },
+        {
+          "layer": 8,
+          "teacher_layer": 10,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 2.0902421474456787,
+          "projected_error": 0.7877833843231201,
+          "recovered_error": 0.6317211389541626
+        },
+        {
+          "layer": 9,
+          "teacher_layer": 13,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 2.809633731842041,
+          "projected_error": 0.8487422466278076,
+          "recovered_error": 0.7650538086891174
+        },
+        {
+          "layer": 10,
+          "teacher_layer": 13,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 2.654127597808838,
+          "projected_error": 0.8489582538604736,
+          "recovered_error": 0.7652949094772339
+        },
+        {
+          "layer": 11,
+          "teacher_layer": 14,
+          "teacher_neurons": 4608,
+          "transferred_neurons": 4608,
+          "random_error": 1.6693987846374512,
+          "projected_error": 0.7238418459892273,
+          "recovered_error": 0.6329933404922485
+        }
+      ],
+      "method": "actual projected 350M SwiGLU weights, sparse routing approximate"
+    },
+    "12": {
+      "t": 66.784006361,
+      "test": 12,
+      "status": "executed",
+      "before": {
+        "inherited": {
+          "flash_coarse_kl": 0.9210766553878784,
+          "flash_ce": 11.2253999710083,
+          "flash_agreement": 0,
+          "pro_coarse_kl": 0.9209984540939331,
+          "pro_ce": 11.223454475402832,
+          "pro_agreement": 0
+        },
+        "random": {
+          "flash_coarse_kl": 0.9210281372070312,
+          "flash_ce": 11.099820137023926,
+          "flash_agreement": 0,
+          "pro_coarse_kl": 0.9208674430847168,
+          "pro_ce": 11.099132537841797,
+          "pro_agreement": 0
+        }
+      },
+      "after": {
+        "inherited": {
+          "flash_coarse_kl": 0.5161464214324951,
+          "flash_ce": 8.323225021362305,
+          "flash_agreement": 0.010416666977107525,
+          "pro_coarse_kl": 0.5161325335502625,
+          "pro_ce": 8.321765899658203,
+          "pro_agreement": 0.010416666977107525
+        },
+        "random": {
+          "flash_coarse_kl": 0.8450212478637695,
+          "flash_ce": 10.861533164978027,
+          "flash_agreement": 0.328125,
+          "pro_coarse_kl": 0.8433370590209961,
+          "pro_ce": 10.858202934265137,
+          "pro_agreement": 0.328125
+        }
+      },
+      "updates_per_model": 8,
+      "train_losses": {
+        "inherited": [
+          10.750082015991211,
+          6.376789569854736,
+          6.5157694816589355,
+          6.748745918273926,
+          6.729891300201416,
+          6.611231803894043,
+          7.892253398895264,
+          5.3800458908081055
+        ],
+        "random": [
+          10.777745246887207,
+          7.259669780731201,
+          7.708089351654053,
+          8.203359603881836,
+          8.538832664489746,
+          8.205533981323242,
+          9.976839065551758,
+          6.8056440353393555
+        ]
+      },
+      "scope": "partial inherited text student; single seed"
+    },
+    "13": {
+      "t": 78.732822317,
+      "test": 13,
+      "status": "executed",
+      "before_relative_mse": 1.0017139911651611,
+      "after_relative_mse": 0.40212076902389526,
+      "teacher_revision": "fc6221ca597f3315e4f82fc2df606783267b34ba",
+      "train_images": 8,
+      "heldout_images": 4,
+      "target": "image-conditioned language embedding difference projected with text basis; synthetic only, no verified cross-teacher space alignment"
+    },
+    "14": {
+      "t": 80.836152078,
+      "test": 14,
+      "status": "executed",
+      "text_before_joint": {
+        "flash_coarse_kl": 0.5161464214324951,
+        "flash_ce": 8.323225021362305,
+        "flash_agreement": 0.010416666977107525,
+        "pro_coarse_kl": 0.5161325335502625,
+        "pro_ce": 8.321765899658203,
+        "pro_agreement": 0.010416666977107525
+      },
+      "text_after_joint": {
+        "flash_coarse_kl": 0.4650491178035736,
+        "flash_ce": 8.382344245910645,
+        "flash_agreement": 0.328125,
+        "pro_coarse_kl": 0.4649680554866791,
+        "pro_ce": 8.382657051086426,
+        "pro_agreement": 0.328125
+      },
+      "vision_error_before_joint": 0.40212076902389526,
+      "vision_error_after_joint": 0.26992565393447876,
+      "joint_losses": [
+        7.735386848449707,
+        5.543313026428223,
+        5.853682518005371,
+        6.326335906982422,
+        6.352917194366455,
+        6.294505596160889
+      ],
+      "scope": "two text teachers soft KD plus image feature target; not agentic or full vision-language distillation"
+    }
+  },
+  "completion": {
+    "t": 81.489011632,
+    "status": "executed",
+    "seconds": 51.9486455,
+    "tests": [
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ]
+  },
+  "output_filenames": [
+    "inherited-init.pt",
+    "recovered-pilot.pt",
+    "transfer-results.json"
+  ]
+}

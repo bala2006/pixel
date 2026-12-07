@@ -125,6 +125,54 @@
       "metrics": "261 updates; 7.0759 GiB; 5487.61 resumed-phase tok/s",
       "evidence": "Full raw logs, exact source, metadata, metrics CSV and chart",
       "notes": "Fresh-process restore step20; 32768-token repeated cache; no production authorization."
+    },
+    {
+      "id": "test9-fused-v1",
+      "version": 1,
+      "experiment": "Hidden representation alignment",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "1024→512 PCA held-out final activation energy 84.08% (350M), 74.24% (230M). Training energy 99.89%/97.72% is not held-out fidelity. Rank-128 projected embedding relative MSE 0.49063 on held-out tokens. Only 350M basis used for student; no cross-teacher hidden alignment.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test10-fused-v1",
+      "version": 1,
+      "experiment": "Mixer functional transfer",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "All 12 mixer errors improved after four local fitting updates/layer; mean per-layer relative reduction 44.75% (attention 50.23%, convolution 42.02%). Absolute convolution normalized errors remain very high, so this is not faithful mixer transfer. Fitting uses projected teacher inputs, not student rollout inputs or exact teacher tensor copy.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test11-fused-v1",
+      "version": 1,
+      "experiment": "FFN-to-MoE initialization",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "All 12 FFNs improved; mean normalized error random 1.906305, projected 0.815407, recovered 0.691741 (63.71% lower than random). 4608 source neurons assigned per target layer (55,296 placements including reused source layers), but sparse gates activate only selected experts; not all source neurons participate on each token. Actual projected 350M dense weights transferred, not 230M weights. No routing utilization or larger validation.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test12-fused-v1",
+      "version": 1,
+      "experiment": "Inherited vs random student",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "Eight text updates per model on identical rows; Pro coarse KL 0.516133 vs random 0.843337 (38.80% lower); CE 8.321766 vs 10.858203 (23.36% lower). Inherited argmax agreement only 1.04% vs random 32.81%; Flash similarly. Mixed result: do not select inherited initialization solely on coarse KL/CE. Only 192 held-out token positions, single seed, teacher mixture at temperature2 and top32+tail coarse KL; random argmax agreement may reflect frequent-token collapse, not verified. No full-vocabulary KL or teacher accuracy, no budget matching for initialization compute.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test13-fused-v1",
+      "version": 1,
+      "experiment": "Vision feature fitting",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "Six feature fitting updates, 8 synthetic training images and 4 held-out positions of same color families. Normalized feature error 1.001714→0.402121 (59.86% reduction). Projected image-conditioned language embedding difference, not direct vision encoder weight transfer or visual task accuracy. Cross-teacher basis alignment unverified.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test14-fused-v1",
+      "version": 1,
+      "experiment": "Joint text and vision recovery",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "Six joint recovery updates; Pro coarse KL 0.516133→0.464968 (9.91% reduction), CE 8.321766→8.382657 (regression), argmax 1.04%→32.81%, equal to earlier random control but no matched 14-step control. Vision relative error 0.402121→0.269926; 73.05% reduction versus initial vision error. This is joint feature replay plus text KD, not vision-language answer learning or agentic evaluation.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
     }
   ]
 }

@@ -13,6 +13,13 @@ One chronological report per experiment. Only failed or completed executions are
 | [07 — Optimization](test-07.md) | V2: 6236.69 tok/s, 81 updates |
 | [08 — Readiness](test-08.md) | V7: 261 updates; operational smoke passed |
 
+| [09 — Hidden representation alignment](test-09.md) | V1 executed; preliminary evidence |
+| [10 — Mixer functional transfer](test-10.md) | V1 executed; preliminary evidence |
+| [11 — FFN-to-MoE initialization](test-11.md) | V1 executed; preliminary evidence |
+| [12 — Inherited vs random student](test-12.md) | V1 executed; preliminary evidence |
+| [13 — Vision feature fitting](test-13.md) | V1 executed; preliminary evidence |
+| [14 — Joint text and vision recovery](test-14.md) | V1 executed; preliminary evidence |
+
 [Registry](registry.json) · [Protocol](PROTOCOL.md)
 
 Live jobs are monitored on Kaggle, not stored in this archive.
