@@ -1,5 +1,5 @@
-# Test 5 standalone V1 — RUNNING
+# Test 5 standalone V1 — FAILED
 
-[Notebook](https://www.kaggle.com/code/sekhar826/pixel-2-test5-full-depth-throughput), ID 150311865 version 1. [Exact source](../../experiments/test5-full-depth-throughput.py).
+[Notebook](https://www.kaggle.com/code/sekhar826/pixel-2-test5-full-depth-throughput) · [Source](../../experiments/test5-full-depth-throughput.py) · [Logs](logs.json) · [Metadata](metadata.json) · [Results](results.json)
 
-Both preceding notebook sessions were confirmed CANCEL_ACKNOWLEDGED before this fresh standalone submission. Requested dual T4, 600s cap; eight matched full-depth throughput cases, no Test 6 in this notebook. Latest status response: {"status":"RUNNING"}. No results verified yet.
+Hardware, preflight and teacher cache succeeded. Both DDP ranks failed the initial torch.allclose check at rtol=.02 and atol=.02 comparing reference and sorted expert dispatch. The actual max difference was not logged before assertion. No timed benchmark configurations ran. The cause is not yet established; inspect layerwise discrepancies, FP16 rounding and routing divergence against FP32 reference before changing tolerance. No retry launched.
