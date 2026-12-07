@@ -19,7 +19,8 @@ Start here for the reproducible research history. Each Kaggle version is a disti
 | [test6-v1](test6-v1/README.md) | Functional compression recovery | CANCELLED | Cancellation acknowledged |
 | [test6-standalone-v1](test6-standalone-v1/README.md) | Functional compression recovery | CANCELLED | Cancellation acknowledged |
 | [test5-standalone-v1](test5-standalone-v1/README.md) | Full-depth throughput | FAILED | Equivalence check; raw logs |
-| [test5-standalone-v2](test5-standalone-v2/README.md) | Full-depth throughput | SUBMITTED | Corrected dispatch; diagnostics pending |
+| [test5-standalone-v2](test5-standalone-v2/README.md) | Full-depth throughput | CANCELLED | Empty logs; cancellation acknowledged |
+| [test5-standalone-v3](test5-standalone-v3/README.md) | Full-depth throughput | SUBMITTED | Fresh submission |
 | [test6-standalone-v2](test6-standalone-v2/README.md) | Functional compression recovery | SUBMITTED | Fresh standalone submission |
 
 ## Verified results
