@@ -1,0 +1,167 @@
+[
+  {
+    "stream_name": "stdout",
+    "time": 7.465465588,
+    "data": "{\"stage\": \"hardware\", \"torch\": \"2.11.0+cu130\", \"cuda\": \"13.0\", \"gpus\": [{\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}, {\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}]}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 7.731680163,
+    "data": "{\"stage\": \"overflow_scan_preflight\", \"status\": \"passed\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 27.152655454,
+    "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 29.470651884,
+    "data": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 40.546396499,
+    "data": "\rLoading weights:   0%|          | 0/148 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00<00:27,  5.27it/s]\rLoading weights:  76%|███████▋  | 113/148 [00:00<00:00, 477.68it/s]\rLoading weights: 100%|██████████| 148/148 [00:00<00:00, 436.48it/s]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 41.30911246,
+    "data": "[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 45.165452525,
+    "data": "{\"stage\": \"teacher_350M\", \"parameters\": 354483968, \"seconds\": 15.79, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 49.799081612,
+    "data": "\rLoading weights:   0%|          | 0/132 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/132 [00:00<00:13,  9.39it/s]\rLoading weights: 100%|██████████| 132/132 [00:00<00:00, 707.39it/s]\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 50.673481064,
+    "data": "{\"stage\": \"teacher_230M\", \"parameters\": 229693184, \"seconds\": 5.22, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 51.142194825,
+    "data": "{\"stage\": \"teacher_cache\", \"tokens\": 1536, \"top_k\": 32, \"temperature\": 2, \"teacher_weights\": [0.8, 0.2], \"note\": \"Small authored examples only; not a training corpus\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 52.847471834,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 52.847495975,
+    "data": "*****************************************\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 52.847501667,
+    "data": "Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 52.84750755,
+    "data": "*****************************************\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 59.349591837,
+    "data": "[rank0]:[W1207 16:25:23.438162117 reducer.cpp:1502] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 59.35680464,
+    "data": "[rank1]:[W1207 16:25:23.445347431 reducer.cpp:1502] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.811939313,
+    "data": "/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.811981414,
+    "data": "  return func(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 63.330053861,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 1, \"timed_updates\": 12, \"tokens_per_second\": 1220.5213098865158, \"peak_allocated_gib\": 1.2796931266784668, \"last_loss_rank0\": 7.115757465362549, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 66.728150241,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 1, \"timed_updates\": 12, \"tokens_per_second\": 1492.0976572325078, \"peak_allocated_gib\": 1.2806339263916016, \"last_loss_rank0\": 7.1156110763549805, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 70.95652931,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 2, \"timed_updates\": 12, \"tokens_per_second\": 2419.0686557939484, \"peak_allocated_gib\": 1.5547561645507812, \"last_loss_rank0\": 5.865476131439209, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 74.313704272,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 2, \"timed_updates\": 12, \"tokens_per_second\": 2999.032409115359, \"peak_allocated_gib\": 1.5549492835998535, \"last_loss_rank0\": 5.865536689758301, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 78.854195038,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 4, \"timed_updates\": 12, \"tokens_per_second\": 4748.2209975596315, \"peak_allocated_gib\": 2.1065139770507812, \"last_loss_rank0\": 6.605540752410889, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 82.423876092,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 4, \"timed_updates\": 12, \"tokens_per_second\": 5538.417779122692, \"peak_allocated_gib\": 2.105518341064453, \"last_loss_rank0\": 6.605471611022949, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 87.431756664,
+    "data": "{\"dispatch\": \"reference\", \"microbatch\": 8, \"timed_updates\": 12, \"tokens_per_second\": 8317.661488288533, \"peak_allocated_gib\": 3.2100062370300293, \"last_loss_rank0\": 6.329061985015869, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 91.495398253,
+    "data": "{\"dispatch\": \"sorted\", \"microbatch\": 8, \"timed_updates\": 12, \"tokens_per_second\": 9471.010026777767, \"peak_allocated_gib\": 3.208934783935547, \"last_loss_rank0\": 6.329089641571045, \"amp_scale\": 128.0}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 96.338170883,
+    "data": "{\"stage\": \"ddp\", \"status\": \"passed\", \"cases\": [{\"dispatch\": \"reference\", \"microbatch\": 1, \"timed_updates\": 12, \"tokens_per_second\": 1220.5213098865158, \"peak_allocated_gib\": 1.2796931266784668, \"last_loss_rank0\": 7.115757465362549, \"amp_scale\": 128.0}, {\"dispatch\": \"sorted\", \"microbatch\": 1, \"timed_updates\": 12, \"tokens_per_second\": 1492.0976572325078, \"peak_allocated_gib\": 1.2806339263916016, \"last_loss_rank0\": 7.1156110763549805, \"amp_scale\": 128.0}, {\"dispatch\": \"reference\", \"microbatch\": 2, \"timed_updates\": 12, \"tokens_per_second\": 2419.0686557939484, \"peak_allocated_gib\": 1.5547561645507812, \"last_loss_rank0\": 5.865476131439209, \"amp_scale\": 128.0}, {\"dispatch\": \"sorted\", \"microbatch\": 2, \"timed_updates\": 12, \"tokens_per_second\": 2999.032409115359, \"peak_allocated_gib\": 1.5549492835998535, \"last_loss_rank0\": 5.865536689758301, \"amp_scale\": 128.0}, {\"dispatch\": \"reference\", \"microbatch\": 4, \"timed_updates\": 12, \"tokens_per_second\": 4748.2209975596315, \"peak_allocated_gib\": 2.1065139770507812, \"last_loss_rank0\": 6.605540752410889, \"amp_scale\": 128.0}, {\"dispatch\": \"sorted\", \"microbatch\": 4, \"timed_updates\": 12, \"tokens_per_second\": 5538.417779122692, \"peak_allocated_gib\": 2.105518341064453, \"last_loss_rank0\": 6.605471611022949, \"amp_scale\": 128.0}, {\"dispatch\": \"reference\", \"microbatch\": 8, \"timed_updates\": 12, \"tokens_per_second\": 8317.661488288533, \"peak_allocated_gib\": 3.2100062370300293, \"last_loss_rank0\": 6.329061985015869, \"amp_scale\": 128.0}, {\"dispatch\": \"sorted\", \"microbatch\": 8, \"timed_updates\": 12, \"tokens_per_second\": 9471.010026777767, \"peak_allocated_gib\": 3.208934783935547, \"last_loss_rank0\": 6.329089641571045, \"amp_scale\": 128.0}], \"initial_output_max_abs_difference\": 0.001081518828868866, \"scope\": \"4-layer text prototype; cached repeated tokens; no quality conclusions\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 99.793371856,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 99.793400322,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 99.986132378,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 99.98615712,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 100.754420149,
+    "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 101.664069239,
+    "data": "[NbConvertApp] Writing 314093 bytes to __results__.html\n"
+  }
+]
