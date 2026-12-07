@@ -104,28 +104,37 @@
       "id": "test5-v1",
       "experiment": "Full-depth throughput",
       "version": 1,
-      "status": "SUBMITTED",
-      "evidence": "Source + combined notebook submission",
-      "metrics": "8 cases planned",
-      "notes": "12-layer matched GQA reference/sorted; batch 1/2/4/8; 3 warmup + 6 timed updates per case."
+      "status": "CANCELLED",
+      "evidence": "User cancellation acknowledged by Kaggle",
+      "metrics": "No verified results",
+      "notes": "Cancelled before fresh standalone Test 5 submission."
     },
     {
       "id": "test6-v1",
       "experiment": "Functional compression recovery",
       "version": 1,
-      "status": "SUBMITTED / AFTER TEST 5",
-      "evidence": "Source + combined notebook submission",
-      "metrics": "8 cases, 256 updates planned",
-      "notes": "Two independent teachers; weighted SVD vs random initialization; ranks 128/256; held-out CE/KL/agreement; frozen teacher backbone."
+      "status": "CANCELLED",
+      "evidence": "User cancellation acknowledged by Kaggle",
+      "metrics": "No verified results",
+      "notes": "Cancelled before fresh standalone Test 5 submission."
     },
     {
       "id": "test6-standalone-v1",
       "experiment": "Functional compression recovery",
       "version": 1,
-      "status": "SUBMITTED",
-      "evidence": "Independent notebook submission; status empty",
-      "metrics": "8 cases, 256 updates planned",
-      "notes": "User requested separate allocation while combined notebook queued. Same exact source as combined Test 6; duplicate execution possible if both start. Cap 600 seconds."
+      "status": "CANCELLED",
+      "evidence": "User cancellation acknowledged by Kaggle",
+      "metrics": "No verified results",
+      "notes": "Cancelled before fresh standalone Test 5 submission."
+    },
+    {
+      "id": "test5-standalone-v1",
+      "experiment": "Full-depth throughput",
+      "version": 1,
+      "status": "RUNNING",
+      "evidence": "Independent notebook submission",
+      "metrics": "8 cases planned",
+      "notes": "Fresh standalone Test 5 requested after cancellation of combined and standalone Test 6 notebooks. Dual T4, 600s cap. Test 6 not relaunched."
     }
   ]
 }
