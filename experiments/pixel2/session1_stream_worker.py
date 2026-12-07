@@ -14,7 +14,7 @@ from torch.nn import functional as F
 NAMES=['LiquidAI/LFM2.5-350M','LiquidAI/LFM2.5-230M']
 REVS=['9921cd4d82c0e3986887aa4b376f9446729ef8a3','40cb2ad3b3044d5a41eee083a6103c8b523afa45']
 DATA='HuggingFaceFW/fineweb-edu';REV='87f09149ef4734204d70ed1d046ddc9ca3f2b8f9'
-CFG={'batch':16,'seq':128,'chunk':4,'topk':256,'lr':0.0002,'temperature':2,'weights':[.8,.2],'seed':42,'fast_head':True,'checkpoint_seconds':900,'split':'sha256(document) mod 100: train>=15, validation<10, test=10..14; exact document/row dedup'}
+CFG={'batch':16,'seq':128,'chunk':4,'topk':256,'lr':0.0002,'temperature':2,'weights':[.8,.2],'seed':42,'fast_head':True,'checkpoint_seconds':900,'split':'document_sha256 mod 100: train>=15, validation<10, test=10..14; exact document/row dedup','eval_rows':64}
 SCHEDULE={'kind':'warmup-stable-decay','horizon_tokens':250_000_000,'warmup_tokens':2_500_000,'decay_start_tokens':225_000_000,'minimum_lr_ratio':0.1,'basis':'persisted global optimizer token count'}
 DATASET_SLUG='sekhar826/pixel-2-session1-checkpoints'
 def lr_multiplier(tokens):
@@ -26,8 +26,9 @@ def lr_multiplier(tokens):
 def emit(e):
     if dist.get_rank()==0:print(json.dumps(e,allow_nan=False),flush=True)
 class Stream:
-    def __init__(self,tok,dev=False,state=None):
-        self.tok=tok;self.dev=dev
+    def __init__(self,tok,dev=False,state=None,split=None):
+        self.tok=tok;self.dev=dev;self.split=split or ('validation' if dev else 'train')
+        if self.split not in ('train','validation','test'):raise ValueError('Invalid dataset split')
         self.ds=load_dataset(DATA,'sample-10BT',split='train',streaming=True,revision=REV)
         self.docs=set();self.rows=set();self.pending=[]
         if state:
@@ -40,7 +41,9 @@ class Stream:
         while len(rows)<n:
             if not self.pending:
                 doc=next(self.it)['text'];h=hashlib.sha256(doc.encode()).hexdigest()
-                if (int(h,16)%10==0)!=self.dev or h in self.docs:continue
+                bucket=int(h,16)%100
+                accepted=(self.split=='train' and bucket>=15) or (self.split=='validation' and bucket<10) or (self.split=='test' and 10<=bucket<15)
+                if not accepted or h in self.docs:continue
                 self.docs.add(h);ids=self.tok.encode(doc,add_special_tokens=False)+[self.tok.eos_token_id]
                 self.pending=[ids[i:i+129] for i in range(0,len(ids)-128,129)]
                 continue
@@ -84,7 +87,8 @@ def main():
             model.load_state_dict(s['model']);opt.load_state_dict(s['optimizer']);scheduler.load_state_dict(s['scheduler']);scaler.load_state_dict(s['scaler']);step=s['step'];state=s['dataset_cursor'];state['pending']=s['pending_data']
             rs=s['rank_states'][rank];torch.set_rng_state(rs['cpu']);torch.cuda.set_rng_state(rs['cuda'],d);random.setstate(rs['python']);parent_checkpoint=entry['sha256'];del s
         stream=Stream(tok,state=state)
-        dv=Stream(tok,dev=True).take(16)[rank*8:(rank+1)*8]
+        dv=Stream(tok,split='validation').take(CFG['eval_rows'])[rank*(CFG['eval_rows']//2):(rank+1)*(CFG['eval_rows']//2)]
+        test_rows=Stream(tok,split='test').take(CFG['eval_rows'])[rank*(CFG['eval_rows']//2):(rank+1)*(CFG['eval_rows']//2)]
         ddp=DDP(model,device_ids=[rank],find_unused_parameters=True,gradient_as_bucket_view=True)
         @torch.no_grad()
         def teacher(x):
@@ -94,9 +98,9 @@ def main():
                 z=p*w if z is None else z.add(p,alpha=w)
             return z
         @torch.no_grad()
-        def eval_model():
+        def eval_model(rows):
             model.eval();metrics=torch.zeros(2,6,device=d)
-            for row in dv.split(1):
+            for row in rows.split(1):
                 x=row[:,:128].to(d);y=row[:,1:].to(d);q=teacher(x);arg=q.argmax(-1)
                 with torch.autocast('cuda',dtype=torch.float16):outputs=model(x)
                 for k,(z,_) in enumerate(outputs):
@@ -112,7 +116,8 @@ def main():
             emit({'stage':'head_equivalence','max_abs':float(stat[0]),'kl':float(stat[1])})
             if not torch.isfinite(stat).all() or stat[1]>0.001:raise RuntimeError('FP16 head quality gate')
             del ref,fast
-        emit({'stage':'start','step':step,'control':a.control,'identity':identity,'dev':eval_model()})
+        last_metrics={'validation':eval_model(dv),'test':eval_model(test_rows)}
+        emit({'stage':'start','step':step,'control':a.control,'identity':identity,'validation':last_metrics['validation'],'test':last_metrics['test']})
         def persist(publish=False):
             nonlocal parent_checkpoint,last_saved_step
             cursor=stream.state();pending=cursor.pop('pending')
@@ -167,11 +172,11 @@ def main():
             last_metrics={'step':step,'loss':float(loss.detach()),'grad_norm':float(norm),'lr':opt.param_groups[0]['lr']}
             if a.publish_test: persist(publish=False)
             if a.long and time.monotonic()-last>=900:
-                last_metrics={'step':step,'heldout':eval_model(),'lr':opt.param_groups[0]['lr']};emit({'stage':'dev','step':step,'metrics':last_metrics['heldout']});persist(publish=True);last=time.monotonic()
+                last_metrics={'step':step,'validation':eval_model(dv),'lr':opt.param_groups[0]['lr']};emit({'stage':'dev','step':step,'metrics':last_metrics['validation']});persist(publish=True);last=time.monotonic()
         if step==begin:raise RuntimeError('No optimizer progress')
-        metrics=eval_model();last_metrics={'step':step,'heldout':metrics,'lr':opt.param_groups[0]['lr']}
+        metrics={'validation':eval_model(dv),'test':eval_model(test_rows)};last_metrics={'step':step,**metrics,'lr':opt.param_groups[0]['lr']}
         if not a.control:persist(publish=(a.long or a.publish_test))
         latest=checkpoint._read_manifest(ckpt_root)['generations'][0] if not a.control else None
-        emit({'stage':'complete','start_step':begin,'step':step,'identity':identity,'dev':metrics,'checkpoint_sha':None if latest is None else latest['sha256'],'teacher_data_seconds':teacher_time,'student_seconds':student_time,'wall_seconds':time.monotonic()-wall,'tokens':(step-begin)*4096,'peak_alloc_gib':float(mem[0]),'peak_reserved_gib':float(mem[1])})
+        emit({'stage':'complete','start_step':begin,'step':step,'identity':identity,'heldout':metrics,'checkpoint_sha':None if latest is None else latest['sha256'],'teacher_data_seconds':teacher_time,'student_seconds':student_time,'wall_seconds':time.monotonic()-wall,'tokens':(step-begin)*4096,'peak_alloc_gib':float(mem[0]),'peak_reserved_gib':float(mem[1])})
     finally:dist.destroy_process_group()
 if __name__=='__main__':main()
