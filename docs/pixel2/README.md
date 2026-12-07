@@ -1,5 +1,7 @@
 # Pixel 2.0 research handoff
 
+**Research experiment archive:** [Run registry, raw metrics, logs and charts](runs/README.md). Follow the [recording protocol](runs/PROTOCOL.md) for every Kaggle version.
+
 Snapshot: 2026-12-07. This is a proposal and experiment record, not a completed model or a verified performance claim. Existing Pixel 1.x code remains untouched.
 
 ## Goal
