@@ -1,0 +1,137 @@
+[
+  {
+    "stream_name": "stdout",
+    "time": 7.003428919,
+    "data": "{\"stage\": \"hardware\", \"torch\": \"2.11.0+cu130\", \"cuda\": \"13.0\", \"gpus\": [{\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}, {\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}]}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 7.265202671,
+    "data": "{\"stage\": \"overflow_scan_preflight\", \"status\": \"passed\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 25.927377572,
+    "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 28.633576759,
+    "data": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 39.046658156,
+    "data": "\rLoading weights:   0%|          | 0/148 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00<00:19,  7.72it/s]\rLoading weights:  51%|█████     | 75/148 [00:00<00:00, 382.22it/s]\rLoading weights:  91%|█████████ | 134/148 [00:00<00:00, 469.94it/s]\rLoading weights: 100%|██████████| 148/148 [00:00<00:00, 419.52it/s]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 39.784596304,
+    "data": "[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 43.652716514,
+    "data": "{\"stage\": \"teacher_350M\", \"parameters\": 354483968, \"seconds\": 15.15, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 47.847012816,
+    "data": "\rLoading weights:   0%|          | 0/132 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/132 [00:00<00:27,  4.77it/s]\rLoading weights: 100%|██████████| 132/132 [00:00<00:00, 614.13it/s]\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 48.72186104,
+    "data": "{\"stage\": \"teacher_230M\", \"parameters\": 229693184, \"seconds\": 4.77, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 49.188838676,
+    "data": "{\"stage\": \"teacher_cache\", \"tokens\": 1536, \"top_k\": 32, \"temperature\": 2, \"teacher_weights\": [0.8, 0.2], \"note\": \"Small authored examples only; not a training corpus\"}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 473.668175023,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 473.66825246,
+    "data": "  File \"/kaggle/src/script.py\", line 86, in <module>\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 473.668261106,
+    "data": "    assert all(processor.tokenizer.get_vocab().get(k)==v for k,v in tok.get_vocab().items()),'Vision vocabulary mapping differs'\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 473.668266268,
+    "data": "           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 473.668271563,
+    "data": "AssertionError: Vision vocabulary mapping differs\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 473.668275987,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 473.669061658,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 473.669404692,
+    "data": "  File \"/kaggle/src/script.py\", line 86, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 473.669422132,
+    "data": "    assert all(processor.tokenizer.get_vocab().get(k)==v for k,v in tok.get_vocab().items()),'Vision vocabulary mapping differs'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 473.669427822,
+    "data": "           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 473.669432917,
+    "data": "AssertionError: Vision vocabulary mapping differs\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 480.044189043,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 480.044242897,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 480.235139973,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 480.235176289,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 481.03986245,
+    "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 481.919132483,
+    "data": "[NbConvertApp] Writing 329261 bytes to __results__.html\n"
+  }
+]

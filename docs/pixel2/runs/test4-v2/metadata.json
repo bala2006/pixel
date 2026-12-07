@@ -1,0 +1,27 @@
+{
+  "id": "test4-v2",
+  "version": 2,
+  "status": "ERROR",
+  "metadata": {
+    "id": 150301466,
+    "ref": "sekhar826/pixel-2-test4-full-depth",
+    "title": "Pixel 2 Test4 Full Depth",
+    "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "slug": "pixel-2-test4-full-depth",
+    "last_run_time": "2026-12-04T16:45:04.422840300Z",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "enable_tpu": false,
+    "current_version_number": 2,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "source_snapshot": "../../experiments/test4-full-depth.py",
+  "output_files": [
+    "pilot-report.json",
+    "teacher-cache.pt"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "smoke-v1",
+      "experiment": "Smoke test",
+      "version": 1,
+      "status": "FAILED",
+      "evidence": "Historical handoff only",
+      "metrics": "Failure and lessons",
+      "notes": "Non-finite gradient at update 7; full original logs unavailable. See historical record."
+    },
+    {
+      "id": "smoke-v2",
+      "experiment": "Smoke test",
+      "version": 2,
+      "status": "FAILED",
+      "evidence": "Historical handoff + exact source",
+      "metrics": "Failure and lessons",
+      "notes": "Unsupported PyTorch Tensor.maximum_ operation; source preserved."
+    },
+    {
+      "id": "smoke-v3",
+      "experiment": "Smoke test",
+      "version": 3,
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation + exact source",
+      "metrics": "No execution results",
+      "notes": "Queued session cancelled; version 4 used same source."
+    },
+    {
+      "id": "smoke-v4",
+      "experiment": "Smoke test",
+      "version": 4,
+      "status": "PASSED",
+      "evidence": "Full log + structured results + CSV",
+      "metrics": "200 updates",
+      "notes": "All optimizer attempts succeeded; in-process restore passed."
+    },
+    {
+      "id": "test2-v1",
+      "experiment": "Throughput",
+      "version": 1,
+      "status": "PASSED",
+      "evidence": "Full log + structured results + CSV",
+      "metrics": "8 configurations",
+      "notes": "Sorted dispatch batch 8: 9471.01 token occurrences/s."
+    },
+    {
+      "id": "test3-v1",
+      "experiment": "Weight compression",
+      "version": 1,
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation + exact source",
+      "metrics": "No execution results",
+      "notes": "Cancelled while queued."
+    },
+    {
+      "id": "test4-v1",
+      "experiment": "Full depth",
+      "version": 1,
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation + exact source",
+      "metrics": "No execution results",
+      "notes": "Cancelled while queued; do not restart until user explicitly requests."
+    },
+    {
+      "id": "test3-v2",
+      "experiment": "Weight compression",
+      "version": 2,
+      "status": "CANCELLED",
+      "evidence": "Observed cancellation",
+      "metrics": "No verified execution results",
+      "notes": "User cancelled queued run; cancellation acknowledged before V3 restart."
+    },
+    {
+      "id": "test3-v3",
+      "experiment": "Weight compression",
+      "version": 3,
+      "status": "COMPLETE / FIDELITY POOR",
+      "evidence": "Full log + structured results + CSV",
+      "metrics": "12 cases",
+      "notes": "Best top-1 agreement 16.22%; best KL 2.9011. Reject direct untrained truncation as validated knowledge preservation."
+    },
+    {
+      "id": "test4-v2",
+      "experiment": "Full depth",
+      "version": 2,
+      "status": "FAILED",
+      "evidence": "Full log + metadata + error trace",
+      "metrics": "Text cache completed; no student updates",
+      "notes": "Vision tokenizer mapping mismatch at 473.669s; full-depth DDP never reached."
+    },
+    {
+      "id": "test4-v3",
+      "experiment": "Full depth",
+      "version": 3,
+      "status": "PASSED",
+      "evidence": "Full logs, metadata, 40 updates CSV and plots",
+      "metrics": "40/40 updates; 162.18M parameters; 3.1022 GiB peak; fresh-process restore",
+      "notes": "Sequence-level vision distillation passed; cache mount unavailable, regenerated text targets; prototype only. Step-20 checkpoint persisted."
+    },
+    {
+      "id": "test5-v1",
+      "experiment": "Full-depth throughput",
+      "version": 1,
+      "status": "CANCELLED",
+      "evidence": "User cancellation acknowledged by Kaggle",
+      "metrics": "No verified results",
+      "notes": "Cancelled before fresh standalone Test 5 submission."
+    },
+    {
+      "id": "test6-v1",
+      "experiment": "Functional compression recovery",
+      "version": 1,
+      "status": "CANCELLED",
+      "evidence": "User cancellation acknowledged by Kaggle",
+      "metrics": "No verified results",
+      "notes": "Cancelled before fresh standalone Test 5 submission."
+    },
+    {
+      "id": "test6-standalone-v1",
+      "experiment": "Functional compression recovery",
+      "version": 1,
+      "status": "CANCELLED",
+      "evidence": "User cancellation acknowledged by Kaggle",
+      "metrics": "No verified results",
+      "notes": "Cancelled before fresh standalone Test 5 submission."
+    },
+    {
+      "id": "test5-standalone-v1",
+      "experiment": "Full-depth throughput",
+      "version": 1,
+      "status": "FAILED",
+      "evidence": "Logs, metadata, error",
+      "metrics": "No timed cases",
+      "notes": "Both ranks failed initial output equivalence check; actual discrepancy not logged."
+    },
+    {
+      "id": "test6-standalone-v2",
+      "experiment": "Functional compression recovery",
+      "version": 2,
+      "status": "SUBMITTED",
+      "evidence": "Fresh standalone submission",
+      "metrics": "8 cases and 256 planned updates",
+      "notes": "Same source as standalone V1; dual T4, 600-second cap; user requested fresh restart."
+    },
+    {
+      "id": "test5-standalone-v2",
+      "experiment": "Full-depth throughput",
+      "version": 2,
+      "status": "CANCELLED",
+      "evidence": "Kaggle cancellation acknowledged; empty logs",
+      "metrics": "No verified results",
+      "notes": "Cancelled before V3 fresh submission; source unchanged."
+    },
+    {
+      "id": "test5-standalone-v3",
+      "experiment": "Full-depth throughput",
+      "version": 3,
+      "status": "CANCELLED",
+      "evidence": "Kaggle cancellation acknowledged",
+      "metrics": "No verified results",
+      "notes": "Cancelled before V4 fresh submission; source unchanged."
+    },
+    {
+      "id": "test5-standalone-v4",
+      "experiment": "Full-depth throughput",
+      "version": 4,
+      "status": "RUNNING",
+      "evidence": "Kaggle RUNNING response",
+      "metrics": "8 cases planned; FP32/AMP/gradient preflight",
+      "notes": "V3 cancellation confirmed. V4 uses identical corrected V2 source; dual T4, 600s cap. No results yet."
+    }
+  ]
+}

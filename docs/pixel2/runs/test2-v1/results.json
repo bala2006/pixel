@@ -1,0 +1,136 @@
+{
+  "stages": [
+    {
+      "stage": "hardware",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpus": [
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        },
+        {
+          "name": "Tesla T4",
+          "vram_bytes": 15636037632,
+          "capability": [
+            7,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "overflow_scan_preflight",
+      "status": "passed"
+    },
+    {
+      "stage": "teacher_350M",
+      "parameters": 354483968,
+      "seconds": 15.79,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_230M",
+      "parameters": 229693184,
+      "seconds": 5.22,
+      "vocab": 65536,
+      "peak_gib": 0.826
+    },
+    {
+      "stage": "teacher_cache",
+      "tokens": 1536,
+      "top_k": 32,
+      "temperature": 2,
+      "teacher_weights": [
+        0.8,
+        0.2
+      ],
+      "note": "Small authored examples only; not a training corpus"
+    }
+  ],
+  "result": {
+    "stage": "ddp",
+    "status": "passed",
+    "cases": [
+      {
+        "dispatch": "reference",
+        "microbatch": 1,
+        "timed_updates": 12,
+        "tokens_per_second": 1220.5213098865158,
+        "peak_allocated_gib": 1.2796931266784668,
+        "last_loss_rank0": 7.115757465362549,
+        "amp_scale": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 1,
+        "timed_updates": 12,
+        "tokens_per_second": 1492.0976572325078,
+        "peak_allocated_gib": 1.2806339263916016,
+        "last_loss_rank0": 7.1156110763549805,
+        "amp_scale": 128
+      },
+      {
+        "dispatch": "reference",
+        "microbatch": 2,
+        "timed_updates": 12,
+        "tokens_per_second": 2419.0686557939484,
+        "peak_allocated_gib": 1.5547561645507812,
+        "last_loss_rank0": 5.865476131439209,
+        "amp_scale": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 2,
+        "timed_updates": 12,
+        "tokens_per_second": 2999.032409115359,
+        "peak_allocated_gib": 1.5549492835998535,
+        "last_loss_rank0": 5.865536689758301,
+        "amp_scale": 128
+      },
+      {
+        "dispatch": "reference",
+        "microbatch": 4,
+        "timed_updates": 12,
+        "tokens_per_second": 4748.2209975596315,
+        "peak_allocated_gib": 2.1065139770507812,
+        "last_loss_rank0": 6.605540752410889,
+        "amp_scale": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 4,
+        "timed_updates": 12,
+        "tokens_per_second": 5538.417779122692,
+        "peak_allocated_gib": 2.105518341064453,
+        "last_loss_rank0": 6.605471611022949,
+        "amp_scale": 128
+      },
+      {
+        "dispatch": "reference",
+        "microbatch": 8,
+        "timed_updates": 12,
+        "tokens_per_second": 8317.661488288533,
+        "peak_allocated_gib": 3.2100062370300293,
+        "last_loss_rank0": 6.329061985015869,
+        "amp_scale": 128
+      },
+      {
+        "dispatch": "sorted",
+        "microbatch": 8,
+        "timed_updates": 12,
+        "tokens_per_second": 9471.010026777767,
+        "peak_allocated_gib": 3.208934783935547,
+        "last_loss_rank0": 6.329089641571045,
+        "amp_scale": 128
+      }
+    ],
+    "initial_output_max_abs_difference": 0.001081518828868866,
+    "scope": "4-layer text prototype; cached repeated tokens; no quality conclusions"
+  }
+}

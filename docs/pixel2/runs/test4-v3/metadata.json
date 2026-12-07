@@ -1,0 +1,52 @@
+{
+  "id": "test4-v3",
+  "version": 3,
+  "status": "COMPLETE",
+  "metadata": {
+    "id": 150301466,
+    "ref": "sekhar826/pixel-2-test4-full-depth",
+    "title": "Pixel 2 Test4 Full Depth",
+    "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "slug": "pixel-2-test4-full-depth",
+    "last_run_time": "2026-12-04T17:07:10.227896100Z",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "category_ids": [
+      "gpu"
+    ],
+    "enable_tpu": false,
+    "current_version_number": 3,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "source_snapshot": "../../experiments/test4-full-depth-v3.py",
+  "output_files": [
+    "full-depth-checkpoint.pt",
+    "phase-1.json",
+    "phase-2.json",
+    "pilot-report.json",
+    "pilot_worker.py",
+    "teacher-cache.pt",
+    "vision-cache.pt"
+  ],
+  "quota_snapshot": {
+    "quota_refresh_time": "2026-12-12T00:00:00Z",
+    "gpu_quota": {
+      "time_used": "1047.652s",
+      "time_reserved": "0s",
+      "total_time_allowed": "108000s",
+      "minimum_time_allowed": "108000s",
+      "has_ever_run": true
+    },
+    "tpu_quota": {
+      "time_used": "0s",
+      "time_reserved": "0s",
+      "total_time_allowed": "72000s",
+      "minimum_time_allowed": "72000s"
+    }
+  },
+  "provenance": "Kaggle logs; signed URLs excluded; binary outputs not copied"
+}
