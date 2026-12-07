@@ -90,6 +90,15 @@
       "evidence": "Full log + metadata + error trace",
       "metrics": "Text cache completed; no student updates",
       "notes": "Vision tokenizer mapping mismatch at 473.669s; full-depth DDP never reached."
+    },
+    {
+      "id": "test4-v3",
+      "experiment": "Full depth",
+      "version": 3,
+      "status": "RUNNING",
+      "evidence": "Source + submission + latest status",
+      "metrics": "Awaiting execution",
+      "notes": "Sequence-level vision distillation; attach successful V4 cache, validate and reuse if mounted, regenerate otherwise. No prior student checkpoint."
     }
   ]
 }
