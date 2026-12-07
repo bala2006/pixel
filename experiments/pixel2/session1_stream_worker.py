@@ -1,5 +1,5 @@
 """Bounded-workload online text distillation; pilot and long share this worker."""
-import argparse,datetime,hashlib,json,os,time,struct,shutil
+import argparse,datetime,hashlib,json,os,time,struct,random,shutil,subprocess
 from pathlib import Path
 import torch
 import torch.distributed as dist
@@ -9,12 +9,20 @@ from datasets import load_dataset
 from .model import Pixel2
 from .losses import text_loss,nested_loss
 from .data import digest
-from . import checkpoint
+from . import persistent_checkpoint as checkpoint
 from torch.nn import functional as F
 NAMES=['LiquidAI/LFM2.5-350M','LiquidAI/LFM2.5-230M']
 REVS=['9921cd4d82c0e3986887aa4b376f9446729ef8a3','40cb2ad3b3044d5a41eee083a6103c8b523afa45']
 DATA='HuggingFaceFW/fineweb-edu';REV='87f09149ef4734204d70ed1d046ddc9ca3f2b8f9'
-CFG={'batch':16,'seq':128,'chunk':4,'topk':128,'lr':0.0002,'temperature':2,'weights':[.8,.2],'seed':42,'fast_head':True,'checkpoint_seconds':900,'split':'sha256(document) mod 10; exact dedup within split'}
+CFG={'batch':16,'seq':128,'chunk':4,'topk':256,'lr':0.0002,'temperature':2,'weights':[.8,.2],'seed':42,'fast_head':True,'checkpoint_seconds':900,'split':'sha256(document) mod 100: train>=15, validation<10, test=10..14; exact document/row dedup'}
+SCHEDULE={'kind':'warmup-stable-decay','horizon_tokens':250_000_000,'warmup_tokens':2_500_000,'decay_start_tokens':225_000_000,'minimum_lr_ratio':0.1,'basis':'persisted global optimizer token count'}
+DATASET_SLUG='sekhar826/pixel-2-session1-checkpoints'
+def lr_multiplier(tokens):
+    warm=SCHEDULE['warmup_tokens'];decay=SCHEDULE['decay_start_tokens'];horizon=SCHEDULE['horizon_tokens'];floor=SCHEDULE['minimum_lr_ratio']
+    if tokens<warm:return max(0.001,tokens/max(1,warm))
+    if tokens<decay:return 1.0
+    progress=min(1.0,max(0.0,(tokens-decay)/max(1,horizon-decay)))
+    return floor+(1.0-floor)*(1.0-progress)
 def emit(e):
     if dist.get_rank()==0:print(json.dumps(e,allow_nan=False),flush=True)
 class Stream:
@@ -40,37 +48,41 @@ class Stream:
             if h in self.rows:continue
             self.rows.add(h);rows.append(ids)
         return torch.tensor(rows,dtype=torch.long)
-def ident(init):
-    return {'config':CFG,'initial_sha':digest(init),'data':DATA,'data_revision':REV,'teacher_revisions':dict(zip(NAMES,REVS)),'source':{p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))},'torch':str(torch.__version__),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'world':2}
+def ident(init,tok):
+    vocab=json.dumps(tok.get_vocab(),sort_keys=True,separators=(',',':')).encode()
+    return {'config':CFG,'schedule':SCHEDULE,'initial_sha':digest(init),'data':DATA,'data_revision':REV,'tokenizer_revision':REVS[0],'tokenizer_sha256':hashlib.sha256(vocab).hexdigest(),'teacher_revisions':dict(zip(NAMES,REVS)),'source':{p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))},'torch':str(torch.__version__),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'world':2}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--gate')
+    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate')
     a=p.parse_args();wall=time.monotonic()
     if a.long and (a.control or a.steps or not a.gate or not a.resume or not 1<=a.seconds<=27600):raise ValueError('Long mode requires gated resume')
     if not a.long and (not 1<=a.steps<=100 or not 1<=a.seconds<=600):raise ValueError('Pilot bounds')
     rank=int(os.environ['LOCAL_RANK']);torch.cuda.set_device(rank);d=torch.device('cuda',rank)
-    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=120))
+    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=1800))
     try:
         assert dist.get_world_size()==2 and all('T4' in torch.cuda.get_device_name(i) for i in range(2))
-        identity=ident(a.init);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
+        torch.manual_seed(42);tok=AutoTokenizer.from_pretrained(NAMES[0],revision=REVS[0])
+        assert tok.get_vocab()==AutoTokenizer.from_pretrained(NAMES[1],revision=REVS[1]).get_vocab()
+        identity=ident(a.init,tok);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);ckpt_root=out/'generations'
         if a.long:
             gate=json.loads(Path(a.gate).read_text())
             if gate.get('status')!='passed' or gate.get('identity')!=identity or not gate.get('quality_pass') or not gate.get('resume_pass'):raise ValueError('Gate mismatch')
-            if digest(out/'latest.pt')!=gate['checkpoint_sha']:raise ValueError('Gate checkpoint mismatch')
-        torch.manual_seed(42);tok=AutoTokenizer.from_pretrained(NAMES[0],revision=REVS[0])
-        assert tok.get_vocab()==AutoTokenizer.from_pretrained(NAMES[1],revision=REVS[1]).get_vocab()
+            _,verified=checkpoint.load_latest(ckpt_root)
+            if verified['sha256']!=gate['checkpoint_sha']:raise ValueError('Gate checkpoint mismatch')
         teachers=[AutoModelForCausalLM.from_pretrained(n,revision=r,torch_dtype=torch.float16).eval().to(d) for n,r in zip(NAMES,REVS)]
         model=Pixel2().to(d);model.fast_head=CFG['fast_head']
         if not a.control:
             init=torch.load(a.init,map_location='cpu',weights_only=True)
             model.load_state_dict(init.get('model',init),strict=True);del init
         opt=torch.optim.AdamW(model.parameters(),lr=CFG['lr'],fused=True)
+        scheduler=torch.optim.lr_scheduler.LambdaLR(opt,lr_lambda=lambda update:lr_multiplier(update*4096))
         scaler=torch.amp.GradScaler('cuda',init_scale=128.,growth_interval=1000)
-        step=0;state=None
+        step=0;state=None;parent_checkpoint=None;last_saved_step=-1;last_metrics={}
         if a.resume:
-            s=checkpoint.load(out/'latest.pt')
+            s,entry=checkpoint.load_latest(ckpt_root)
             if s['identity']!=identity:raise ValueError('Resume identity mismatch')
-            model.load_state_dict(s['model']);opt.load_state_dict(s['optimizer']);scaler.load_state_dict(s['scaler']);step=s['step'];state=s['stream'];torch.set_rng_state(s['rng'][rank][0]);torch.cuda.set_rng_state(s['rng'][rank][1],d);del s
+            model.load_state_dict(s['model']);opt.load_state_dict(s['optimizer']);scheduler.load_state_dict(s['scheduler']);scaler.load_state_dict(s['scaler']);step=s['step'];state=s['dataset_cursor'];state['pending']=s['pending_data']
+            rs=s['rank_states'][rank];torch.set_rng_state(rs['cpu']);torch.cuda.set_rng_state(rs['cuda'],d);random.setstate(rs['python']);parent_checkpoint=entry['sha256'];del s
         stream=Stream(tok,state=state)
         dv=Stream(tok,dev=True).take(16)[rank*8:(rank+1)*8]
         ddp=DDP(model,device_ids=[rank],find_unused_parameters=True,gradient_as_bucket_view=True)
@@ -101,15 +113,31 @@ def main():
             if not torch.isfinite(stat).all() or stat[1]>0.001:raise RuntimeError('FP16 head quality gate')
             del ref,fast
         emit({'stage':'start','step':step,'control':a.control,'identity':identity,'dev':eval_model()})
-        def persist():
-            rng=[None]*2;dist.all_gather_object(rng,(torch.get_rng_state(),torch.cuda.get_rng_state(d)))
-            # Verify both ranks share stream cursor and next batch identity.
-            cursor=stream.state();sig=hashlib.sha256(json.dumps(cursor,sort_keys=True,default=str).encode()).hexdigest()
+        def persist(publish=False):
+            nonlocal parent_checkpoint,last_saved_step
+            cursor=stream.state();pending=cursor.pop('pending')
+            sig=hashlib.sha256(json.dumps({'cursor':cursor,'pending':pending},sort_keys=True,default=str).encode()).hexdigest()
             sigs=[None]*2;dist.all_gather_object(sigs,sig)
             if sigs[0]!=sigs[1]:raise RuntimeError('Stream cursor divergence')
-            if rank==0:
-                sha=checkpoint.save(out/'latest.pt',{'model':model.state_dict(),'optimizer':opt.state_dict(),'scaler':scaler.state_dict(),'step':step,'identity':identity,'stream':cursor,'rng':rng})
-                emit({'stage':'checkpoint','step':step,'sha256':sha,'bytes':(out/'latest.pt').stat().st_size})
+            local={'cpu':torch.get_rng_state(),'cuda':torch.cuda.get_rng_state(d),'python':random.getstate()}
+            rank_states=[None]*2;dist.all_gather_object(rank_states,local)
+            sampling=[{'python':r['python'],'numpy_state':'not_used'} for r in rank_states]
+            if rank==0 and step!=last_saved_step:
+                payload={'model':model.state_dict(),'optimizer':opt.state_dict(),'scheduler':scheduler.state_dict(),'scaler':scaler.state_dict(),'step':step,'total_tokens':step*4096,'dataset_cursor':cursor,'pending_data':pending,'rank_states':rank_states,'sampling_state':sampling,'identity':identity,'metrics':last_metrics,'parent_checkpoint':parent_checkpoint}
+                t0=time.monotonic();entry=checkpoint.write_generation(ckpt_root,payload,identity);parent_checkpoint=entry['sha256'];last_saved_step=step
+                emit({'stage':'checkpoint','step':step,'sha256':entry['sha256'],'bytes':entry['bytes'],'serialization_s':time.monotonic()-t0})
+            if rank==0 and publish:
+                if len(checkpoint._read_manifest(ckpt_root)['generations'])<2:raise RuntimeError('Need two complete generations before publication')
+                snapshot=checkpoint.make_publication_snapshot(ckpt_root,out/'publish')
+                meta={'title':'Pixel 2 Session 1 Checkpoints','id':DATASET_SLUG,'licenses':[{'name':'other'}],'isPrivate':True}
+                (snapshot/'dataset-metadata.json').write_text(json.dumps(meta,indent=2))
+                cli=shutil.which('kaggle')
+                if not cli:raise RuntimeError('Kaggle CLI unavailable; refusing local-only checkpoint')
+                t0=time.monotonic()
+                r=subprocess.run([cli,'datasets','version','-p',str(snapshot),'-m',f'Pixel 2 Session 1 step {step}','-r','zip'],capture_output=True,text=True,timeout=2400)
+                emit({'stage':'dataset_publish','step':step,'returncode':r.returncode,'duration_s':time.monotonic()-t0,'stdout':r.stdout[-2000:],'stderr':r.stderr[-2000:]})
+                if r.returncode:raise RuntimeError('Private Kaggle checkpoint publication failed')
+                checkpoint.prune_local_generations(ckpt_root,keep=2)
             dist.barrier()
         begin=step;ts=time.monotonic();last=ts;teacher_time=0.;student_time=0.;torch.cuda.reset_peak_memory_stats(d)
         while True:
@@ -130,16 +158,20 @@ def main():
             if bad.item():raise FloatingPointError('Nonfinite gradient')
             old=scaler.get_scale();scaler.step(opt);scaler.update()
             if scaler.get_scale()<old:raise RuntimeError('Skipped update')
+            scheduler.step()
             torch.cuda.synchronize();student_time+=time.monotonic()-tt;step+=1
             mem=torch.tensor([torch.cuda.max_memory_allocated(d)/2**30,torch.cuda.max_memory_reserved(d)/2**30],device=d);dist.all_reduce(mem,op=dist.ReduceOp.MAX)
             if mem[0]>13 or mem[1]>14.3:raise MemoryError('Memory guard')
             emit({'stage':'update','step':step,'loss':float(loss.detach()),'grad':float(norm),'allocated_gib':float(mem[0]),'reserved_gib':float(mem[1]),'tokens_per_second':(step-begin)*4096/(time.monotonic()-ts)})
             del loss,x,y,p,i,tail,ps,ix,tails
+            last_metrics={'step':step,'loss':float(loss.detach()),'grad_norm':float(norm),'lr':opt.param_groups[0]['lr']}
+            if a.publish_test: persist(publish=False)
             if a.long and time.monotonic()-last>=900:
-                emit({'stage':'dev','step':step,'metrics':eval_model()});persist();last=time.monotonic()
+                last_metrics={'step':step,'heldout':eval_model(),'lr':opt.param_groups[0]['lr']};emit({'stage':'dev','step':step,'metrics':last_metrics['heldout']});persist(publish=True);last=time.monotonic()
         if step==begin:raise RuntimeError('No optimizer progress')
-        metrics=eval_model()
-        if not a.control:persist()
-        emit({'stage':'complete','start_step':begin,'step':step,'identity':identity,'dev':metrics,'teacher_data_seconds':teacher_time,'student_seconds':student_time,'wall_seconds':time.monotonic()-wall,'tokens':(step-begin)*4096,'peak_alloc_gib':float(mem[0]),'peak_reserved_gib':float(mem[1])})
+        metrics=eval_model();last_metrics={'step':step,'heldout':metrics,'lr':opt.param_groups[0]['lr']}
+        if not a.control:persist(publish=(a.long or a.publish_test))
+        latest=checkpoint._read_manifest(ckpt_root)['generations'][0] if not a.control else None
+        emit({'stage':'complete','start_step':begin,'step':step,'identity':identity,'dev':metrics,'checkpoint_sha':None if latest is None else latest['sha256'],'teacher_data_seconds':teacher_time,'student_seconds':student_time,'wall_seconds':time.monotonic()-wall,'tokens':(step-begin)*4096,'peak_alloc_gib':float(mem[0]),'peak_reserved_gib':float(mem[1])})
     finally:dist.destroy_process_group()
 if __name__=='__main__':main()
