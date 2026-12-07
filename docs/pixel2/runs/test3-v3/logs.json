@@ -1,0 +1,122 @@
+[
+  {
+    "stream_name": "stderr",
+    "time": 31.157561622,
+    "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 32.211495205,
+    "data": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 42.419358226,
+    "data": "\rLoading weights:   0%|          | 0/148 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00<00:25,  5.80it/s]\rLoading weights:  72%|███████▏  | 107/148 [00:00<00:00, 468.94it/s]\rLoading weights: 100%|██████████| 148/148 [00:00<00:00, 435.94it/s]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 43.319937885,
+    "data": "[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 47.271232912,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-350M\", \"method\": \"random_orthogonal\", \"rank\": 128, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.8771609663963318, \"weighted_squared_error\": 0.8771539926528931, \"heldout_kl_nats_per_token\": 8.143028568577122, \"heldout_ce_nats_per_token\": 11.47011153762405, \"teacher_top1_agreement\": 0.013513513513513514, \"factor_parameters\": 8519680, \"original_parameters\": 67108864, \"elapsed_s\": 17.021496675999998}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 47.441752638,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-350M\", \"method\": \"random_orthogonal\", \"rank\": 256, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.7519741058349609, \"weighted_squared_error\": 0.7519963979721069, \"heldout_kl_nats_per_token\": 6.4706325015506225, \"heldout_ce_nats_per_token\": 11.074751776617926, \"teacher_top1_agreement\": 0.05405405405405406, \"factor_parameters\": 17039360, \"original_parameters\": 67108864, \"elapsed_s\": 17.192004131000004}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 47.890160967,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-350M\", \"method\": \"unweighted_svd\", \"rank\": 128, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.6036801338195801, \"weighted_squared_error\": 0.603196918964386, \"heldout_kl_nats_per_token\": 9.161889359757707, \"heldout_ce_nats_per_token\": 15.999979998614338, \"teacher_top1_agreement\": 0.02702702702702703, \"factor_parameters\": 8519680, \"original_parameters\": 67108864, \"elapsed_s\": 17.640508820999997}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 48.046855673,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-350M\", \"method\": \"unweighted_svd\", \"rank\": 256, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.4958093464374542, \"weighted_squared_error\": 0.49564629793167114, \"heldout_kl_nats_per_token\": 7.855951566953917, \"heldout_ce_nats_per_token\": 14.92304600896062, \"teacher_top1_agreement\": 0.013513513513513514, \"factor_parameters\": 17039360, \"original_parameters\": 67108864, \"elapsed_s\": 17.79711789000001}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 48.435538816,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-350M\", \"method\": \"calibration_weighted_svd\", \"rank\": 128, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.6042157411575317, \"weighted_squared_error\": 0.6027317047119141, \"heldout_kl_nats_per_token\": 8.291459882581556, \"heldout_ce_nats_per_token\": 15.253193004711255, \"teacher_top1_agreement\": 0.02702702702702703, \"factor_parameters\": 8519680, \"original_parameters\": 67108864, \"elapsed_s\": 18.18575657599999}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 48.637302522,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-350M\", \"method\": \"calibration_weighted_svd\", \"rank\": 256, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.4963010251522064, \"weighted_squared_error\": 0.49478965997695923, \"heldout_kl_nats_per_token\": 7.593582978119722, \"heldout_ce_nats_per_token\": 15.028852101918813, \"teacher_top1_agreement\": 0.04054054054054054, \"factor_parameters\": 17039360, \"original_parameters\": 67108864, \"elapsed_s\": 18.387514092000004}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 54.491393714,
+    "data": "\rLoading weights:   0%|          | 0/132 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/132 [00:00<00:26,  4.95it/s]\rLoading weights: 100%|██████████| 132/132 [00:00<00:00, 593.96it/s]\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 55.110582404,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-230M\", \"method\": \"random_orthogonal\", \"rank\": 128, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.8755685687065125, \"weighted_squared_error\": 0.8755761384963989, \"heldout_kl_nats_per_token\": 7.009444365630278, \"heldout_ce_nats_per_token\": 10.693286586452174, \"teacher_top1_agreement\": 0.0, \"factor_parameters\": 8519680, \"original_parameters\": 67108864, \"elapsed_s\": 24.86095806899999}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 55.266199612,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-230M\", \"method\": \"random_orthogonal\", \"rank\": 256, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.7500202059745789, \"weighted_squared_error\": 0.7500231266021729, \"heldout_kl_nats_per_token\": 6.115774824812606, \"heldout_ce_nats_per_token\": 10.492360501675993, \"teacher_top1_agreement\": 0.14864864864864866, \"factor_parameters\": 17039360, \"original_parameters\": 67108864, \"elapsed_s\": 25.01649716899999}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 55.675519167,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-230M\", \"method\": \"unweighted_svd\", \"rank\": 128, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.7143732905387878, \"weighted_squared_error\": 0.7139620780944824, \"heldout_kl_nats_per_token\": 4.246285773612358, \"heldout_ce_nats_per_token\": 8.920956379658467, \"teacher_top1_agreement\": 0.13513513513513514, \"factor_parameters\": 8519680, \"original_parameters\": 67108864, \"elapsed_s\": 25.425798488999988}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 55.824593015,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-230M\", \"method\": \"unweighted_svd\", \"rank\": 256, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.5894711017608643, \"weighted_squared_error\": 0.5893672108650208, \"heldout_kl_nats_per_token\": 3.5027196214005754, \"heldout_ce_nats_per_token\": 9.111845686629012, \"teacher_top1_agreement\": 0.14864864864864866, \"factor_parameters\": 17039360, \"original_parameters\": 67108864, \"elapsed_s\": 25.574868775}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 56.20558817,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-230M\", \"method\": \"calibration_weighted_svd\", \"rank\": 128, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.714816153049469, \"weighted_squared_error\": 0.7133459448814392, \"heldout_kl_nats_per_token\": 3.6483255850302205, \"heldout_ce_nats_per_token\": 8.573887593037373, \"teacher_top1_agreement\": 0.14864864864864866, \"factor_parameters\": 8519680, \"original_parameters\": 67108864, \"elapsed_s\": 25.955858653000007}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 56.376561506,
+    "data": "{\"teacher\": \"LiquidAI/LFM2.5-230M\", \"method\": \"calibration_weighted_svd\", \"rank\": 256, \"embedding_shape\": [65536, 1024], \"relative_squared_error\": 0.5900880098342896, \"weighted_squared_error\": 0.5885156989097595, \"heldout_kl_nats_per_token\": 2.9010783788320182, \"heldout_ce_nats_per_token\": 8.627168088345915, \"teacher_top1_agreement\": 0.16216216216216217, \"factor_parameters\": 17039360, \"original_parameters\": 67108864, \"elapsed_s\": 26.126848243000012}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 56.600169102,
+    "data": "{\"status\": \"passed\", \"cases\": 12, \"scope\": \"Actual teacher embedding matrix reconstruction and heldout behavioral perturbation; not full student weight transfer or retention. The embedding/output may be tied.\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.031801858,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.031842301,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.263335058,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 64.263360461,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 65.051218422,
+    "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 66.07642959,
+    "data": "[NbConvertApp] Writing 299400 bytes to __results__.html\n"
+  }
+]
