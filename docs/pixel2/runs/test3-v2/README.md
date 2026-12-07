@@ -1,3 +1,3 @@
-# Test 3 V2 — SUBMITTED
+# Test 3 V2 — CANCELLED
 
-Notebook ID 150301338, version 2, [Kaggle](https://www.kaggle.com/code/sekhar826/pixel-2-test3-weight-transfer). Requested 2 T4s, 600s timeout. [Exact source](../../experiments/test3-weight-transfer.py). The submission succeeded after both earlier sessions were confirmed cancelled; first status response was empty. No verified metrics yet. Only Test 3 relaunched.
+Notebook 150301338 version 2. User cancelled after queued delay. Kaggle confirmed CANCEL_ACKNOWLEDGED before V3 restart. No verified execution metrics. [Source](../../experiments/test3-weight-transfer.py). [Completed retry](../test3-v3/README.md).
