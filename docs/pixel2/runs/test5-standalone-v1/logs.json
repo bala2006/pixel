@@ -1,0 +1,492 @@
+[
+  {
+    "stream_name": "stdout",
+    "time": 11.015148575,
+    "data": "{\"stage\": \"hardware\", \"torch\": \"2.11.0+cu130\", \"cuda\": \"13.0\", \"gpus\": [{\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}, {\"name\": \"Tesla T4\", \"vram_bytes\": 15636037632, \"capability\": [7, 5]}]}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 11.335736949,
+    "data": "{\"stage\": \"overflow_scan_preflight\", \"status\": \"passed\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 35.674538554,
+    "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 37.88021543,
+    "data": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 48.947827957,
+    "data": "\rLoading weights:   0%|          | 0/148 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00<00:31,  4.63it/s]\rLoading weights:  89%|████████▉ | 132/148 [00:00<00:00, 520.37it/s]\rLoading weights: 100%|██████████| 148/148 [00:00<00:00, 437.10it/s]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 49.841268681,
+    "data": "[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 55.523589232,
+    "data": "{\"stage\": \"teacher_350M\", \"parameters\": 354483968, \"seconds\": 17.73, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.882525068,
+    "data": "\rLoading weights:   0%|          | 0/132 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/132 [00:00<00:16,  7.98it/s]\rLoading weights:  95%|█████████▌| 126/132 [00:00<00:00, 632.84it/s]\rLoading weights: 100%|██████████| 132/132 [00:00<00:00, 555.86it/s]\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 61.772266809,
+    "data": "{\"stage\": \"teacher_230M\", \"parameters\": 229693184, \"seconds\": 5.96, \"vocab\": 65536, \"peak_gib\": 0.826}\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 62.255513606,
+    "data": "{\"stage\": \"teacher_cache\", \"tokens\": 1536, \"top_k\": 32, \"temperature\": 2, \"teacher_weights\": [0.8, 0.2], \"note\": \"Small authored examples only; not a training corpus\"}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.98213971,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.982170387,
+    "data": "*****************************************\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.982174969,
+    "data": "Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 63.982178706,
+    "data": "*****************************************\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231549114,
+    "data": "[rank0]: Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.23158595,
+    "data": "[rank0]:   File \"/kaggle/working/pilot_worker.py\", line 122, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231592323,
+    "data": "[rank0]:     assert all(torch.allclose(a[i][0],b[i][0],rtol=.02,atol=.02) for i in range(2))\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231597406,
+    "data": "[rank0]:            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231602767,
+    "data": "[rank0]: AssertionError\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231607672,
+    "data": "[rank1]: Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231612534,
+    "data": "[rank1]:   File \"/kaggle/working/pilot_worker.py\", line 122, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231617974,
+    "data": "[rank1]:     assert all(torch.allclose(a[i][0],b[i][0],rtol=.02,atol=.02) for i in range(2))\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231636421,
+    "data": "[rank1]:            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.231640723,
+    "data": "[rank1]: AssertionError\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.44356437,
+    "data": "[rank0]:[W1207 17:25:53.004623658 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.276788971,
+    "data": "W1207 17:25:58.844000 96 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 105 closing signal SIGTERM\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.340771726,
+    "data": "E1207 17:25:58.909000 96 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 104) of binary: /usr/bin/python3\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.367403881,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368189412,
+    "data": "  File \"<frozen runpy>\", line 203, in _run_module_as_main\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368204251,
+    "data": "  File \"<frozen runpy>\", line 88, in _run_code\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368209239,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368213603,
+    "data": "    main()\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368217759,
+    "data": "    ~~~~^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368221339,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368225964,
+    "data": "    return f(*args, **kwargs)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368229399,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368233046,
+    "data": "    run(args)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368236143,
+    "data": "    ~~~^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368239718,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368244727,
+    "data": "    elastic_launch(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368247985,
+    "data": "    ~~~~~~~~~~~~~~~\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368252886,
+    "data": "        config=config,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368256466,
+    "data": "        ~~~~~~~~~~~~~~\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368260052,
+    "data": "        entrypoint=cmd,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368263893,
+    "data": "        ~~~~~~~~~~~~~~~\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368268111,
+    "data": "    )(*cmd_args)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368272034,
+    "data": "    ~^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368275909,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368279683,
+    "data": "    return launch_agent(self._config, self._entrypoint, list(args))\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368283083,
+    "data": "  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368286777,
+    "data": "    raise ChildFailedError(\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368290048,
+    "data": "    ...<2 lines>...\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368293543,
+    "data": "    )\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368318584,
+    "data": "torch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368321584,
+    "data": "============================================================\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368323849,
+    "data": "/kaggle/working/pilot_worker.py FAILED\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368326099,
+    "data": "------------------------------------------------------------\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368328364,
+    "data": "Failures:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368330637,
+    "data": "[1]:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368332809,
+    "data": "  time      : 2026-12-07_17:25:58\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368335059,
+    "data": "  host      : c40f5b654ed4\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368337283,
+    "data": "  rank      : 1 (local_rank: 1)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368339604,
+    "data": "  exitcode  : 1 (pid: 105)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368341791,
+    "data": "  error_file: <N/A>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368344163,
+    "data": "  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368346508,
+    "data": "------------------------------------------------------------\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368348847,
+    "data": "Root Cause (first observed failure):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368351096,
+    "data": "[0]:\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368353252,
+    "data": "  time      : 2026-12-07_17:25:58\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368355455,
+    "data": "  host      : c40f5b654ed4\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368357717,
+    "data": "  rank      : 0 (local_rank: 0)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368359923,
+    "data": "  exitcode  : 1 (pid: 104)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368362131,
+    "data": "  error_file: <N/A>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368364375,
+    "data": "  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.368366739,
+    "data": "============================================================\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713398111,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713432279,
+    "data": "  File \"/kaggle/src/script.py\", line 242, in <module>\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713436904,
+    "data": "    subprocess.run([sys.executable,'-m','torch.distributed.run','--standalone','--nproc_per_node=2',str(ROOT/'pilot_worker.py')],check=True,timeout=remaining)\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.71343958,
+    "data": "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713442435,
+    "data": "  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713444948,
+    "data": "    raise CalledProcessError(retcode, process.args,\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713447335,
+    "data": "                             output=stdout, stderr=stderr)\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713449792,
+    "data": "subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=2', '/kaggle/working/pilot_worker.py']' returned non-zero exit status 1.\n"
+  },
+  {
+    "stream_name": "stdout",
+    "time": 75.713452344,
+    "data": "\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.71412095,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.714566391,
+    "data": "  File \"/kaggle/src/script.py\", line 242, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.714585544,
+    "data": "    subprocess.run([sys.executable,'-m','torch.distributed.run','--standalone','--nproc_per_node=2',str(ROOT/'pilot_worker.py')],check=True,timeout=remaining)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.714589941,
+    "data": "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.71459369,
+    "data": "  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.714602118,
+    "data": "    raise CalledProcessError(retcode, process.args,\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.714605076,
+    "data": "                             output=stdout, stderr=stderr)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 75.714607407,
+    "data": "subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=2', '/kaggle/working/pilot_worker.py']' returned non-zero exit status 1.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 79.321332432,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 79.321370232,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 79.568959301,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 79.568997313,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 80.337991095,
+    "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 81.383950064,
+    "data": "[NbConvertApp] Writing 315403 bytes to __results__.html\n"
+  }
+]
