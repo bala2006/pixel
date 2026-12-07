@@ -1,0 +1,32 @@
+{
+  "id": "test3-v3",
+  "version": 3,
+  "status": "COMPLETE",
+  "metadata": {
+    "id": 150301338,
+    "ref": "sekhar826/pixel-2-test3-weight-transfer",
+    "title": "Pixel 2 Test3 Weight Transfer",
+    "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "slug": "pixel-2-test3-weight-transfer",
+    "last_run_time": "2026-12-04T16:36:58.860520600Z",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "category_ids": [
+      "gpu"
+    ],
+    "enable_tpu": false,
+    "current_version_number": 3,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "source_snapshot": "../../experiments/test3-weight-transfer.py",
+  "output_files": [
+    "compression-results.json",
+    "teacher-0-rank128.pt",
+    "teacher-1-rank128.pt"
+  ],
+  "provenance": "Kaggle stdout/stderr, signed links omitted; binary output not copied"
+}
