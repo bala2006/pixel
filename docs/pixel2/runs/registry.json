@@ -149,10 +149,19 @@
       "id": "test5-standalone-v2",
       "experiment": "Full-depth throughput",
       "version": 2,
+      "status": "CANCELLED",
+      "evidence": "Kaggle cancellation acknowledged; empty logs",
+      "metrics": "No verified results",
+      "notes": "Cancelled before V3 fresh submission; source unchanged."
+    },
+    {
+      "id": "test5-standalone-v3",
+      "experiment": "Full-depth throughput",
+      "version": 3,
       "status": "SUBMITTED",
-      "evidence": "Corrected source + fresh submission",
+      "evidence": "Fresh notebook submission",
       "metrics": "8 cases planned; FP32/AMP/gradient preflight",
-      "notes": "Stable expert sort, FP32 weighted accumulation in both modes, unique assignment slot scatter in sorted mode; original AMP tolerance retained. Root cause hypothesis not proven. Both benchmark paths changed; compare V2 matched pairs only."
+      "notes": "V2 cancellation confirmed with empty logs. V3 reruns identical corrected V2 source; dual T4, 600s cap."
     }
   ]
 }
