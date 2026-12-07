@@ -35,3 +35,8 @@ Rerun bounded V3, 200 attempts or time budget, all ranks checkpoint restore and 
 - V2 only checkpoints weights, optimizer, scaler and counters; full checkpoint also needs RNG, scheduler, dataset cursor, provenance, rank state and durable storage.
 - No measured final throughput, memory, accuracy, Android deployment, or INT4 evaluation. No overnight run launched.
 - Notebook source is a research snapshot, not wired into current Pixel 1.x package. Keep default branch untouched.
+
+## V3: submitted (2026-12-07)
+Archived exact script: experiments/smoke-v3.py (commit c7630bf16b0773476be2c7287251db49fdf35641). Replaced unsupported maximum_ with stacked scalar nonfinite flags and amax, preserving cross-rank MAX reduction and AMP skip gate. Added T4 identity and overflow-operation preflight before teacher loading. Same private Kaggle notebook kernel 150293647, version 3; NvidiaTeslaT4, internet on, 600-second session cap, internal pilot deadline 480 seconds. No full training authorized by this experiment. Pre-submit quota 140.052 seconds used out of 108000 seconds. Latest API snapshot: {}. Output snapshot: {
+  "log": ""
+}. Empty status or logs are not a pass. Validate 195+ successful updates, checkpoint reload and continued training, finite losses and gradients, peak memory and throughput before proceeding. This still tests only two text teachers and a four-layer prototype on authored examples; not production quality or full three-teacher distillation.
