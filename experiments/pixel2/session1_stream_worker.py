@@ -6,6 +6,7 @@ import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel as DDP
 from transformers import AutoModelForCausalLM,AutoTokenizer
 from datasets import load_dataset
+from huggingface_hub import HfApi
 from .model import Pixel2
 from .losses import text_loss,nested_loss
 from .data import digest
@@ -51,9 +52,9 @@ class Stream:
             if h in self.rows:continue
             self.rows.add(h);rows.append(ids)
         return torch.tensor(rows,dtype=torch.long)
-def ident(init,tok):
+def ident(init,tok,dataset_license):
     vocab=json.dumps(tok.get_vocab(),sort_keys=True,separators=(',',':')).encode()
-    return {'config':CFG,'schedule':SCHEDULE,'initial_sha':digest(init),'data':DATA,'data_revision':REV,'tokenizer_revision':REVS[0],'tokenizer_sha256':hashlib.sha256(vocab).hexdigest(),'teacher_revisions':dict(zip(NAMES,REVS)),'source':{p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))},'torch':str(torch.__version__),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'world':2}
+    return {'config':CFG,'schedule':SCHEDULE,'initial_sha':digest(init),'data':DATA,'data_revision':REV,'dataset_license':dataset_license,'tokenizer_revision':REVS[0],'tokenizer_sha256':hashlib.sha256(vocab).hexdigest(),'teacher_revisions':dict(zip(NAMES,REVS)),'source_revision':os.environ.get('PIXEL_SOURCE_REVISION','unknown'),'runner_sha256':os.environ.get('PIXEL_RUNNER_SHA256','unknown'),'source':{p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))},'torch':str(torch.__version__),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'world':2}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate')
@@ -66,7 +67,10 @@ def main():
         assert dist.get_world_size()==2 and all('T4' in torch.cuda.get_device_name(i) for i in range(2))
         torch.manual_seed(42);tok=AutoTokenizer.from_pretrained(NAMES[0],revision=REVS[0])
         assert tok.get_vocab()==AutoTokenizer.from_pretrained(NAMES[1],revision=REVS[1]).get_vocab()
-        identity=ident(a.init,tok);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);ckpt_root=out/'generations'
+        ds_info=HfApi().dataset_info(DATA,revision=REV);card=getattr(ds_info,'cardData',None) or {}
+        dataset_license=str(card.get('license','')).lower()
+        if dataset_license not in ('odc-by','cc-by-4.0'):raise RuntimeError(f'Unapproved or missing FineWeb-Edu license: {dataset_license!r}')
+        identity=ident(a.init,tok,dataset_license);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);ckpt_root=out/'generations'
         if a.long:
             gate=json.loads(Path(a.gate).read_text())
             if gate.get('status')!='passed' or gate.get('identity')!=identity or not gate.get('quality_pass') or not gate.get('resume_pass'):raise ValueError('Gate mismatch')
