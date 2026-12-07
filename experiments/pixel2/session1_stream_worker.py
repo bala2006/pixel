@@ -146,6 +146,7 @@ def main():
                 r=subprocess.run([cli,'datasets','version','-p',str(snapshot),'-m',f'Pixel 2 Session 1 step {step}','-r','zip'],capture_output=True,text=True,timeout=2400)
                 emit({'stage':'dataset_publish','step':step,'returncode':r.returncode,'duration_s':time.monotonic()-t0,'stdout':r.stdout[-2000:],'stderr':r.stderr[-2000:]})
                 if r.returncode:raise RuntimeError('Private Kaggle checkpoint publication failed')
+                shutil.rmtree(snapshot,ignore_errors=True)
                 checkpoint.prune_local_generations(ckpt_root,keep=2)
             dist.barrier()
         begin=step;ts=time.monotonic();last=ts;teacher_time=0.;student_time=0.;torch.cuda.reset_peak_memory_stats(d)
