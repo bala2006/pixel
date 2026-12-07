@@ -11,6 +11,8 @@ One chronological report per experiment. Only failed or completed executions are
 | [05 — Dispatch](test-05.md) | V6: 3496.65 tok/s, exact output match on validation |
 | [06 — Recovery](test-06.md) | V5: best agreement 40%, partial recovery |
 
+| [07 — Optimization](test-07.md) | V2: 6236.69 tok/s, 81 updates |
+
 [Registry](registry.json) · [Protocol](PROTOCOL.md)
 
 Live jobs are monitored on Kaggle, not stored in this archive.
