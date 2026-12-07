@@ -11,7 +11,7 @@ One chronological report per experiment. Only failed or completed executions are
 | [05 — Dispatch](test-05.md) | V6: 3496.65 tok/s, exact output match on validation |
 | [06 — Recovery](test-06.md) | V5: best agreement 40%, partial recovery |
 | [07 — Optimization](test-07.md) | V2: 6236.69 tok/s, 81 updates |
-| [08 — Readiness](test-08.md) | V4: cache preparation failed; no student updates |
+| [08 — Readiness](test-08.md) | V7: 261 updates; operational smoke passed |
 
 [Registry](registry.json) · [Protocol](PROTOCOL.md)
 

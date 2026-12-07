@@ -26,11 +26,11 @@ All terminal versions and source/log links in [one report per test](runs/README.
 | 5 | V6: 3496.65 tok/s B8 sorted vs 3023.53 reference; zero observed FP32/FP16 output differences, FP32 gradient differences and routing disagreement | Use canonical stable dispatch; earlier numerical mismatch failures preserved |
 | 6 | V5: 8 cases, 256 updates, 55.93s; best agreement 40% and KL1.212679 on 230M rank256 | Weighted SVD + recovery beat random initialization in every matched final KL/top1 comparison; 71–78% lower KL. 190 training/140 held-out tokens per teacher, frozen backbone, no transferred student checkpoint. Rank128 factors8,519,680 vs rank256 17,039,360 vs original67,108,864 (7.88x and 3.94x compression). Not 40% intelligence. |
 | 7 | V2: 81/81 updates, nine configurations. B16 baseline6158.50 tok/s at8.0632 GiB; all optimizations6236.69 tok/s at9.0629 GiB | Peak +78.4% relative Test5 B8 is largely larger batch, not equal-batch speedup. Combined B16 only +1.27% over baseline and +1GiB; prefer original loss. Repeated 1536-token cache, six timed updates/case, not sustained real-data throughput. |
-| 8 | V4 failed at teacher cache preparation 60.135s, 0 student updates | Inference tensor in-place mutation outside inference_mode. Corrected retry source below. |
+| 8 | V4 failed at cache preparation; V7 passed: 261 updates, 7.0759 GiB, 5487.61 resumed-phase tok/s | Standalone text smoke; production gate remains blocked |
 
-## Live job (not an archived result)
+## Latest terminal job
 
-Test 8 V6 was confirmed RUNNING at handoff: [Kaggle notebook](https://www.kaggle.com/code/sekhar826/pixel-2-test8-readiness), ID150318570. Exact retry source [test8-readiness-v2.py](../../experiments/pixel2/test8-readiness-v2.py), committed `7f9d5d8`. Fix uses two resident teachers on separate GPUs, chunked out-of-place mixture within inference_mode, top32 cache; 32,768 FineWeb-Edu token occurrences, fused AdamW, FP16, B16, five-minute cap; 20-step checkpoint then fresh worker restore. This standalone operational smoke is NOT the final exact shared-code production gate. Do not start duplicate execution. Recheck status, fetch actual terminal logs, append V6 to test-08.md if complete/error, add raw logs/metrics/metadata to corresponding run folder and update index. Exclude cancellations. Latest quota observed 1805.507923s used of 108000s, refresh Dec12 00:00 UTC; recheck actual availability.
+Test 8 V7 completed and passed operational smoke: [report](runs/test-08.md). Both ranks restored step20; 261 updates over 32,768 repeated FineWeb-Edu tokens. No active job observed at archive time. Exact source archived; output checkpoint listed, independent notebook restoration still pending. Do not launch long training. Next: actual compatible inherited initialization and production data/gate implementation.
 
 ## Repository state and blockers
 
@@ -48,4 +48,4 @@ Unfinished (do not infer completion from code presence):
 
 ## Next action
 
-First inspect Test8 V6 status/logs and record terminal results. Then complete the shared gate and production data/initialization path. Use separate feature branches and PRs into `pixel-2-research-plan`. Do not merge into `master`.
+Test8 V7 terminal results archived. Complete the shared gate and production data/initialization path. Use separate feature branches and PRs into `pixel-2-research-plan`. Do not merge into `master`.
