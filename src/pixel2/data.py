@@ -9,13 +9,13 @@ def digest(path):
         for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
     return h.hexdigest()
 
-def load_manifest(path,cfg):
+def load_manifest(path,cfg,allow_pilot=False):
     path=Path(path);m=json.loads(path.read_text())
     if m["sequence_length"]!=cfg.sequence_length or m["vocab"]!=cfg.vocab or m["temperature"]!=2:
         raise ValueError("Manifest/model mismatch")
     if not m.get("tokenizer_revision") or not m.get("teacher_revisions") or not m.get("dataset_provenance"):
         raise ValueError("Missing provenance")
-    if m.get("synthetic",True):
+    if m.get("synthetic",True) and not allow_pilot:
         raise ValueError("Production readiness requires non-synthetic source data")
     train=m["train"];dev=m["dev"]
     if not train or not dev or {x["sha256"] for x in train}&{x["sha256"] for x in dev}:
