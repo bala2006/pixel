@@ -1,0 +1,34 @@
+{
+  "id": "smoke-v4",
+  "version": 4,
+  "status": "COMPLETE",
+  "metadata": {
+    "id": 150293647,
+    "ref": "sekhar826/pixel-2-distillation-smoke-01",
+    "title": "Pixel 2 Distillation Smoke 01",
+    "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "slug": "pixel-2-distillation-smoke-01",
+    "last_run_time": "2026-12-04T16:30:53.892255500Z",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "category_ids": [
+      "gpu"
+    ],
+    "enable_tpu": false,
+    "current_version_number": 4,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "output_files": [
+    "ddp-result.json",
+    "pilot-metrics.json",
+    "pilot-report.json",
+    "pilot_worker.py",
+    "teacher-cache.pt"
+  ],
+  "source_snapshot": "../../experiments/smoke-v3.py",
+  "provenance": "Kaggle connector latest version; stdout/stderr captured verbatim, signed output URLs excluded"
+}
