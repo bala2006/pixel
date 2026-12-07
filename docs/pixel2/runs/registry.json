@@ -86,10 +86,10 @@
       "id": "test4-v2",
       "experiment": "Full depth",
       "version": 2,
-      "status": "RUNNING",
-      "evidence": "Submission and latest status",
-      "metrics": "Awaiting analysis",
-      "notes": "Relaunched at user request after Test 3 completed; original source, 600s cap."
+      "status": "FAILED",
+      "evidence": "Full log + metadata + error trace",
+      "metrics": "Text cache completed; no student updates",
+      "notes": "Vision tokenizer mapping mismatch at 473.669s; full-depth DDP never reached."
     }
   ]
 }
