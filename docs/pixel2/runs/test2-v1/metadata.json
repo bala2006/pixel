@@ -1,0 +1,34 @@
+{
+  "id": "test2-v1",
+  "version": 1,
+  "status": "COMPLETE",
+  "metadata": {
+    "id": 150301237,
+    "ref": "sekhar826/pixel-2-test2-throughput",
+    "title": "Pixel 2 Test2 Throughput",
+    "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "slug": "pixel-2-test2-throughput",
+    "last_run_time": "2026-12-04T16:31:08.169924500Z",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "category_ids": [
+      "gpu"
+    ],
+    "enable_tpu": false,
+    "current_version_number": 1,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "output_files": [
+    "benchmark-results.json",
+    "ddp-result.json",
+    "pilot-report.json",
+    "pilot_worker.py",
+    "teacher-cache.pt"
+  ],
+  "source_snapshot": "../../experiments/test2-throughput.py",
+  "provenance": "Kaggle connector latest version; stdout/stderr captured verbatim, signed output URLs excluded"
+}
