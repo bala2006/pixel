@@ -131,10 +131,19 @@
       "id": "test5-standalone-v1",
       "experiment": "Full-depth throughput",
       "version": 1,
-      "status": "RUNNING",
-      "evidence": "Independent notebook submission",
-      "metrics": "8 cases planned",
-      "notes": "Fresh standalone Test 5 requested after cancellation of combined and standalone Test 6 notebooks. Dual T4, 600s cap. Test 6 not relaunched."
+      "status": "FAILED",
+      "evidence": "Logs, metadata, error",
+      "metrics": "No timed cases",
+      "notes": "Both ranks failed initial output equivalence check; actual discrepancy not logged."
+    },
+    {
+      "id": "test6-standalone-v2",
+      "experiment": "Functional compression recovery",
+      "version": 2,
+      "status": "SUBMITTED",
+      "evidence": "Fresh standalone submission",
+      "metrics": "8 cases and 256 planned updates",
+      "notes": "Same source as standalone V1; dual T4, 600-second cap; user requested fresh restart."
     }
   ]
 }
