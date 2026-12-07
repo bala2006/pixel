@@ -134,7 +134,7 @@ def main():
     setup();del ref;clean()
     # Loss forward and gradient equivalence for actual inherited logits.
     with torch.no_grad():z0=forward(x[:4]).detach().float()
-    y=tr[:4,1:].to(dev);p=ps[:4,:128].to(dev);i=ix[:4,:128].to(dev);tail=(1-p.sum(-1)).clamp_min(0)
+    y=tr[:4,1:].to(dev);p=ps[:4,:,:128].to(dev);i=ix[:4,:,:128].to(dev);tail=(1-p.sum(-1)).clamp_min(0)
     def loss_grad(fn):
         z=z0.detach().requires_grad_(True);v=fn(z,y,p,i,tail);g=torch.autograd.grad(v,z)[0];return v.detach(),g.detach()
     a,g=loss_grad(ref_loss);b,h=loss_grad(direct_loss)
@@ -176,7 +176,7 @@ def main():
         opt=torch.optim.AdamW(model.parameters(),lr=2e-4,**({'fused':True} if opt_kind=='fused' else {'foreach':opt_kind=='foreach'}));scaler=torch.amp.GradScaler('cuda',init_scale=128.)
         before=evaluate();torch.cuda.reset_peak_memory_stats(dev);logs=[]
         for j in range(steps):
-            offset=j*batch;xx=tr[offset:offset+batch,:128].to(dev);yy=tr[offset:offset+batch,1:].to(dev);p=ps[offset:offset+batch,:k].to(dev);i=ix[offset:offset+batch,:k].to(dev);t=(1-p.sum(-1)).clamp_min(0)
+            offset=j*batch;xx=tr[offset:offset+batch,:128].to(dev);yy=tr[offset:offset+batch,1:].to(dev);p=ps[offset:offset+batch,:,:k].to(dev);i=ix[offset:offset+batch,:,:k].to(dev);t=(1-p.sum(-1)).clamp_min(0)
             dist.barrier();sync();s=time.perf_counter();opt.zero_grad(set_to_none=True)
             with torch.autocast('cuda',dtype=torch.float16):loss=nested_loss(ddp(xx),lambda z:fn(z,yy,p,i,t))
             finite=(~torch.isfinite(loss)).int();dist.all_reduce(finite,op=dist.ReduceOp.MAX)
