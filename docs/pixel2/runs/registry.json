@@ -116,6 +116,15 @@
       "evidence": "Raw logs, metadata, exact source, structured error",
       "metrics": "0 student updates; failure at 60.135s",
       "notes": "In-place update of inference tensor; corrected in test8-readiness-v2.py."
+    },
+    {
+      "id": "test8-v7",
+      "version": 7,
+      "experiment": "Operational readiness",
+      "status": "PASSED / OPERATIONAL SMOKE ONLY",
+      "metrics": "261 updates; 7.0759 GiB; 5487.61 resumed-phase tok/s",
+      "evidence": "Full raw logs, exact source, metadata, metrics CSV and chart",
+      "notes": "Fresh-process restore step20; 32768-token repeated cache; no production authorization."
     }
   ]
 }

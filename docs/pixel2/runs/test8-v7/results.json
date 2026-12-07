@@ -1,0 +1,108 @@
+{
+  "version": 7,
+  "status": "PASSED_OPERATIONAL_SMOKE_ONLY",
+  "updates": 261,
+  "token_occurrences": 1069056,
+  "source_token_occurrences": 32768,
+  "elapsed_seconds": 254.80957579612732,
+  "end_to_end_tokens_per_second": 4195.5095159192515,
+  "first8_mean_loss": 7.946986973285675,
+  "last8_mean_loss": 3.1936614215373993,
+  "peak_allocated_gib": 7.075893402099609,
+  "final_phase_tokens_per_second": 5487.608851442596,
+  "amp_scales": [
+    128
+  ],
+  "grad_norm_range": [
+    0.4703194200992584,
+    2.439138174057007
+  ],
+  "events": [
+    {
+      "t": 43.248450183,
+      "stage": "teacher_loaded",
+      "teacher": "LiquidAI/LFM2.5-350M",
+      "revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+      "gpu": 0
+    },
+    {
+      "t": 47.605607289,
+      "stage": "teacher_loaded",
+      "teacher": "LiquidAI/LFM2.5-230M",
+      "revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+      "gpu": 1
+    },
+    {
+      "t": 51.744644065,
+      "stage": "cache_progress",
+      "rows": 4,
+      "total_rows": 256
+    },
+    {
+      "t": 52.913257202,
+      "stage": "cache_progress",
+      "rows": 68,
+      "total_rows": 256
+    },
+    {
+      "t": 53.920196594,
+      "stage": "cache_progress",
+      "rows": 132,
+      "total_rows": 256
+    },
+    {
+      "t": 54.929019508,
+      "stage": "cache_progress",
+      "rows": 196,
+      "total_rows": 256
+    },
+    {
+      "t": 56.185688648,
+      "stage": "data_ready",
+      "dataset": "HuggingFaceFW/fineweb-edu",
+      "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "teachers": {
+        "LiquidAI/LFM2.5-350M": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+        "LiquidAI/LFM2.5-230M": "40cb2ad3b3044d5a41eee083a6103c8b523afa45"
+      },
+      "tokens": 32768,
+      "scope": "real text subset, operational smoke only; not production corpus"
+    },
+    {
+      "t": 81.797089227,
+      "stage": "phase_complete",
+      "step": 20,
+      "start_step": 0
+    },
+    {
+      "t": 97.840785453,
+      "stage": "restored",
+      "rank": 0,
+      "step": 20
+    },
+    {
+      "t": 97.915122718,
+      "stage": "restored",
+      "rank": 1,
+      "step": 20
+    },
+    {
+      "t": 279.959615526,
+      "stage": "phase_complete",
+      "step": 261,
+      "start_step": 20
+    },
+    {
+      "t": 282.119357476,
+      "stage": "test8_complete",
+      "status": "passed",
+      "scope": "operational text smoke; production corpus, vision and transferred initialization not validated",
+      "elapsed_seconds": 254.80957579612732
+    }
+  ],
+  "output_filenames": [
+    "checkpoint.pt",
+    "teacher-cache.pt",
+    "train_worker.py"
+  ]
+}
