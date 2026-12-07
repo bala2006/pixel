@@ -158,10 +158,19 @@
       "id": "test5-standalone-v3",
       "experiment": "Full-depth throughput",
       "version": 3,
-      "status": "SUBMITTED",
-      "evidence": "Fresh notebook submission",
+      "status": "CANCELLED",
+      "evidence": "Kaggle cancellation acknowledged",
+      "metrics": "No verified results",
+      "notes": "Cancelled before V4 fresh submission; source unchanged."
+    },
+    {
+      "id": "test5-standalone-v4",
+      "experiment": "Full-depth throughput",
+      "version": 4,
+      "status": "RUNNING",
+      "evidence": "Kaggle RUNNING response",
       "metrics": "8 cases planned; FP32/AMP/gradient preflight",
-      "notes": "V2 cancellation confirmed with empty logs. V3 reruns identical corrected V2 source; dual T4, 600s cap."
+      "notes": "V3 cancellation confirmed. V4 uses identical corrected V2 source; dual T4, 600s cap. No results yet."
     }
   ]
 }
