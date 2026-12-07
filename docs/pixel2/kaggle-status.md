@@ -1,3 +1,3 @@
-# Kaggle research status
+# Kaggle operational status
 
-See [terminal results](runs/README.md) and [registry](runs/registry.json). Tests 1–6 have terminal evidence. Test 7 evaluates training performance and Test 8 will test the exact eight-hour entry point on real data. No production run is authorized until the gate passes.
+Snapshot 2026-12-07: Test8 V6 was confirmed running on Kaggle (ID150318570), corrected standalone operational smoke, five-minute cap. See [notebook](https://www.kaggle.com/code/sekhar826/pixel-2-test8-readiness) and [handoff](HANDOFF.md). This is a live-status snapshot, not a terminal run record. Recheck before launching another attempt. Tests 1–8 terminal evidence is indexed in [reports](runs/README.md) and [registry](runs/registry.json). No eight-hour run authorized.

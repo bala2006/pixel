@@ -10,8 +10,8 @@ One chronological report per experiment. Only failed or completed executions are
 | [04 — Full depth](test-04.md) | V3: 40 updates, fresh-process checkpoint recovery |
 | [05 — Dispatch](test-05.md) | V6: 3496.65 tok/s, exact output match on validation |
 | [06 — Recovery](test-06.md) | V5: best agreement 40%, partial recovery |
-
 | [07 — Optimization](test-07.md) | V2: 6236.69 tok/s, 81 updates |
+| [08 — Readiness](test-08.md) | V4: cache preparation failed; no student updates |
 
 [Registry](registry.json) · [Protocol](PROTOCOL.md)
 

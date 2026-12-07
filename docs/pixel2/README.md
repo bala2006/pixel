@@ -3,3 +3,5 @@
 [Architecture](architecture.md) · [Distillation](distillation.md) · [Training](training.md) · [Experiment reports](runs/README.md) · [Executable experiments](../../experiments/pixel2)
 
 Compact nested Flash/Pro student research. Verified prototype: 162.18M parameters, 12 layers, miniature vision encoder. Planned production model, quality, mobile decoding and full teacher transfer are not yet validated. Preserve the three eight-hour training sessions behind reproducible readiness gates.
+
+[Current research handoff](HANDOFF.md) · [Branch policy](CONTRIBUTING.md) · [Kaggle operational status](kaggle-status.md)
