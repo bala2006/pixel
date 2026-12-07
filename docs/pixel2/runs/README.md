@@ -11,13 +11,19 @@ Start here for the reproducible research history. Each Kaggle version is a disti
 | [test2-v1](test2-v1/README.md) | Throughput | PASSED | Full log + structured results + CSV |
 | [test3-v1](test3-v1/README.md) | Weight compression | CANCELLED | Observed cancellation + exact source |
 | [test4-v1](test4-v1/README.md) | Full depth | CANCELLED | Observed cancellation + exact source |
-| [test3-v2](test3-v2/README.md) | Weight compression | SUBMITTED | Exact source + submission |
+| [test3-v2](test3-v2/README.md) | Weight compression | CANCELLED | Observed cancellation |
+| [test3-v3](test3-v3/README.md) | Weight compression | COMPLETE / FIDELITY POOR | All 12 cases + logs + plots |
+| [test4-v2](test4-v2/README.md) | Full depth | RUNNING | Latest status; analysis pending |
 
 ## Verified results
 
 ![Smoke V4 loss](smoke-v4/loss.svg)
 
 ![Test 2 throughput](test2-v1/throughput.svg)
+
+![Test 3 prediction agreement](test3-v3/agreement.svg)
+
+![Test 3 KL divergence](test3-v3/kl.svg)
 
 ## How to read these results
 
