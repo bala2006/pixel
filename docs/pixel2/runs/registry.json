@@ -117,6 +117,15 @@
       "evidence": "Source + combined notebook submission",
       "metrics": "8 cases, 256 updates planned",
       "notes": "Two independent teachers; weighted SVD vs random initialization; ranks 128/256; held-out CE/KL/agreement; frozen teacher backbone."
+    },
+    {
+      "id": "test6-standalone-v1",
+      "experiment": "Functional compression recovery",
+      "version": 1,
+      "status": "SUBMITTED",
+      "evidence": "Independent notebook submission; status empty",
+      "metrics": "8 cases, 256 updates planned",
+      "notes": "User requested separate allocation while combined notebook queued. Same exact source as combined Test 6; duplicate execution possible if both start. Cap 600 seconds."
     }
   ]
 }
