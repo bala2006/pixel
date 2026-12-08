@@ -2,6 +2,8 @@
 
 Approved 2026-12-09. This is a prospective research and evidence plan, not a claim that the hypotheses are proven. It applies to both Flash and Pro and to the entire generation-2 lineage. The goal is a reproducible evidence package sufficient to write a defensible research paper by the end of Pixel 2 training and evaluation. A failed or null hypothesis is a valid finding; do not redefine success to conceal it.
 
+The [mandatory recording and reproducibility rules](rules.md) define exact file contracts and archival workflow for all evidence.
+
 ## Working paper and contribution
 
 Working title: **Pixel 2: Compute-Constrained Knowledge Transfer and Nested Mixture-of-Experts Training for Compact Language Models**.
