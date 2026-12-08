@@ -8,4 +8,6 @@ Compact nested Flash/Pro student research. Verified prototype: 162.18M parameter
 
 ## Mandatory completion scope
 
+[Rules for every experiment and both variants](rules.md) — required evidence files, recording, reproducibility and GitHub archival protocol.
+
 [Research-paper readiness and evidence gates](research-paper-readiness.md) — Pixel 2 is complete for research purposes only when its selected scientific claims are supported by reproducible controlled experiments, independent benchmarks, transparent limitations and a manuscript-ready evidence bundle.
