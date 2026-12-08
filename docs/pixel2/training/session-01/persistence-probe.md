@@ -49,3 +49,10 @@ The SaveAndRunAll submission for version 8 was rejected before launch with `Maxi
 Kaggle accepted SaveAndRunAll and created notebook version 9; the notebook output URL references session ID `379683266`. Repeated session-status queries return an empty object, the session log and file listing are empty, and the quota remains `5663.996s used / 0s reserved`. Requests for `pixel2-smoke/smoke-results.json` and `__results__.html` return signed URLs that currently respond 404. The private checkpoint dataset remains version 1 at 96 bytes.
 
 This is an accepted notebook version with execution **unconfirmed**; it is not evidence of a running or completed smoke. Do not submit another copy while session 379683266 is unresolved. Next, use Kaggle's available session/output APIs to establish whether the session is queued, running, or failed; only retry if it has definitively ended without running. No readiness gate or eight-hour session has passed.
+
+
+## 20-minute session watch — 2026-12-08
+
+A read-only 20-poll watch for Kaggle session `379683266` completed without any status change: `get_notebook_session_status(v9)` remained empty, session logs and file listings stayed empty, and GPU quota stayed at `5663.996s used / 0s reserved`. The checkpoint dataset remained private version 1 with 96 bytes. These results do not prove either a running job or a failed job. No cancellation or duplicate submission was issued.
+
+Continuation blocker: the Kaggle connector does not expose whether this accepted session is queued, running, or failed, and the named `@dev-6b16a25a687881918cbcfd7cf1887fcd` executor is not available in the active tool roster. Resume by resolving the existing session in an authorized Kaggle session interface; if it definitively failed without execution, retry the saved version 8 smoke once. Do not start the eight-hour job until smoke and independent restoration pass.
