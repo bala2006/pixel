@@ -1,0 +1,17 @@
+{
+  "id": 150326688,
+  "ref": "sekhar826/pixel-2-session1-stream-readiness",
+  "title": "Pixel 2 Session1 Stream Readiness",
+  "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+  "slug": "pixel-2-session1-stream-readiness",
+  "last_run_time": "2026-12-04T18:55:45.241693100Z",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "enable_tpu": false,
+  "current_version_number": 1,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

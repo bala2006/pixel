@@ -1,0 +1,41 @@
+{
+  "checkpoint_sha256": "bcf3dce971fabacee32ce49b234ac1e96c5ccaec5604826cad11d248e33247f7",
+  "step": 12,
+  "total_tokens": 49152,
+  "validation": {
+    "flash": {
+      "full_kl": 2.053895950317383,
+      "ce": 10.714463233947754,
+      "agreement": 0.00439453125,
+      "accuracy": 0.0032958984375,
+      "teacher_accuracy": 0.0703125,
+      "perplexity": 45002.04598029846
+    },
+    "pro": {
+      "full_kl": 2.0532467365264893,
+      "ce": 10.711753845214844,
+      "agreement": 0.00439453125,
+      "accuracy": 0.0032958984375,
+      "teacher_accuracy": 0.0703125,
+      "perplexity": 44880.28297011183
+    }
+  },
+  "test": {
+    "flash": {
+      "full_kl": 2.0300092697143555,
+      "ce": 10.743850708007812,
+      "agreement": 0.0040283203125,
+      "accuracy": 0.0020751953125,
+      "teacher_accuracy": 0.0692138671875,
+      "perplexity": 46344.16661770131
+    },
+    "pro": {
+      "full_kl": 2.0293784141540527,
+      "ce": 10.740922927856445,
+      "agreement": 0.00390625,
+      "accuracy": 0.001953125,
+      "teacher_accuracy": 0.0692138671875,
+      "perplexity": 46208.67952154357
+    }
+  }
+}

@@ -52,6 +52,9 @@ class Block(nn.Module):
             keys=idx.flatten()
             order=keys.argsort(stable=True)
             counts=torch.bincount(keys,minlength=e).tolist()
+            if getattr(self,'record_routes',False):
+                if not hasattr(self,'route_counts'): self.route_counts={}
+                self.route_counts['pro' if pro else 'flash']=counts
             rows=order//k
             routed=flat.index_select(0,rows)
             weights=vals.flatten().index_select(0,order)
@@ -85,6 +88,7 @@ class Pixel2(nn.Module):
         nn.init.xavier_uniform_(self.up.weight)
         self.blocks=nn.ModuleList(Block(i,grouped) for i in range(N))
         self.norm=nn.LayerNorm(D)
+        self.fast_head=False
         # Feasibility encoder only, not final 30M vision architecture.
         self.vision=nn.Sequential(nn.Conv2d(3,64,5,stride=2,padding=2),nn.SiLU(),nn.Conv2d(64,128,3,stride=2,padding=1),nn.SiLU(),nn.Conv2d(128,256,3,stride=2,padding=1),nn.SiLU(),nn.AdaptiveAvgPool2d(1),nn.Flatten(),nn.Linear(256,D))
     def one(self,ids,pro,img=None):
@@ -95,8 +99,12 @@ class Pixel2(nn.Module):
             x,p=b(x,pro)
             aux=aux+len(p)*p.square().sum()-1.
         h=self.norm(x)
-        with torch.autocast(device_type=h.device.type,enabled=False):
-            z=F.linear(F.linear(h.float(),self.up.weight.float().T),self.emb.weight.float())
+        if self.fast_head:
+            # Autocast FP16 output projection candidate; sensitive softmax/loss stay FP32.
+            z=F.linear(F.linear(h,self.up.weight.T),self.emb.weight).float()
+        else:
+            with torch.autocast(device_type=h.device.type,enabled=False):
+                z=F.linear(F.linear(h.float(),self.up.weight.float().T),self.emb.weight.float())
         return (z[:,1:] if img is not None else z),aux/N
     def forward(self,ids,img=None):
         return self.one(ids,False,img),self.one(ids,True,img)

@@ -1,0 +1,3 @@
+# Readiness V14 — failed at worker launch
+
+Kaggle ERROR. Pinned inherited initialization fallback succeeded, 648988273 bytes, SHA-256 21f9a840dba3762ada0148c4272559e6eb9385733d5751465f7aa94e5767a39d (matches previous candidate). Distributed worker launch failed with `No module named pixel2.session1_stream_worker`: source was downloaded under experiments/pixel2 rather than src/pixel2. Zero updates; no private checkpoint published. V15 copies byte-identical pinned worker into package and runs fresh-process import and CLI preflight before initialization recreation. All existing safety gates retained. Cancelled V11–V13 excluded. No production authorization.
