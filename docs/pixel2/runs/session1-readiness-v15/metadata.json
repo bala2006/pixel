@@ -1,0 +1,99 @@
+{
+  "notebook": {
+    "id": 150326688,
+    "ref": "sekhar826/pixel-2-session1-stream-readiness",
+    "title": "Pixel 2 Session1 Stream Readiness",
+    "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "slug": "pixel-2-session1-stream-readiness",
+    "last_run_time": "2026-12-05T06:58:14.666961700Z",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_internet": true,
+    "enable_tpu": false,
+    "current_version_number": 15,
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "status": {
+    "status": "CANCEL_REQUESTED"
+  },
+  "dataset": {
+    "id": 14140061,
+    "ref": "sekhar826/pixel-2-session1-checkpoints",
+    "subtitle": "",
+    "creator_name": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "total_bytes": "3886012603",
+    "last_updated": "2026-12-08T06:35:40.053Z",
+    "is_private": true,
+    "license_name": "Other (specified in description)",
+    "description": "",
+    "owner_name": "MOOLE BALA CHANDRA SEKHAR REDDY",
+    "owner_ref": "sekhar826",
+    "title": "Pixel 2 Session 1 Checkpoints",
+    "view_count": 2,
+    "current_version_number": 2,
+    "usability_rating": 0.375,
+    "tags": [
+      {
+        "ref": "pre-trained model",
+        "name": "pre-trained model",
+        "description": "",
+        "full_path": "admin > pre-trained model",
+        "competition_count": 2,
+        "dataset_count": 702838,
+        "script_count": 301,
+        "total_count": 703141
+      }
+    ],
+    "versions": [
+      {
+        "version_number": 2,
+        "creation_date": "2026-12-08T06:35:40.053Z",
+        "creator_name": "MOOLE BALA CHANDRA SEKHAR REDDY",
+        "creator_ref": "pixel-2-session1-checkpoints",
+        "version_notes": "Pixel 2 Session 1 step 3",
+        "status": "Ready"
+      },
+      {
+        "version_number": 1,
+        "creation_date": "2026-12-07T19:43:28.187Z",
+        "creator_name": "MOOLE BALA CHANDRA SEKHAR REDDY",
+        "creator_ref": "pixel-2-session1-checkpoints",
+        "version_notes": "Initial release",
+        "status": "Ready"
+      }
+    ],
+    "thumbnail_image_url": "https://storage.googleapis.com/kaggle-datasets-images/new-version-temp-images/default-backgrounds-61.png-31261514/dataset-thumbnail.png"
+  },
+  "files": {
+    "dataset_files": [
+      {
+        "name": "checkpoint-step-000000000002-5afb40ae642a.pt",
+        "creation_date": "2026-12-08T06:36:14.831Z",
+        "total_bytes": "1943003723"
+      },
+      {
+        "name": "checkpoint-step-000000000002-5afb40ae642a.pt.sha256",
+        "creation_date": "2026-12-08T06:35:41.933Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "checkpoint-step-000000000003-71d3c95032c6.pt",
+        "creation_date": "2026-12-08T06:36:15.040Z",
+        "total_bytes": "1943006219"
+      },
+      {
+        "name": "checkpoint-step-000000000003-71d3c95032c6.pt.sha256",
+        "creation_date": "2026-12-08T06:35:41.945Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "manifest.json",
+        "creation_date": "2026-12-08T06:35:41.942Z",
+        "total_bytes": "2531"
+      }
+    ]
+  }
+}
