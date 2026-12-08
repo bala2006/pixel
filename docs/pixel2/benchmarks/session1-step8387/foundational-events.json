@@ -1,0 +1,225 @@
+[
+  {
+    "stage": "loaded",
+    "checkpoint": 8387,
+    "params_teacher": 354483968
+  },
+  {
+    "stage": "text_result",
+    "split": "validation",
+    "model": "LFM2.5-350M",
+    "n": 8192,
+    "ce": 9.766720116138458,
+    "ppl": 17443.46076502936,
+    "accuracy": 0.0650634765625,
+    "seconds": 56.03168665000004
+  },
+  {
+    "stage": "text_result",
+    "split": "validation",
+    "model": "Pixel Flash",
+    "n": 8192,
+    "ce": 5.209955841302872,
+    "ppl": 183.08597317716962,
+    "accuracy": 0.213623046875,
+    "seconds": 7.678765268999996
+  },
+  {
+    "stage": "text_result",
+    "split": "validation",
+    "model": "Pixel Pro",
+    "n": 8192,
+    "ce": 5.196386694908142,
+    "ppl": 180.61843187940823,
+    "accuracy": 0.2156982421875,
+    "seconds": 9.554213869000023
+  },
+  {
+    "stage": "text_result",
+    "split": "test",
+    "model": "LFM2.5-350M",
+    "n": 8192,
+    "ce": 9.780017912387848,
+    "ppl": 17676.969486907517,
+    "accuracy": 0.062744140625,
+    "seconds": 56.67791106499999
+  },
+  {
+    "stage": "text_result",
+    "split": "test",
+    "model": "Pixel Flash",
+    "n": 8192,
+    "ce": 5.202962338924408,
+    "ppl": 181.81002785206266,
+    "accuracy": 0.2159423828125,
+    "seconds": 7.492601949000004
+  },
+  {
+    "stage": "text_result",
+    "split": "test",
+    "model": "Pixel Pro",
+    "n": 8192,
+    "ce": 5.182968556880951,
+    "ppl": 178.2110561996139,
+    "accuracy": 0.2197265625,
+    "seconds": 9.537218593000034
+  },
+  {
+    "stage": "mc_result",
+    "benchmark": "ARC-Easy",
+    "model": "LFM2.5-350M",
+    "n": 32,
+    "correct": 10,
+    "accuracy": 0.3125,
+    "seconds": 34.751579918000004,
+    "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+  },
+  {
+    "stage": "mc_result",
+    "benchmark": "ARC-Easy",
+    "model": "Pixel Flash",
+    "n": 32,
+    "correct": 11,
+    "accuracy": 0.34375,
+    "seconds": 8.867568909,
+    "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+  },
+  {
+    "stage": "mc_result",
+    "benchmark": "ARC-Easy",
+    "model": "Pixel Pro",
+    "n": 32,
+    "correct": 11,
+    "accuracy": 0.34375,
+    "seconds": 11.730736755999999,
+    "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+  },
+  {
+    "stage": "mc_result",
+    "benchmark": "HellaSwag",
+    "model": "LFM2.5-350M",
+    "n": 32,
+    "correct": 9,
+    "accuracy": 0.28125,
+    "seconds": 83.54781847000004,
+    "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+  },
+  {
+    "stage": "mc_result",
+    "benchmark": "HellaSwag",
+    "model": "Pixel Flash",
+    "n": 32,
+    "correct": 8,
+    "accuracy": 0.25,
+    "seconds": 14.247420822000095,
+    "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+  },
+  {
+    "stage": "mc_result",
+    "benchmark": "HellaSwag",
+    "model": "Pixel Pro",
+    "n": 32,
+    "correct": 8,
+    "accuracy": 0.25,
+    "seconds": 18.87554610299992,
+    "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+  },
+  {
+    "stage": "benchmark_complete",
+    "results": {
+      "validation": {
+        "LFM2.5-350M": {
+          "n": 8192,
+          "ce": 9.766720116138458,
+          "ppl": 17443.46076502936,
+          "accuracy": 0.0650634765625,
+          "seconds": 56.03168665000004
+        },
+        "Pixel Flash": {
+          "n": 8192,
+          "ce": 5.209955841302872,
+          "ppl": 183.08597317716962,
+          "accuracy": 0.213623046875,
+          "seconds": 7.678765268999996
+        },
+        "Pixel Pro": {
+          "n": 8192,
+          "ce": 5.196386694908142,
+          "ppl": 180.61843187940823,
+          "accuracy": 0.2156982421875,
+          "seconds": 9.554213869000023
+        }
+      },
+      "test": {
+        "LFM2.5-350M": {
+          "n": 8192,
+          "ce": 9.780017912387848,
+          "ppl": 17676.969486907517,
+          "accuracy": 0.062744140625,
+          "seconds": 56.67791106499999
+        },
+        "Pixel Flash": {
+          "n": 8192,
+          "ce": 5.202962338924408,
+          "ppl": 181.81002785206266,
+          "accuracy": 0.2159423828125,
+          "seconds": 7.492601949000004
+        },
+        "Pixel Pro": {
+          "n": 8192,
+          "ce": 5.182968556880951,
+          "ppl": 178.2110561996139,
+          "accuracy": 0.2197265625,
+          "seconds": 9.537218593000034
+        }
+      },
+      "ARC-Easy": {
+        "LFM2.5-350M": {
+          "n": 32,
+          "correct": 10,
+          "accuracy": 0.3125,
+          "seconds": 34.751579918000004,
+          "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+        },
+        "Pixel Flash": {
+          "n": 32,
+          "correct": 11,
+          "accuracy": 0.34375,
+          "seconds": 8.867568909,
+          "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+        },
+        "Pixel Pro": {
+          "n": 32,
+          "correct": 11,
+          "accuracy": 0.34375,
+          "seconds": 11.730736755999999,
+          "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+        }
+      },
+      "HellaSwag": {
+        "LFM2.5-350M": {
+          "n": 32,
+          "correct": 9,
+          "accuracy": 0.28125,
+          "seconds": 83.54781847000004,
+          "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+        },
+        "Pixel Flash": {
+          "n": 32,
+          "correct": 8,
+          "accuracy": 0.25,
+          "seconds": 14.247420822000095,
+          "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+        },
+        "Pixel Pro": {
+          "n": 32,
+          "correct": 8,
+          "accuracy": 0.25,
+          "seconds": 18.87554610299992,
+          "method": "zero-shot length-normalized continuation log likelihood; max 128 input tokens"
+        }
+      }
+    },
+    "errors": {}
+  }
+]
