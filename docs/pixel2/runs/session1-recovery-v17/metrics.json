@@ -1,0 +1,44 @@
+{
+  "checkpoint_sha256": "bcf3dce971fabacee32ce49b234ac1e96c5ccaec5604826cad11d248e33247f7",
+  "step": 12,
+  "total_tokens": 49152,
+  "loss": 11.662908554077148,
+  "grad_norm": 12.468083381652832,
+  "lr": 0.00000393216,
+  "allocated_gib": 8.191421508789062,
+  "reserved_gib": 8.4765625,
+  "tokens_per_second": 1346.1688255464542,
+  "elapsed_s": 62.28590314200005,
+  "validation": {
+    "flash": {
+      "full_kl": 2.053895950317383,
+      "ce": 10.714463233947754,
+      "agreement": 0.00439453125,
+      "accuracy": 0.0032958984375,
+      "teacher_accuracy": 0.0703125
+    },
+    "pro": {
+      "full_kl": 2.0532467365264893,
+      "ce": 10.711753845214844,
+      "agreement": 0.00439453125,
+      "accuracy": 0.0032958984375,
+      "teacher_accuracy": 0.0703125
+    }
+  },
+  "test": {
+    "flash": {
+      "full_kl": 2.0300092697143555,
+      "ce": 10.743850708007812,
+      "agreement": 0.0040283203125,
+      "accuracy": 0.0020751953125,
+      "teacher_accuracy": 0.0692138671875
+    },
+    "pro": {
+      "full_kl": 2.0293784141540527,
+      "ce": 10.740922927856445,
+      "agreement": 0.00390625,
+      "accuracy": 0.001953125,
+      "teacher_accuracy": 0.0692138671875
+    }
+  }
+}

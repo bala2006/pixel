@@ -1,0 +1,3 @@
+# V17 — independent recovery passed; matched control timed out
+
+Actual fresh remote download, SHA-256 verification of steps 2/12, checksum-sidecar corruption fallback to step 2, embedded state and all 12 training-history rows verified. Resume 12→13 completed and both ranks exited 0 after NCCL cleanup. Step 13 local only. Matched control had 38s remaining, used it on setup/evaluation and performed zero updates; timeout not a model failure. Final Kaggle status ERROR. Only matched control remained under the existing gate. V18 executes only matched control with identical pinned worker, data, seed and training schedule. No production launch until it passes and incremental telemetry changes are validated.
