@@ -65,6 +65,8 @@ class PersistentCheckpointTests(unittest.TestCase):
             state,entry=ckpt.load_latest(td)
             self.assertEqual(entry,first)
             ckpt.repair_local_manifest(td,entry)
+            self.assertFalse((Path(td)/second["file"]).exists())
+            self.assertTrue((Path(td)/"quarantine"/second["file"]).exists())
             third=ckpt.write_generation(td,self.state(2,entry["sha256"]),self.identity)
             state,entry=ckpt.load_latest(td)
             self.assertEqual(entry,third)

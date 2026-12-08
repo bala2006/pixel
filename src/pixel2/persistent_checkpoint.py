@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import pickle
 import shutil
 import tempfile
 from pathlib import Path
@@ -164,7 +165,7 @@ def load_latest(root: str | Path, map_location: str = "cpu") -> tuple[dict[str, 
             if REQUIRED_STATE-state.keys() or state["step"]!=entry["step"] or state["total_tokens"]!=entry["total_tokens"] or state["parent_checkpoint"]!=entry["parent_sha256"]:
                 raise ValueError("Checkpoint payload/manifest progress mismatch")
             return state, entry
-        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+        except (OSError, ValueError, KeyError, RuntimeError, EOFError, pickle.UnpicklingError) as exc:
             failures.append(f"{entry.get('file')}: {exc}")
     raise RuntimeError("No valid checkpoint generation: " + "; ".join(failures))
 
@@ -177,7 +178,20 @@ def repair_local_manifest(root, recovered_entry):
     if recovered_entry not in entries:raise ValueError("Recovery entry absent from manifest")
     _verify_entry(root,recovered_entry)
     if entries[0]==recovered_entry:return manifest
-    # Keep corrupt files for diagnosis; later verified publication may prune them.
+    # A deterministic replay may produce exactly the same filename as the bad
+    # generation. Move abandoned files outside the live generation namespace
+    # first, keeping the verified older checkpoint accessible even on a crash.
+    quarantine=root/"quarantine"
+    quarantine.mkdir(exist_ok=True)
+    for item in entries:
+        if item==recovered_entry:continue
+        for name in (item["file"],item["file"]+".sha256"):
+            source=root/name
+            if source.exists() or source.is_symlink():
+                target=quarantine/name
+                if target.exists() or target.is_symlink():target=quarantine/(name+"."+next(tempfile._get_candidate_names()))
+                os.replace(source,target)
+    _fsync_dir(quarantine)
     repaired={**manifest,"generations":[recovered_entry],"latest_verified_sha256":recovered_entry["sha256"]}
     _atomic_json(root/"manifest.json",repaired)
     return repaired

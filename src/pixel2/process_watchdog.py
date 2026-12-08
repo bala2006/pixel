@@ -1,14 +1,14 @@
 """Linux child process watchdog; never waits for pipe EOF."""
 import json, os, signal, subprocess, tempfile, time
 
-def run_bounded(label, cmd, cwd, env=None, timeout=300, completion_grace=None, retain_updates=True):
+def run_bounded(label, cmd, cwd, env=None, timeout=300, completion_grace=None, retain_updates=True, isolated_group=True):
     start=time.monotonic(); last=start; complete=None; events=[]; offset=0; pending=b""
     def log(stage, **extra):
         print(json.dumps({"stage":stage,"phase":label,**extra}),flush=True)
     log("process_start",timeout_s=timeout)
     with tempfile.TemporaryFile(mode="w+b",dir=cwd) as out:
         reader=os.open(f"/proc/self/fd/{out.fileno()}",os.O_RDONLY)
-        p=None
+        p=None; succeeded=False
         def drain():
             nonlocal offset,pending,complete
             while True:
@@ -25,12 +25,13 @@ def run_bounded(label, cmd, cwd, env=None, timeout=300, completion_grace=None, r
                         if retain_updates or e["stage"]!="update":events.append(e)
                         if e["stage"]=="complete": complete=time.monotonic()
         try:
-            p=subprocess.Popen(cmd,cwd=cwd,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
+            p=subprocess.Popen(cmd,cwd=cwd,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=isolated_group)
             while True:
                 drain(); now=time.monotonic(); rc=p.poll()
                 if rc is not None:
                     drain(); log("process_exit",returncode=rc,elapsed_s=round(now-start,2))
                     if rc: raise RuntimeError(f"{label} returned {rc}")
+                    succeeded=True
                     return events
                 if now-start>=timeout or (complete is not None and completion_grace is not None and now-complete>=completion_grace):
                     raise TimeoutError(f"{label} deadline exceeded; complete_seen={complete is not None}")
@@ -39,12 +40,17 @@ def run_bounded(label, cmd, cwd, env=None, timeout=300, completion_grace=None, r
                     last=now
                 time.sleep(.25)
         finally:
-            if p is not None and p.poll() is None:
-                try: os.killpg(p.pid,signal.SIGTERM)
-                except ProcessLookupError: pass
-                try: p.wait(timeout=3)
-                except subprocess.TimeoutExpired:
-                    try: os.killpg(p.pid,signal.SIGKILL)
-                    except ProcessLookupError: pass
-                    p.wait(timeout=3)
+            # Root supervisors own a process group; nested upload/download
+            # commands stay in it so root cancellation also kills them.
+            if p is not None and not succeeded:
+                def send(sig):
+                    try:
+                        if isolated_group:os.killpg(p.pid,sig)
+                        elif p.poll() is None:p.send_signal(sig)
+                    except ProcessLookupError:pass
+                send(signal.SIGTERM)
+                try:p.wait(timeout=3)
+                except subprocess.TimeoutExpired:pass
+                if isolated_group or p.poll() is None:send(signal.SIGKILL)
+                p.wait(timeout=3)
             os.close(reader)

@@ -161,7 +161,7 @@ def main():
                 cli=shutil.which('kaggle')
                 if not cli:raise RuntimeError('Kaggle CLI unavailable; refusing local-only checkpoint')
                 t0=time.monotonic()
-                run_bounded('checkpoint_upload',[cli,'datasets','version','-p',str(snapshot),'-m',note,'-r','zip'],out,timeout=120)
+                run_bounded('checkpoint_upload',[cli,'datasets','version','-p',str(snapshot),'-m',note,'-r','zip'],out,timeout=120,isolated_group=False)
                 emit({'stage':'dataset_publish','step':step,'returncode':0,'duration_s':time.monotonic()-t0})
                 shutil.rmtree(snapshot,ignore_errors=True)
                 # Preproduction launcher independently verifies remote bytes. Production does so before pruning.
