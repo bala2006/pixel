@@ -253,6 +253,25 @@
       "evidence": "foundation-recovery-2026-12-09/preproduction-smoke/events.json",
       "log": "foundation-recovery-2026-12-09/preproduction-smoke/execution.log.txt",
       "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "session1-ce-production-v2",
+      "experiment": "Session 1 CE production",
+      "version": 1,
+      "status": "CANCELLED / REMOTE VERIFICATION FAILURE",
+      "metrics": "1015 new updates; checkpoint 10532; verified metrics; 41,145,059 accounted tokens",
+      "evidence": "session1-ce-production-2026-12-09/checkpoint-10532-report.json",
+      "log": "session1-ce-production-2026-12-09/v2-execution.log.txt",
+      "report": "session1-ce-production-2026-12-09/README.md"
+    },
+    {
+      "id": "session1-ce-production-v3",
+      "experiment": "Session 1 CE production",
+      "version": 2,
+      "status": "RUNNING AT SNAPSHOT / NOT YET VALIDATED",
+      "metrics": "Resume pinned 10532; first update not verified; metadata-only remote checks and local fallback",
+      "evidence": "session1-ce-production-2026-12-09/v3-accessible-events.json",
+      "report": "session1-ce-production-2026-12-09/README.md"
     }
   ]
 }
