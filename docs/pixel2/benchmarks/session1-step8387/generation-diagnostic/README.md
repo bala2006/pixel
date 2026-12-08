@@ -1,0 +1,3 @@
+# Fast generation diagnostic V1
+
+Read-only CPU FP32 checkpoint 8387, exact SHA and source verified. 300s notebook limit, internal soft cutoff 245s. Three paired raw/chat prompts, native teacher generation, student greedy generation, first-token top-8 and stop mass, diagnostic-only stop masking on first prompt pair, raw token traces, cache/prefix parity. No training or model modifications. Model load/download time counts toward timeout; coverage may be partial. Initialization comparison and training-target audit are separate follow-up tasks. Results not yet available. Do not interpret forced non-stop output as a fix.
