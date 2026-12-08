@@ -1,0 +1,5 @@
+{
+  "status": "RUNNING",
+  "events": [],
+  "limitation": "Live API may omit logs; user-supplied startup excerpt separately summarized in README."
+}
