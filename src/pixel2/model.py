@@ -52,6 +52,9 @@ class Block(nn.Module):
             keys=idx.flatten()
             order=keys.argsort(stable=True)
             counts=torch.bincount(keys,minlength=e).tolist()
+            if getattr(self,'record_routes',False):
+                if not hasattr(self,'route_counts'): self.route_counts={}
+                self.route_counts['pro' if pro else 'flash']=counts
             rows=order//k
             routed=flat.index_select(0,rows)
             weights=vals.flatten().index_select(0,order)

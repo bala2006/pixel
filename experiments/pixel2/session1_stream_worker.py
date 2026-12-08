@@ -11,6 +11,9 @@ from .model import Pixel2
 from .losses import text_loss,nested_loss
 from .data import digest
 from . import persistent_checkpoint as checkpoint
+from .process_watchdog import run_bounded
+from .checkpoint_metrics import publish_metrics
+from .remote_checkpoint import retrieve
 from torch.nn import functional as F
 NAMES=['LiquidAI/LFM2.5-350M','LiquidAI/LFM2.5-230M']
 REVS=['9921cd4d82c0e3986887aa4b376f9446729ef8a3','40cb2ad3b3044d5a41eee083a6103c8b523afa45']
@@ -57,12 +60,13 @@ def ident(init,tok,dataset_license):
     return {'config':CFG,'schedule':SCHEDULE,'initial_sha':digest(init),'data':DATA,'data_revision':REV,'dataset_license':dataset_license,'tokenizer_revision':REVS[0],'tokenizer_sha256':hashlib.sha256(vocab).hexdigest(),'teacher_revisions':dict(zip(NAMES,REVS)),'source_revision':os.environ.get('PIXEL_SOURCE_REVISION','unknown'),'runner_sha256':os.environ.get('PIXEL_RUNNER_SHA256','unknown'),'source':{p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))},'torch':str(torch.__version__),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'world':2}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate')
+    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate');p.add_argument('--preproduction',action='store_true')
     a=p.parse_args();wall=time.monotonic()
     if a.long and (a.control or a.steps or not a.gate or not a.resume or not 1<=a.seconds<=27600):raise ValueError('Long mode requires gated resume')
-    if not a.long and (not 1<=a.steps<=100 or not 1<=a.seconds<=600):raise ValueError('Pilot bounds')
+    if not a.long and (not 1<=a.steps<=1000 or not 1<=a.seconds<=300):raise ValueError('Pilot bounds')
+    if a.preproduction and (a.long or a.control or a.resume or not a.publish_test):raise ValueError('Preproduction requires fresh publication test')
     rank=int(os.environ['LOCAL_RANK']);torch.cuda.set_device(rank);d=torch.device('cuda',rank)
-    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=1800))
+    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=300))
     try:
         assert dist.get_world_size()==2 and all('T4' in torch.cuda.get_device_name(i) for i in range(2))
         torch.manual_seed(42);tok=AutoTokenizer.from_pretrained(NAMES[0],revision=REVS[0])
@@ -84,12 +88,12 @@ def main():
         opt=torch.optim.AdamW(model.parameters(),lr=CFG['lr'],fused=True)
         scheduler=torch.optim.lr_scheduler.LambdaLR(opt,lr_lambda=lambda update:lr_multiplier(update*4096))
         scaler=torch.amp.GradScaler('cuda',init_scale=128.,growth_interval=1000)
-        step=0;state=None;parent_checkpoint=None;last_saved_step=-1;last_metrics={}
+        step=0;state=None;parent_checkpoint=None;last_saved_step=-1;last_metrics={};history=[];routes={'flash':[[0]*10 for _ in model.blocks],'pro':[[0]*15 for _ in model.blocks]}
         if a.resume:
             s,entry=checkpoint.load_latest(ckpt_root)
             if s['identity']!=identity:raise ValueError('Resume identity mismatch')
             model.load_state_dict(s['model']);opt.load_state_dict(s['optimizer']);scheduler.load_state_dict(s['scheduler']);scaler.load_state_dict(s['scaler']);step=s['step'];state=s['dataset_cursor'];state['pending']=s['pending_data']
-            rs=s['rank_states'][rank];torch.set_rng_state(rs['cpu']);torch.cuda.set_rng_state(rs['cuda'],d);random.setstate(rs['python']);parent_checkpoint=entry['sha256'];del s
+            rs=s['rank_states'][rank];torch.set_rng_state(rs['cpu']);torch.cuda.set_rng_state(rs['cuda'],d);random.setstate(rs['python']);parent_checkpoint=entry['sha256'];history=s.get('training_history',[]);routes=s.get('route_counts',routes);del s
         stream=Stream(tok,state=state)
         dv=Stream(tok,split='validation').take(CFG['eval_rows'])[rank*(CFG['eval_rows']//2):(rank+1)*(CFG['eval_rows']//2)]
         test_rows=Stream(tok,split='test').take(CFG['eval_rows'])[rank*(CFG['eval_rows']//2):(rank+1)*(CFG['eval_rows']//2)]
@@ -132,22 +136,28 @@ def main():
             rank_states=[None]*2;dist.all_gather_object(rank_states,local)
             sampling=[{'python':r['python'],'numpy_state':'not_used'} for r in rank_states]
             if rank==0 and step!=last_saved_step:
-                payload={'model':model.state_dict(),'optimizer':opt.state_dict(),'scheduler':scheduler.state_dict(),'scaler':scaler.state_dict(),'step':step,'total_tokens':step*4096,'dataset_cursor':cursor,'pending_data':pending,'rank_states':rank_states,'sampling_state':sampling,'identity':identity,'metrics':last_metrics,'parent_checkpoint':parent_checkpoint}
+                payload={'model':model.state_dict(),'optimizer':opt.state_dict(),'scheduler':scheduler.state_dict(),'scaler':scaler.state_dict(),'step':step,'total_tokens':step*4096,'dataset_cursor':cursor,'pending_data':pending,'rank_states':rank_states,'sampling_state':sampling,'identity':identity,'metrics':last_metrics,'parent_checkpoint':parent_checkpoint,'training_history':history,'route_counts':routes}
                 t0=time.monotonic();entry=checkpoint.write_generation(ckpt_root,payload,identity);parent_checkpoint=entry['sha256'];last_saved_step=step
                 emit({'stage':'checkpoint','step':step,'sha256':entry['sha256'],'bytes':entry['bytes'],'serialization_s':time.monotonic()-t0})
             if rank==0 and publish:
                 if len(checkpoint._read_manifest(ckpt_root)['generations'])<2:raise RuntimeError('Need two complete generations before publication')
                 snapshot=checkpoint.make_publication_snapshot(ckpt_root,out/'publish')
+                latest=checkpoint._read_manifest(ckpt_root)['generations'][0]
+                publish_metrics(snapshot,latest,last_metrics,history,routes)
                 meta={'title':'Pixel 2 Session 1 Checkpoints','id':DATASET_SLUG,'licenses':[{'name':'other'}],'isPrivate':True}
                 (snapshot/'dataset-metadata.json').write_text(json.dumps(meta,indent=2))
                 cli=shutil.which('kaggle')
                 if not cli:raise RuntimeError('Kaggle CLI unavailable; refusing local-only checkpoint')
                 t0=time.monotonic()
-                r=subprocess.run([cli,'datasets','version','-p',str(snapshot),'-m',f'Pixel 2 Session 1 step {step}','-r','zip'],capture_output=True,text=True,timeout=2400)
-                emit({'stage':'dataset_publish','step':step,'returncode':r.returncode,'duration_s':time.monotonic()-t0,'stdout':r.stdout[-2000:],'stderr':r.stderr[-2000:]})
-                if r.returncode:raise RuntimeError('Private Kaggle checkpoint publication failed')
+                run_bounded('checkpoint_upload',[cli,'datasets','version','-p',str(snapshot),'-m',f'Pixel 2 Session 1 step {step}','-r','zip'],out,timeout=120)
+                emit({'stage':'dataset_publish','step':step,'returncode':0,'duration_s':time.monotonic()-t0})
                 shutil.rmtree(snapshot,ignore_errors=True)
-                checkpoint.prune_local_generations(ckpt_root,keep=2)
+                # Preproduction launcher independently verifies remote bytes. Production does so before pruning.
+                if a.long:
+                    remote_root,remote_manifest=retrieve(DATASET_SLUG,out/'remote-verify',latest['sha256'],identity,timeout=150)
+                    emit({'stage':'remote_verified','step':step,'sha256':latest['sha256']})
+                    shutil.rmtree(out/'remote-verify',ignore_errors=True)
+                    checkpoint.prune_local_generations(ckpt_root,keep=2)
             dist.barrier()
         begin=step;ts=time.monotonic();last=ts;teacher_time=0.;student_time=0.;torch.cuda.reset_peak_memory_stats(d)
         while True:
@@ -160,7 +170,9 @@ def main():
                 p=torch.cat(ps);i=torch.cat(ix);tail=torch.cat(tails)
             torch.cuda.synchronize();teacher_time+=time.monotonic()-tt;tt=time.monotonic()
             opt.zero_grad(set_to_none=True)
+            for block in model.blocks: block.record_routes=True
             with torch.autocast('cuda',dtype=torch.float16):loss=nested_loss(ddp(x),lambda z:text_loss(z,y,p,i,tail))
+            for block in model.blocks: block.record_routes=False
             bad=(~torch.isfinite(loss)).int();dist.all_reduce(bad,op=dist.ReduceOp.MAX)
             if bad.item():raise FloatingPointError('Nonfinite loss')
             scaler.scale(loss).backward();scaler.unscale_(opt);norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
@@ -172,17 +184,26 @@ def main():
             torch.cuda.synchronize();student_time+=time.monotonic()-tt;step+=1
             mem=torch.tensor([torch.cuda.max_memory_allocated(d)/2**30,torch.cuda.max_memory_reserved(d)/2**30],device=d);dist.all_reduce(mem,op=dist.ReduceOp.MAX)
             if mem[0]>13 or mem[1]>14.3:raise MemoryError('Memory guard')
-            loss_value=float(loss.detach());grad_value=float(norm)
-            emit({'stage':'update','step':step,'loss':loss_value,'grad':grad_value,'allocated_gib':float(mem[0]),'reserved_gib':float(mem[1]),'tokens_per_second':(step-begin)*4096/(time.monotonic()-ts)})
+            loss_mean=loss.detach().float().clone();dist.all_reduce(loss_mean);loss_value=float(loss_mean)/2;grad_value=float(norm)
+            route_tensor=torch.tensor([v for mode in ('flash','pro') for block in model.blocks for v in block.route_counts[mode]],device=d,dtype=torch.long);dist.all_reduce(route_tensor)
+            flat=route_tensor.tolist();offset=0
+            for mode in ('flash','pro'):
+                for counts in routes[mode]:
+                    for j in range(len(counts)): counts[j]+=flat[offset];offset+=1
+            row={'step':step,'total_tokens':step*4096,'loss':loss_value,'grad_norm':grad_value,'lr':opt.param_groups[0]['lr'],'allocated_gib':float(mem[0]),'reserved_gib':float(mem[1]),'tokens_per_second':(step-begin)*4096/(time.monotonic()-ts),'elapsed_s':time.monotonic()-wall}
+            history.append(row);emit({'stage':'update',**row,'grad':grad_value})
             del loss,x,y,p,i,tail,ps,ix,tails
-            last_metrics={'step':step,'loss':loss_value,'grad_norm':grad_value,'lr':opt.param_groups[0]['lr']}
-            if a.publish_test: persist(publish=False)
+            last_metrics=dict(row)
+            if a.publish_test and step==begin+2: persist(publish=False)
             if a.long and time.monotonic()-last>=900:
-                last_metrics={'step':step,'validation':eval_model(dv),'lr':opt.param_groups[0]['lr']};emit({'stage':'dev','step':step,'metrics':last_metrics['validation']});persist(publish=True);last=time.monotonic()
+                last_metrics={**row,'validation':eval_model(dv),'test':eval_model(test_rows)};emit({'stage':'dev','step':step,'metrics':last_metrics['validation']});persist(publish=True);last=time.monotonic()
         if step==begin:raise RuntimeError('No optimizer progress')
-        metrics={'validation':eval_model(dv),'test':eval_model(test_rows)};last_metrics={'step':step,**metrics,'lr':opt.param_groups[0]['lr']}
+        metrics={'validation':eval_model(dv),'test':eval_model(test_rows)};last_metrics={**row,**metrics}
         if not a.control:persist(publish=(a.long or a.publish_test))
         latest=checkpoint._read_manifest(ckpt_root)['generations'][0] if not a.control else None
         emit({'stage':'complete','start_step':begin,'step':step,'identity':identity,'heldout':metrics,'checkpoint_sha':None if latest is None else latest['sha256'],'teacher_data_seconds':teacher_time,'student_seconds':student_time,'wall_seconds':time.monotonic()-wall,'tokens':(step-begin)*4096,'peak_alloc_gib':float(mem[0]),'peak_reserved_gib':float(mem[1])})
-    finally:dist.destroy_process_group()
+    finally:
+        print(json.dumps({'stage':'shutdown_start','rank':rank}),flush=True)
+        dist.destroy_process_group()
+        print(json.dumps({'stage':'shutdown_complete','rank':rank}),flush=True)
 if __name__=='__main__':main()

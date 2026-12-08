@@ -185,7 +185,9 @@ def make_publication_snapshot(
             source = _verify_entry(root, entry)
             for src in (source, root / f"{entry['file']}.sha256"):
                 target = staging / src.name
-                shutil.copyfile(src, target)
+                # Immutable files can be linked safely; cross-device fallback preserves bytes.
+                try: os.link(src,target)
+                except OSError: shutil.copyfile(src,target)
                 with target.open("rb") as f:
                     os.fsync(f.fileno())
         _atomic_json(staging / "manifest.json", {
