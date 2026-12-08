@@ -57,6 +57,20 @@ class PersistentCheckpointTests(unittest.TestCase):
             self.assertEqual(restored["step"], 1)
             self.assertEqual(entry["sha256"], first["sha256"])
 
+    def test_fallback_can_continue_checkpoint_chain(self):
+        with tempfile.TemporaryDirectory() as td:
+            first=ckpt.write_generation(td,self.state(1),self.identity)
+            second=ckpt.write_generation(td,self.state(2,first["sha256"]),self.identity)
+            with (Path(td)/second["file"]).open("ab") as f:f.write(b"corrupt")
+            state,entry=ckpt.load_latest(td)
+            self.assertEqual(entry,first)
+            ckpt.repair_local_manifest(td,entry)
+            third=ckpt.write_generation(td,self.state(2,entry["sha256"]),self.identity)
+            state,entry=ckpt.load_latest(td)
+            self.assertEqual(entry,third)
+            self.assertEqual(state["step"],2)
+            self.assertEqual(len(ckpt._read_manifest(Path(td))["generations"]),2)
+
     def test_publish_snapshot_contains_two_verified_generations(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td) / "root"

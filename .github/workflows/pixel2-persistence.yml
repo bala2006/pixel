@@ -1,0 +1,23 @@
+name: Pixel 2 persistence and telemetry
+on:
+  pull_request:
+    branches: [pixel-2-research-plan]
+    paths: ['src/pixel2/**','tests/pixel2/**','experiments/pixel2/**','.github/workflows/pixel2-persistence.yml']
+  push:
+    branches: ['pixel2/session1-stream-readiness']
+    paths: ['src/pixel2/**','tests/pixel2/**','experiments/pixel2/**','.github/workflows/pixel2-persistence.yml']
+permissions:
+  contents: read
+jobs:
+  cpu-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m compileall -q src/pixel2 experiments/pixel2 tests/pixel2
+      - run: PYTHONPATH=src python -m unittest discover -s tests/pixel2 -p 'test_metric_segments.py' -v
+      - run: PYTHONPATH=src python -m unittest discover -s tests/pixel2 -p 'test_persistent_checkpoint.py' -v

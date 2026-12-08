@@ -25,6 +25,16 @@ class SegmentTests(unittest.TestCase):
             with (p/CSV).open("a") as f:f.write("corrupt")
             with self.assertRaisesRegex(ValueError,"checksum"):verify_segment(p,record,index)
             with self.assertRaisesRegex(ValueError,"checksum"):resume_segment(p,e,rows,[])
+    def test_resume_rejects_metrics_value_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);entry={"step":2,"sha256":"e"*64};rows=self.rows(1,2)
+            write_segment(p,entry,rows,[])
+            rows[0]["loss"]=100
+            with self.assertRaisesRegex(ValueError,"differ"):resume_segment(p,entry,rows,[])
+    def test_nonfinite_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows=self.rows(1,2);rows[0]["loss"]=float("nan")
+            with self.assertRaisesRegex(ValueError,"Nonfinite"):write_segment(Path(tmp),{"step":2,"sha256":"f"*64},rows,[])
     def test_gap_and_duplicate_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);e={"step":3,"sha256":"d"*64}

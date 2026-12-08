@@ -161,10 +161,26 @@ def load_latest(root: str | Path, map_location: str = "cpu") -> tuple[dict[str, 
             state = torch.load(path, map_location=map_location, weights_only=False)
             if state.get("identity") != manifest.get("identity"):
                 raise ValueError("Checkpoint identity/manifest mismatch")
+            if REQUIRED_STATE-state.keys() or state["step"]!=entry["step"] or state["total_tokens"]!=entry["total_tokens"] or state["parent_checkpoint"]!=entry["parent_sha256"]:
+                raise ValueError("Checkpoint payload/manifest progress mismatch")
             return state, entry
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
             failures.append(f"{entry.get('file')}: {exc}")
     raise RuntimeError("No valid checkpoint generation: " + "; ".join(failures))
+
+
+def repair_local_manifest(root, recovered_entry):
+    """Branch from the verified older generation; never change remote evidence."""
+    root=Path(root)
+    manifest=_read_manifest(root)
+    entries=manifest["generations"]
+    if recovered_entry not in entries:raise ValueError("Recovery entry absent from manifest")
+    _verify_entry(root,recovered_entry)
+    if entries[0]==recovered_entry:return manifest
+    # Keep corrupt files for diagnosis; later verified publication may prune them.
+    repaired={**manifest,"generations":[recovered_entry],"latest_verified_sha256":recovered_entry["sha256"]}
+    _atomic_json(root/"manifest.json",repaired)
+    return repaired
 
 
 def make_publication_snapshot(

@@ -67,7 +67,7 @@ def main():
     if not a.long and (not 1<=a.steps<=1000 or not 1<=a.seconds<=300):raise ValueError('Pilot bounds')
     if a.preproduction and (a.long or a.control or a.resume or not a.publish_test):raise ValueError('Preproduction requires fresh publication test')
     rank=int(os.environ['LOCAL_RANK']);torch.cuda.set_device(rank);d=torch.device('cuda',rank)
-    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=300))
+    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=420 if a.long else 300))
     try:
         assert dist.get_world_size()==2 and all('T4' in torch.cuda.get_device_name(i) for i in range(2))
         torch.manual_seed(42);tok=AutoTokenizer.from_pretrained(NAMES[0],revision=REVS[0])
@@ -78,7 +78,7 @@ def main():
         identity=ident(a.init,tok,dataset_license);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);ckpt_root=out/'generations'
         if a.long:
             gate=json.loads(Path(a.gate).read_text())
-            if gate.get('status')!='passed' or gate.get('identity')!=identity or not gate.get('quality_pass') or not gate.get('resume_pass'):raise ValueError('Gate mismatch')
+            if gate.get('status')!='passed' or gate.get('identity')!=identity or any(gate.get(k) is not True for k in ('quality_pass','resume_pass','remote_verified','metrics_verified','incremental_metrics_pass','process_exit_pass')):raise ValueError('Gate mismatch: exact production source and incremental telemetry evidence required')
             _,verified=checkpoint.load_latest(ckpt_root)
             if verified['sha256']!=gate['checkpoint_sha']:raise ValueError('Gate checkpoint mismatch')
         teachers=[AutoModelForCausalLM.from_pretrained(n,revision=r,torch_dtype=torch.float16).eval().to(d) for n,r in zip(NAMES,REVS)]
@@ -96,6 +96,10 @@ def main():
             model.load_state_dict(s['model']);opt.load_state_dict(s['optimizer']);scheduler.load_state_dict(s['scheduler']);scaler.load_state_dict(s['scaler']);step=s['step'];state=s['dataset_cursor'];state['pending']=s['pending_data']
             rs=s['rank_states'][rank];torch.set_rng_state(rs['cpu']);torch.cuda.set_rng_state(rs['cuda'],d);random.setstate(rs['python']);parent_checkpoint=entry['sha256'];history=s.get('training_history',[]);metric_catalog=s.get('metric_catalog',[]);routes=s.get('route_counts',routes)
             if a.long: history,metric_catalog=resume_segment(ckpt_root,entry,history,metric_catalog)
+            recovered=[None]*2;dist.all_gather_object(recovered,entry['sha256'])
+            if recovered[0]!=recovered[1]:raise RuntimeError('Rank recovery identity divergence')
+            if rank==0:checkpoint.repair_local_manifest(ckpt_root,entry)
+            dist.barrier()
             del s
         stream=Stream(tok,state=state)
         dv=Stream(tok,split='validation').take(CFG['eval_rows'])[rank*(CFG['eval_rows']//2):(rank+1)*(CFG['eval_rows']//2)]
@@ -177,9 +181,9 @@ def main():
             if a.long and publish:
                 # All ranks release only after rank zero completed durable verification.
                 ack=[metric_catalog if rank==0 else None];dist.broadcast_object_list(ack,src=0);metric_catalog=ack[0];history.clear()
-        begin=step;ts=time.monotonic();next_checkpoint=ts+CFG['checkpoint_seconds'];teacher_time=0.;student_time=0.;torch.cuda.reset_peak_memory_stats(d)
+        begin=step;ts=time.monotonic();next_checkpoint=wall+CFG['checkpoint_seconds'];teacher_time=0.;student_time=0.;torch.cuda.reset_peak_memory_stats(d)
         while True:
-            stop=torch.tensor(int((a.steps and step-begin>=a.steps) or time.monotonic()-wall>=a.seconds-(270 if a.long else 20)),device=d);dist.all_reduce(stop,op=dist.ReduceOp.MAX)
+            stop=torch.tensor(int((a.steps and step-begin>=a.steps) or time.monotonic()-wall>=a.seconds-(360 if a.long else 20)),device=d);dist.all_reduce(stop,op=dist.ReduceOp.MAX)
             if stop.item():break
             tt=time.monotonic();rows=stream.take(32)[rank*16:(rank+1)*16];x=rows[:,:128].to(d);y=rows[:,1:].to(d);ps=[];ix=[];tails=[]
             with torch.no_grad():
@@ -209,7 +213,8 @@ def main():
                 for counts in routes[mode]:
                     for j in range(len(counts)): counts[j]+=flat[offset];offset+=1
             row={'step':step,'total_tokens':step*4096,'loss':loss_value,'grad_norm':grad_value,'lr':opt.param_groups[0]['lr'],'allocated_gib':float(mem[0]),'reserved_gib':float(mem[1]),'tokens_per_second':(step-begin)*4096/(time.monotonic()-ts),'elapsed_s':time.monotonic()-wall}
-            history.append(row);emit({'stage':'update',**row,'grad':grad_value})
+            history.append(row)
+            if not a.long or step%25==0:emit({'stage':'update',**row,'grad':grad_value})
             del loss,x,y,p,i,tail,ps,ix,tails
             last_metrics=dict(row)
             if a.publish_test and step==begin+2: persist(publish=False)

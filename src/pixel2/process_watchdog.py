@@ -1,7 +1,7 @@
 """Linux child process watchdog; never waits for pipe EOF."""
 import json, os, signal, subprocess, tempfile, time
 
-def run_bounded(label, cmd, cwd, env=None, timeout=300, completion_grace=None):
+def run_bounded(label, cmd, cwd, env=None, timeout=300, completion_grace=None, retain_updates=True):
     start=time.monotonic(); last=start; complete=None; events=[]; offset=0; pending=b""
     def log(stage, **extra):
         print(json.dumps({"stage":stage,"phase":label,**extra}),flush=True)
@@ -22,7 +22,7 @@ def run_bounded(label, cmd, cwd, env=None, timeout=300, completion_grace=None):
                     try: e=json.loads(line)
                     except ValueError: continue
                     if isinstance(e,dict) and "stage" in e:
-                        events.append(e)
+                        if retain_updates or e["stage"]!="update":events.append(e)
                         if e["stage"]=="complete": complete=time.monotonic()
         try:
             p=subprocess.Popen(cmd,cwd=cwd,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
