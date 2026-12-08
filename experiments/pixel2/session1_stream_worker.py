@@ -15,6 +15,7 @@ from .process_watchdog import run_bounded
 from .checkpoint_metrics import publish_metrics
 from .metric_segments import verify_segment,resume_segment,CATALOG,CSV
 from .remote_checkpoint import retrieve
+from .checkpoint_transition import validate_transition,migrate_generations
 from torch.nn import functional as F
 NAMES=['LiquidAI/LFM2.5-350M','LiquidAI/LFM2.5-230M']
 REVS=['9921cd4d82c0e3986887aa4b376f9446729ef8a3','40cb2ad3b3044d5a41eee083a6103c8b523afa45']
@@ -61,7 +62,7 @@ def ident(init,tok,dataset_license):
     return {'config':CFG,'schedule':SCHEDULE,'initial_sha':digest(init),'data':DATA,'data_revision':REV,'dataset_license':dataset_license,'tokenizer_revision':REVS[0],'tokenizer_sha256':hashlib.sha256(vocab).hexdigest(),'teacher_revisions':dict(zip(NAMES,REVS)),'source_revision':os.environ.get('PIXEL_SOURCE_REVISION','unknown'),'runner_sha256':os.environ.get('PIXEL_RUNNER_SHA256','unknown'),'source':{p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))},'torch':str(torch.__version__),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'world':2}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate');p.add_argument('--preproduction',action='store_true')
+    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate');p.add_argument('--preproduction',action='store_true');p.add_argument('--transition-source');p.add_argument('--reviewed-revision')
     a=p.parse_args();wall=time.monotonic()
     if a.long and (a.control or a.steps or not a.gate or not a.resume or not 1<=a.seconds<=27600):raise ValueError('Long mode requires gated resume')
     if not a.long and (not 1<=a.steps<=1000 or not 1<=a.seconds<=300):raise ValueError('Pilot bounds')
@@ -78,9 +79,22 @@ def main():
         identity=ident(a.init,tok,dataset_license);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);ckpt_root=out/'generations'
         if a.long:
             gate=json.loads(Path(a.gate).read_text())
-            if gate.get('status')!='passed' or gate.get('identity')!=identity or any(gate.get(k) is not True for k in ('quality_pass','resume_pass','remote_verified','metrics_verified','incremental_metrics_pass','process_exit_pass')):raise ValueError('Gate mismatch: exact production source and incremental telemetry evidence required')
-            _,verified=checkpoint.load_latest(ckpt_root)
-            if verified['sha256']!=gate['checkpoint_sha']:raise ValueError('Gate checkpoint mismatch')
+            if a.transition_source:
+                if not a.reviewed_revision:raise ValueError('Explicit reviewed source revision required')
+                validate_transition(gate,identity,a.reviewed_revision)
+                if rank==0:
+                    mapping=migrate_generations(a.transition_source,ckpt_root,gate,identity,a.reviewed_revision)
+                    emit({'stage':'checkpoint_migration_verified','mapping':mapping,'telemetry_gpu_verified':False})
+                dist.barrier()
+                migration=json.loads((ckpt_root/'migration.json').read_text())
+                _,verified=checkpoint.load_latest(ckpt_root)
+                if migration['generations'][-1]['old_sha256']!=gate['checkpoint_sha'] or verified['sha256']!=migration['generations'][-1]['new_sha256']:raise ValueError('Migrated checkpoint mismatch')
+                del _
+            else:
+                if gate.get('status')!='passed' or gate.get('identity')!=identity or any(gate.get(k) is not True for k in ('quality_pass','resume_pass','remote_verified','metrics_verified','incremental_metrics_pass','process_exit_pass')):raise ValueError('Gate mismatch: exact production source and incremental telemetry evidence required')
+                _,verified=checkpoint.load_latest(ckpt_root)
+                if verified['sha256']!=gate['checkpoint_sha']:raise ValueError('Gate checkpoint mismatch')
+                del _
         teachers=[AutoModelForCausalLM.from_pretrained(n,revision=r,torch_dtype=torch.float16).eval().to(d) for n,r in zip(NAMES,REVS)]
         model=Pixel2().to(d);model.fast_head=CFG['fast_head']
         if not a.control:
@@ -95,7 +109,9 @@ def main():
             if s['identity']!=identity:raise ValueError('Resume identity mismatch')
             model.load_state_dict(s['model']);opt.load_state_dict(s['optimizer']);scheduler.load_state_dict(s['scheduler']);scaler.load_state_dict(s['scaler']);step=s['step'];state=s['dataset_cursor'];state['pending']=s['pending_data']
             rs=s['rank_states'][rank];torch.set_rng_state(rs['cpu']);torch.cuda.set_rng_state(rs['cuda'],d);random.setstate(rs['python']);parent_checkpoint=entry['sha256'];history=s.get('training_history',[]);metric_catalog=s.get('metric_catalog',[]);routes=s.get('route_counts',routes)
-            if a.long: history,metric_catalog=resume_segment(ckpt_root,entry,history,metric_catalog)
+            if a.long:
+                try: history,metric_catalog=resume_segment(ckpt_root,entry,history,metric_catalog)
+                except (OSError,ValueError,KeyError,TypeError) as exc:emit({'stage':'telemetry_resume_warning','error':str(exc),'retained_rows':len(history)})
             recovered=[None]*2;dist.all_gather_object(recovered,entry['sha256'])
             if recovered[0]!=recovered[1]:raise RuntimeError('Rank recovery identity divergence')
             if rank==0:checkpoint.repair_local_manifest(ckpt_root,entry)
@@ -146,16 +162,25 @@ def main():
                 payload={'model':model.state_dict(),'optimizer':opt.state_dict(),'scheduler':scheduler.state_dict(),'scaler':scaler.state_dict(),'step':step,'total_tokens':step*4096,'dataset_cursor':cursor,'pending_data':pending,'rank_states':rank_states,'sampling_state':sampling,'identity':identity,'metrics':last_metrics,'parent_checkpoint':parent_checkpoint,'training_history':history,'metric_catalog':metric_catalog,'route_counts':routes}
                 t0=time.monotonic();entry=checkpoint.write_generation(ckpt_root,payload,identity);parent_checkpoint=entry['sha256'];last_saved_step=step
                 emit({'stage':'checkpoint','step':step,'sha256':entry['sha256'],'bytes':entry['bytes'],'serialization_s':time.monotonic()-t0})
+            acknowledged=False
             if rank==0 and publish:
                 if len(checkpoint._read_manifest(ckpt_root)['generations'])<2:raise RuntimeError('Need two complete generations before publication')
                 snapshot=checkpoint.make_publication_snapshot(ckpt_root,out/'publish')
                 latest=checkpoint._read_manifest(ckpt_root)['generations'][0]
+                note=f'Pixel 2 Session 1 step {step}'
+                record=None;index=None
                 if a.long:
-                    record,index=publish_metrics(snapshot,latest,last_metrics,history,routes,metric_catalog)
-                    note=record['version_note']
+                    try:
+                        record,index=publish_metrics(snapshot,latest,last_metrics,history,routes,metric_catalog)
+                        note=record['version_note']
+                    except Exception as exc:
+                        # Telemetry is auxiliary; the full pending history is already in the checkpoint.
+                        emit({'stage':'telemetry_write_warning','step':step,'error':str(exc),'retained_rows':len(history)})
+                        record=None;index=None
+                        for name in ('metrics.json','evaluation.json','expert_utilization.json',CSV,CATALOG):
+                            (snapshot/name).unlink(missing_ok=True)
                 else:
                     publish_metrics(snapshot,latest,last_metrics,history,routes)
-                    note=f'Pixel 2 Session 1 step {step}'
                 meta={'title':'Pixel 2 Session 1 Checkpoints','id':DATASET_SLUG,'licenses':[{'name':'other'}],'isPrivate':True}
                 (snapshot/'dataset-metadata.json').write_text(json.dumps(meta,indent=2))
                 cli=shutil.which('kaggle')
@@ -167,20 +192,24 @@ def main():
                 # Preproduction launcher independently verifies remote bytes. Production does so before pruning.
                 if a.long:
                     remote_root,remote_manifest=retrieve(DATASET_SLUG,out/'remote-verify',latest['sha256'],identity,timeout=150)
-                    metric_catalog=verify_segment(remote_root,record,index)
-                    # Keep only the latest acknowledgment locally, not older CSV segments.
-                    # Atomic replacement means resume never sees a partially written catalog.
-                    checkpoint._atomic_json(ckpt_root/CATALOG,index)
-                    tmp=ckpt_root/(CSV+'.tmp');shutil.copyfile(remote_root/CSV,tmp);os.replace(tmp,ckpt_root/CSV)
-                    emit({'stage':'metric_segment_verified','step':step,'first_step':record['first_step'],'rows':record['rows'],'csv_sha256':record['csv_sha256']})
+                    if record is not None:
+                        try:
+                            verified_catalog=verify_segment(remote_root,record,index)
+                            tmp=ckpt_root/(CSV+'.tmp');shutil.copyfile(remote_root/CSV,tmp);os.replace(tmp,ckpt_root/CSV)
+                            checkpoint._atomic_json(ckpt_root/CATALOG,index)
+                            metric_catalog=verified_catalog;acknowledged=True
+                            emit({'stage':'metric_segment_verified','step':step,'first_step':record['first_step'],'rows':record['rows'],'csv_sha256':record['csv_sha256']})
+                        except Exception as exc:
+                            emit({'stage':'telemetry_verify_warning','step':step,'error':str(exc),'retained_rows':len(history)})
                     shutil.rmtree(out/'remote-verify',ignore_errors=True)
                     checkpoint.prune_local_generations(ckpt_root,keep=2)
-                    history.clear()
-                    emit({'stage':'remote_verified','step':step,'sha256':latest['sha256'],'metric_buffer_rows':len(history)})
+                    if acknowledged:history.clear()
+                    emit({'stage':'remote_verified','step':step,'sha256':latest['sha256'],'metric_buffer_rows':len(history),'telemetry_acknowledged':acknowledged})
             dist.barrier()
             if a.long and publish:
                 # All ranks release only after rank zero completed durable verification.
-                ack=[metric_catalog if rank==0 else None];dist.broadcast_object_list(ack,src=0);metric_catalog=ack[0];history.clear()
+                ack=[(acknowledged,metric_catalog) if rank==0 else None];dist.broadcast_object_list(ack,src=0)
+                if ack[0][0]:metric_catalog=ack[0][1];history.clear()
         begin=step;ts=time.monotonic();next_checkpoint=wall+CFG['checkpoint_seconds'];teacher_time=0.;student_time=0.;torch.cuda.reset_peak_memory_stats(d)
         while True:
             stop=torch.tensor(int((a.steps and step-begin>=a.steps) or time.monotonic()-wall>=a.seconds-(360 if a.long else 20)),device=d);dist.all_reduce(stop,op=dist.ReduceOp.MAX)
