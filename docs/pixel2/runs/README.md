@@ -27,3 +27,7 @@ Live jobs are monitored on Kaggle, not stored in this archive.
 ## December 9 foundational recovery and revised production
 
 [Detailed recovery report, execution logs, structured results, checkpoint hashes and production handoff](foundation-recovery-2026-12-09/README.md). Recovery V1–V6 completed, V7 deferred. Revised CE smoke worker passed operational checks but notebook exit/timeout is unresolved; no long-run authorization.
+
+## December 9 CE production continuation
+
+[Production V2 terminal report, actual checkpoint metrics, V3 operational fixes and active handoff](session1-ce-production-2026-12-09/README.md). V2 published step 10532 and then failed remote verification. V3 version 2 running at snapshot; no new checkpoint or first update verified. Earlier recovery report is historical.
