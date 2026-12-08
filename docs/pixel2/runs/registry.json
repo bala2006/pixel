@@ -173,6 +173,86 @@
       "status": "EXECUTED / PRELIMINARY",
       "metrics": "Six joint recovery updates; Pro coarse KL 0.516133→0.464968 (9.91% reduction), CE 8.321766→8.382657 (regression), argmax 1.04%→32.81%, equal to earlier random control but no matched 14-step control. Vision relative error 0.402121→0.269926; 73.05% reduction versus initial vision error. This is joint feature replay plus text KD, not vision-language answer learning or agentic evaluation.",
       "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "foundation-recovery-v1",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "COMPLETE / DIAGNOSTIC",
+      "metrics": "38 events; 32 updates per arm; overflow/replay proof",
+      "evidence": "foundation-recovery-2026-12-09/v1/events.json",
+      "log": "foundation-recovery-2026-12-09/v1/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v2",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "COMPLETE / CE SELECTED",
+      "metrics": "48 events; 300 updates per arm; CE faster",
+      "evidence": "foundation-recovery-2026-12-09/v2/events.json",
+      "log": "foundation-recovery-2026-12-09/v2/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v3",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 7,
+      "status": "COMPLETE / QA GATE FAILED",
+      "metrics": "60 events; 400 updates; checkpoint 8787",
+      "evidence": "foundation-recovery-2026-12-09/v3/events.json",
+      "log": "foundation-recovery-2026-12-09/v3/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v4",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 2,
+      "status": "COMPLETE / PARENT RETAINED",
+      "metrics": "75 events; 650 updates; checkpoint 9437",
+      "evidence": "foundation-recovery-2026-12-09/v4/events.json",
+      "log": "foundation-recovery-2026-12-09/v4/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v5",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "COMPLETE / ROPE NOT SELECTED",
+      "metrics": "28 events; 800 updates per arm",
+      "evidence": "foundation-recovery-2026-12-09/v5/events.json",
+      "log": "foundation-recovery-2026-12-09/v5/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v6",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 3,
+      "status": "COMPLETE / PARTIAL IMPROVEMENT",
+      "metrics": "27 events; 800 updates per arm; Pro retrieval 10/24",
+      "evidence": "foundation-recovery-2026-12-09/v6/events.json",
+      "log": "foundation-recovery-2026-12-09/v6/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v7",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "CANCELLED / DEFERRED",
+      "metrics": "No execution log; source preserved",
+      "evidence": "foundation-recovery-2026-12-09/v7/events.json",
+      "log": "foundation-recovery-2026-12-09/v7/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-preproduction-smoke",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 5,
+      "status": "WORKER CHECKS PASSED / NOTEBOOK EXIT UNRESOLVED",
+      "metrics": "80 updates; remote checkpoint 9517; 600s timeout in logs; no production authorization",
+      "evidence": "foundation-recovery-2026-12-09/preproduction-smoke/events.json",
+      "log": "foundation-recovery-2026-12-09/preproduction-smoke/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
     }
   ]
 }
