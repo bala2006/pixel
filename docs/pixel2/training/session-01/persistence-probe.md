@@ -42,3 +42,10 @@ Two subsequent SaveAndRunAll submissions of this exact notebook were rejected be
 Updated the valid production notebook source to version 8. It now explicitly sets `PYTHONPATH` for the `torchrun` child workers (version 7 omitted it), runs the exact production smoke and private checkpoint publish, downloads the published dataset into a clean directory, verifies both checkpoint generations and checksums, tests fallback after corrupting a copied latest generation, then starts a separate `torchrun` process from the retrieved dataset with `--resume` and requires one additional update from the persisted global step. This combines the required publication and independent restore checks in one bounded Kaggle run and avoids launching a second GPU job.
 
 The SaveAndRunAll submission for version 8 was rejected before launch with `Maximum batch GPU session count of 2 reached`. Kaggle still reports zero reserved GPU seconds; no smoke, publication, or restore has executed. Version 8 is saved as the exact next runnable notebook. Retry SaveAndRunAll only after Kaggle accepts a GPU batch session, then monitor its JSON log, verify the new private dataset version through Kaggle MCP, and proceed to the remaining quality/readiness gate before any eight-hour session.
+
+
+## Version 9 session state — 2026-12-08
+
+Kaggle accepted SaveAndRunAll and created notebook version 9; the notebook output URL references session ID `379683266`. Repeated session-status queries return an empty object, the session log and file listing are empty, and the quota remains `5663.996s used / 0s reserved`. Requests for `pixel2-smoke/smoke-results.json` and `__results__.html` return signed URLs that currently respond 404. The private checkpoint dataset remains version 1 at 96 bytes.
+
+This is an accepted notebook version with execution **unconfirmed**; it is not evidence of a running or completed smoke. Do not submit another copy while session 379683266 is unresolved. Next, use Kaggle's available session/output APIs to establish whether the session is queued, running, or failed; only retry if it has definitively ended without running. No readiness gate or eight-hour session has passed.
