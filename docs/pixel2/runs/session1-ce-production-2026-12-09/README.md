@@ -33,3 +33,7 @@ Leave V3 alone if healthy. Check new dataset version and inspect metrics when pu
 
 ## Archive limitations
 Raw available logs redacted for token-like strings and signed/query URLs; full binary state and exact sample ledgers remain private. No changes to active training during archive. V3 startup evidence is user-provided excerpt, not a verified terminal result.
+
+## Research-paper readiness amendment
+
+[Mandatory research completion scope](../../research-paper-readiness.md) now governs all remaining experiments and final evaluation. Preserve the active Session 1 job; reserve subsequent authorized compute for matched baselines, independent evaluation and reproducible evidence. Paper claims must be restricted to supported results.

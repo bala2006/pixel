@@ -1,5 +1,7 @@
 # Training schedule and quality gates
 
+> **Current scope amendment (2026-12-09):** [Research-paper readiness](research-paper-readiness.md) is a mandatory completion requirement. The [latest production handoff](runs/session1-ce-production-2026-12-09/README.md) supersedes historical session sequencing: finish Session 1 text foundation, Session 2 broaden math/science/code/reasoning, Session 3 target remaining capabilities. Budget controlled comparisons and final independent evaluation within authorized compute; record unsupported claims rather than exceeding quota or claiming results. Active V3 remains unchanged. Any prospective gates in this file do not retroactively imply that V3 passed a separate smoke test.
+
 ## Budget and hardware
 Kaggle account observed 30h GPU and 20h TPU unused before V1, refresh 2026-12-12 00:00 UTC. Actual dual Tesla T4 assignment (each 15,636,037,632 bytes = 14.56 GiB usable; compute capability 7.5), CUDA 13.0, torch 2.11.0+cu130. T4 FP16 tensor cores, no native BF16. Peak combined nominal FP16 130 TFLOPS. 24h planned in 3x8h sessions, not continuous; quota accounting/availability may change. Recheck before each session. DDP replicates model per GPU; 29.12 GiB aggregate is not a single memory pool.
 
