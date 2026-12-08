@@ -2,6 +2,10 @@
 
 > **Current snapshot (2026-12-09 IST):** [Session 1 CE production V3 handoff](runs/session1-ce-production-2026-12-09/README.md) supersedes the historical Dec 7 snapshot below. Latest durable checkpoint 10532, 41.145M accounted tokens. V2 cancelled after remote verification failure; V3 version 2 submitted and reported RUNNING; restoration/updates not yet confirmed. Preserve Pixel 2 branch only. User chose to finish Session 1 before broader math/science/code mixture in Session 2.
 
+## Research-paper scope (approved December 9)
+
+[Mandatory research-paper readiness plan](research-paper-readiness.md): complete claim-specific controlled comparisons, independent benchmarks, reproducibility and evidence packaging by the end of training/evaluation. Preserve null/negative findings, actual compute accounting and limitations. No paper-ready status or unverified capability claims before final evidence gate. Do not interrupt active training or launch extra jobs without authorization.
+
 ## Historical December 7 snapshot
 
 Snapshot: 2026-12-07. Integration branch: **pixel-2-research-plan**. All future Pixel 2 work merges here, not master. Before this handoff integration HEAD was `7f9d5d8c34fd84ffcd2317ea8f27de6e15b53e72`; master HEAD was `ec03fbd342fd932dda37d762b846ab9f63d0c5bd`. Historical PRs 1 and 2 were merged into master before this policy; no history rewritten.
