@@ -4,6 +4,8 @@
 
 ## Research-paper scope (approved December 9)
 
+Every future contributor must follow [rules.md](rules.md), including the required per-attempt files, checkpoint provenance, recording cadence, reproducibility and claim-evidence gate.
+
 [Mandatory research-paper readiness plan](research-paper-readiness.md): complete claim-specific controlled comparisons, independent benchmarks, reproducibility and evidence packaging by the end of training/evaluation. Preserve null/negative findings, actual compute accounting and limitations. No paper-ready status or unverified capability claims before final evidence gate. Do not interrupt active training or launch extra jobs without authorization.
 
 ## Historical December 7 snapshot
