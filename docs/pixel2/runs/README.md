@@ -23,3 +23,7 @@ One chronological report per experiment. Only failed or completed executions are
 [Registry](registry.json) · [Protocol](PROTOCOL.md)
 
 Live jobs are monitored on Kaggle, not stored in this archive.
+
+## December 9 foundational recovery and revised production
+
+[Detailed recovery report, execution logs, structured results, checkpoint hashes and production handoff](foundation-recovery-2026-12-09/README.md). Recovery V1–V6 completed, V7 deferred. Revised CE smoke worker passed operational checks but notebook exit/timeout is unresolved; no long-run authorization.
