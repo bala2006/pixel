@@ -7,3 +7,7 @@ V6 step11914 quality-passing parent, no promotion of V15 rejected candidate. 256
 ## Submission
 
 Kaggle accepted kernel150752625 version16; status not yet reported. Canonical source match confirmed. CPU CI 48384676208 passed, PR24 merged. Eight-hour timeout requested; actual GPU allocation and expanded QA baseline/timing unverified. No unconditional promotion.
+
+## V16 cancellation
+
+Provider CANCEL_ACKNOWLEDGED; user reports stopped while queued. GPU quota unchanged at60556.545370500s used. No measured training results; evidence dataset absence not independently checked. Exact same notebook retried as V17.
