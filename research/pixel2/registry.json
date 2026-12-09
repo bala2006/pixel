@@ -478,6 +478,14 @@
       "status": "COMPLETE / REFERENCE CAPTURED / REMOTE CHECKPOINT VERIFIED / PROCESS EXIT TIMEOUT / REPLAY AND QUALITY NOT_RUN",
       "evidence": "research/pixel2/runs/qualification/v12/README.md",
       "notes": "Owner authorized next run. Source 8f1016f8a4c15cd140150b4d26220532bcf10ed7; V11 diagnostic lineage only, uninterrupted next update vs fresh remote restore; shutdown logging, separate quality arm from V6 with 28 updates at 5e-5. No production promotion. Kaggle kernel 150752625 version 12; code matches canonical notebook. CPU CI 48363453883 passed; PR21 merged. Private T4 setting, 3300s cap, actual allocation/results unverified. V11 step11925 restored, step11926 saved 3539 supervised tokens, 0 retries, peak reserved 5.229 GiB. Step11927 reference record captured with full hashes, loss2.970452308654785, grad norm2.3942770957946777. Both rank_clean_exit markers after process group destroy, but torchrun did not return before heartbeat watchdog. Private dataset14210233 version2 Ready, FULL_BYTES_VERIFIED checkpoint SHA12bc13ee95095bf0edc86d89e1aa08466ecc0699c6afae008206cd6f5587ad6e and expected-live-replay.json. Independent replay and lower-LR quality not run; no promotion."
+    },
+    {
+      "id": "qualification-v13",
+      "experiment": "Archived live reference verification and lower-LR QA retention",
+      "version": 13,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/qualification/v13/README.md",
+      "notes": "Owner authorized next run. Source a5fc7ea05288b7c0e25b72bc225a5b087f8ea49a; restore V12 step11926, verify archived step11927 reference, direct rank launcher requiring actual OS exit codes; independent V6 half-LR QA arm. Nonproduction."
     }
   ]
 }

@@ -25,3 +25,8 @@ def test_live_entry_failure_is_not_success(tmp_path):
 def test_v13_entrypoints_compile():
     for n in ("live_rank_entry.py","live_rank_launcher.py","live_verify_runner.py"):
         compile((ROOT/n).read_text(),n,"exec")
+
+def test_v13_notebook_compiles():
+    n=json.loads((ROOT/"qualification-v13.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v13","exec")
