@@ -354,9 +354,17 @@
       "id": "qualification-v1",
       "experiment": "Consolidated qualification",
       "version": 1,
-      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
       "evidence": "research/pixel2/runs/qualification/v1/README.md",
-      "notes": "Pinned source cd0a0c0aa6ec07b1b997985dda674d5a2818763c; private dual-T4, 3300s session cap, nonproduction. B24/B32 memory, actual-batch parity, matched 1344 rows, private full-byte evidence releases <=900s apart, independent process replay. Finite prepared pool; production streaming and sustained training remain NOT_RUN. Kaggle kernel 150752625 version 1, private NvidiaTeslaT4 setting and exact source roundtrip verified. CI 48294770023 success, PR 15 merged. No measured GPU results yet."
+      "notes": "Pinned source cd0a0c0aa6ec07b1b997985dda674d5a2818763c; private dual-T4, 3300s session cap, nonproduction. B24/B32 memory, actual-batch parity, matched 1344 rows, private full-byte evidence releases <=900s apart, independent process replay. Finite prepared pool; production streaming and sustained training remain NOT_RUN. Kaggle kernel 150752625 version 1, private NvidiaTeslaT4 setting and exact source roundtrip verified. CI 48294770023 success, PR 15 merged. No measured GPU results yet. Provider CANCEL_ACKNOWLEDGED; owner reported queued cancellation; quota unchanged between checks."
+    },
+    {
+      "id": "qualification-v2",
+      "experiment": "Consolidated qualification",
+      "version": 2,
+      "status": "RUNNING AT STATUS CHECK",
+      "evidence": "research/pixel2/runs/qualification/v2/README.md",
+      "notes": "Same validated notebook and source cd0a0c0aa6ec07b1b997985dda674d5a2818763c; kernel 150752625 version 2. Owner authorized retry after queued cancellation. 3300s cap, private T4 setting. No measured GPU results or verified remote release yet."
     }
   ]
 }
