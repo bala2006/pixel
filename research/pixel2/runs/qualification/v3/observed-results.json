@@ -1,0 +1,1228 @@
+{
+  "provider_status": "COMPLETE",
+  "qualification_status": "INCONCLUSIVE / QUALITY AND EXACT REPLAY FAILED",
+  "kernel_id": 150752625,
+  "version": 3,
+  "source": "537eab49c6b290350a14a04a45c1023d45d25d67",
+  "observed_last_log_seconds": 834.96560576,
+  "inputs": {
+    "stage": "inputs_verified",
+    "parent": "/tmp/pixel2-lab-inputs/dataset_v3/checkpoint-step-000000011886-2b25421bccdf.pt",
+    "parent_sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952",
+    "data": "/tmp/pixel2-lab-inputs/prepared/pixel2-balanced-ddp-smoke/prepared.json",
+    "data_sha256": "710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379",
+    "manifest_sha256": "5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588",
+    "source": "537eab49c6b290350a14a04a45c1023d45d25d67",
+    "pool_counts": {
+      "fineweb": 512,
+      "story": 512,
+      "qa": 3600,
+      "math": 512,
+      "science": 512,
+      "code": 512,
+      "reasoning": 512
+    },
+    "held": 272,
+    "scope": "Full parent SHA and prepared manifest row hashes; prepared whole-file SHA recorded, not independently pinned"
+  },
+  "environment": {
+    "stage": "environment",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "case": {
+      "id": "chunked-b32-actual-batch",
+      "mode": "masked",
+      "batch": 32,
+      "warm": 3,
+      "measure": 24,
+      "bucket": 25,
+      "chunked": true
+    }
+  },
+  "benchmarks": [
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "chunked-b32-repeat",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 3,
+        "measure": 32,
+        "bucket": 25,
+        "chunked": true
+      },
+      "updates": 32,
+      "supervised_tokens": 167947,
+      "supervised_tps": 7417.63424814433,
+      "padded_tps": 11577.987772008712,
+      "seconds": 22.641585495000015,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 22.641579777999993,
+          "step_seconds": [
+            0.7047590310000373,
+            0.7096424829999819,
+            0.7067817640000271,
+            0.6929565410000009,
+            0.703174109000031,
+            0.703987810000001,
+            0.6970196540000302,
+            0.7138780729999894,
+            0.7020869430000403,
+            0.7053291559999479,
+            0.7025189350000005,
+            0.6988542880000068,
+            0.7029416590000324,
+            0.7080218920000334,
+            0.7030960169999503,
+            0.7115043969999988,
+            0.7022401579999951,
+            0.7081584420000127,
+            0.7059771670000146,
+            0.7036323359999983,
+            0.7097381879999602,
+            0.7035855710000192,
+            0.6969305310000209,
+            0.7034199670000021,
+            0.7017931830000066,
+            0.695686572999989,
+            0.7137359540000148,
+            0.7070457299999475,
+            0.6959980429999746,
+            0.7070332690000214,
+            0.6997820800000341,
+            0.7258386699999733
+          ],
+          "peak_allocated_gib": 5.539750576019287,
+          "peak_reserved_gib": 5.8984375,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 22.641585495000015,
+          "step_seconds": [
+            0.7048042389999978,
+            0.7105943660000094,
+            0.7077259769999955,
+            0.6941452169999707,
+            0.7045720970000389,
+            0.7050289219999968,
+            0.6974958879999917,
+            0.714974127000005,
+            0.7036561520000078,
+            0.7068323089999922,
+            0.7034080319999703,
+            0.6999203070000135,
+            0.7043495620000044,
+            0.7094380139999998,
+            0.7044323019999865,
+            0.7121080169999914,
+            0.7033760099999995,
+            0.708586146000016,
+            0.7073580570000217,
+            0.7053422669999918,
+            0.7103373640000541,
+            0.7050298830000088,
+            0.6982076869999787,
+            0.7048832109999807,
+            0.7032505940000533,
+            0.6969479339999793,
+            0.7106649099999913,
+            0.7089837560000092,
+            0.6975631349999958,
+            0.7079372160000048,
+            0.7005243400000154,
+            0.7241970349999747
+          ],
+          "peak_allocated_gib": 5.5383124351501465,
+          "peak_reserved_gib": 5.857421875,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "candidate-profile",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 2,
+        "measure": 3,
+        "bucket": 25,
+        "chunked": true
+      },
+      "updates": 3,
+      "supervised_tokens": 15715,
+      "supervised_tps": 4144.256577249035,
+      "padded_tps": 6481.021294462124,
+      "seconds": 3.7919949470000347,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 3.7919949470000347,
+          "step_seconds": [
+            2.212988792000033,
+            0.7912949859999117,
+            0.758657443000061
+          ],
+          "peak_allocated_gib": 5.538152694702148,
+          "peak_reserved_gib": 5.833984375,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 3.7919769449999876,
+          "step_seconds": [
+            2.2327641190000804,
+            0.7848208299999442,
+            0.7600895299999593
+          ],
+          "peak_allocated_gib": 5.537195682525635,
+          "peak_reserved_gib": 5.818359375,
+          "retries": 0
+        }
+      ],
+      "profile": true,
+      "checkpoint_io": false,
+      "production_authorized": false
+    }
+  ],
+  "parity": {
+    "stage": "parity_complete",
+    "ranks": [
+      {
+        "loss_delta": 4.76837158203125e-7,
+        "grad": {
+          "keys_match": true,
+          "relative_l2": 0.0005249381376216043,
+          "cosine": 0.9999998542697172
+        },
+        "update": {
+          "keys_match": true,
+          "relative_l2": 0.0007337840788592656,
+          "cosine": 0.9999997457334243
+        },
+        "moments": {
+          "keys_match": true,
+          "relative_l2": 0.00022237889999494995,
+          "cosine": 0.9999999936727134
+        },
+        "steps_match": true,
+        "scale_match": true,
+        "lr_match": true,
+        "pass": true
+      },
+      {
+        "loss_delta": 0,
+        "grad": {
+          "keys_match": true,
+          "relative_l2": 0.0005249381376216043,
+          "cosine": 0.9999998542697172
+        },
+        "update": {
+          "keys_match": true,
+          "relative_l2": 0.0007337840788592656,
+          "cosine": 0.9999997457334243
+        },
+        "moments": {
+          "keys_match": true,
+          "relative_l2": 0.00022237889999494995,
+          "cosine": 0.9999999936727134
+        },
+        "steps_match": true,
+        "scale_match": true,
+        "lr_match": true,
+        "pass": true
+      }
+    ]
+  },
+  "quality": [
+    {
+      "stage": "quality",
+      "tag": "before",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.8393743236074336,
+              "accuracy": 0.48468379446640314,
+              "tokens": 4048,
+              "perplexity": 17.105059956172468
+            },
+            "raw": {
+              "ce": 5.250480420151051,
+              "accuracy": 0.22473771397018222,
+              "tokens": 1811,
+              "perplexity": 190.65784232931327
+            },
+            "qa": {
+              "ce": 3.004137466351191,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 20.168812312116085
+            },
+            "instruction": {
+              "ce": 3.6529477398687824,
+              "accuracy": 0.3292806484295846,
+              "tokens": 987,
+              "perplexity": 38.588246676912064
+            },
+            "fineweb": {
+              "ce": 4.638696812093258,
+              "accuracy": 0.253173828125,
+              "tokens": 4096,
+              "perplexity": 103.40949772813386
+            },
+            "story_fresh": {
+              "ce": 3.835024750850115,
+              "accuracy": 0.32310756972111554,
+              "tokens": 2510,
+              "perplexity": 46.29457348381986
+            },
+            "math": {
+              "ce": 5.120149341346424,
+              "accuracy": 0.26269881990764493,
+              "tokens": 3898,
+              "perplexity": 167.3603615766273
+            },
+            "science": {
+              "ce": 5.133172064588776,
+              "accuracy": 0.24135763670647392,
+              "tokens": 3182,
+              "perplexity": 169.55410248433583
+            },
+            "code": {
+              "ce": 7.2911079823970795,
+              "accuracy": 0.107177734375,
+              "tokens": 4096,
+              "perplexity": 1467.1954236561037
+            },
+            "reasoning": {
+              "ce": 7.165864684365013,
+              "accuracy": 0.4090909090909091,
+              "tokens": 176,
+              "perplexity": 1294.4804340048613
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.9215605965716094,
+              "accuracy": 0.48443675889328064,
+              "tokens": 4048,
+              "perplexity": 18.570245519436924
+            },
+            "raw": {
+              "ce": 5.231613015944229,
+              "accuracy": 0.22528989508558808,
+              "tokens": 1811,
+              "perplexity": 187.09434642188756
+            },
+            "qa": {
+              "ce": 2.999113609393438,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 20.067741180086117
+            },
+            "instruction": {
+              "ce": 3.6267033261006363,
+              "accuracy": 0.3282674772036474,
+              "tokens": 987,
+              "perplexity": 37.5886944665095
+            },
+            "fineweb": {
+              "ce": 4.613590657711029,
+              "accuracy": 0.255126953125,
+              "tokens": 4096,
+              "perplexity": 100.84560236127895
+            },
+            "story_fresh": {
+              "ce": 3.8288918483779724,
+              "accuracy": 0.32749003984063746,
+              "tokens": 2510,
+              "perplexity": 46.01152222971023
+            },
+            "math": {
+              "ce": 5.0959740957276765,
+              "accuracy": 0.2598768599281683,
+              "tokens": 3898,
+              "perplexity": 163.36289824632667
+            },
+            "science": {
+              "ce": 5.105860405040192,
+              "accuracy": 0.2470144563167819,
+              "tokens": 3182,
+              "perplexity": 164.98596423504767
+            },
+            "code": {
+              "ce": 7.251704767346382,
+              "accuracy": 0.112060546875,
+              "tokens": 4096,
+              "perplexity": 1410.5073866729008
+            },
+            "reasoning": {
+              "ce": 7.097969401966441,
+              "accuracy": 0.39204545454545453,
+              "tokens": 176,
+              "perplexity": 1209.5085535130816
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.711555661891289,
+              "accuracy": 0.47356719367588934,
+              "tokens": 4048,
+              "perplexity": 15.052674181535698
+            },
+            "raw": {
+              "ce": 5.243386835764944,
+              "accuracy": 0.21755935946990612,
+              "tokens": 1811,
+              "perplexity": 189.3101803638869
+            },
+            "qa": {
+              "ce": 2.6586526160438857,
+              "accuracy": 0.625,
+              "tokens": 96,
+              "perplexity": 14.277039479340415
+            },
+            "instruction": {
+              "ce": 3.62666135283589,
+              "accuracy": 0.3323201621073962,
+              "tokens": 987,
+              "perplexity": 37.58711677939577
+            },
+            "fineweb": {
+              "ce": 4.670494042336941,
+              "accuracy": 0.24609375,
+              "tokens": 4096,
+              "perplexity": 106.75046865788984
+            },
+            "story_fresh": {
+              "ce": 3.295245434278511,
+              "accuracy": 0.3673306772908366,
+              "tokens": 2510,
+              "perplexity": 26.98403606465716
+            },
+            "math": {
+              "ce": 4.7930416461441565,
+              "accuracy": 0.28347870702924577,
+              "tokens": 3898,
+              "perplexity": 120.6678399127408
+            },
+            "science": {
+              "ce": 4.996473131353641,
+              "accuracy": 0.24890006285355123,
+              "tokens": 3182,
+              "perplexity": 147.89064734182205
+            },
+            "code": {
+              "ce": 5.807980641722679,
+              "accuracy": 0.184326171875,
+              "tokens": 4096,
+              "perplexity": 332.946108891373
+            },
+            "reasoning": {
+              "ce": 0.1718393198891797,
+              "accuracy": 0.9090909090909091,
+              "tokens": 176,
+              "perplexity": 1.1874870123390164
+            }
+          },
+          "qa_exact": 2,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.7739036846537837,
+              "accuracy": 0.4673913043478261,
+              "tokens": 4048,
+              "perplexity": 16.02105323769853
+            },
+            "raw": {
+              "ce": 5.227015090344164,
+              "accuracy": 0.2203202650469354,
+              "tokens": 1811,
+              "perplexity": 186.2360751825515
+            },
+            "qa": {
+              "ce": 2.655913601318995,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 14.237987963731157
+            },
+            "instruction": {
+              "ce": 3.5951032281042714,
+              "accuracy": 0.3262411347517731,
+              "tokens": 987,
+              "perplexity": 36.4194593055848
+            },
+            "fineweb": {
+              "ce": 4.640218339860439,
+              "accuracy": 0.25,
+              "tokens": 4096,
+              "perplexity": 103.56695790995963
+            },
+            "story_fresh": {
+              "ce": 3.274629898375249,
+              "accuracy": 0.3665338645418327,
+              "tokens": 2510,
+              "perplexity": 26.43344061065859
+            },
+            "math": {
+              "ce": 4.772535689125433,
+              "accuracy": 0.28168291431503334,
+              "tokens": 3898,
+              "perplexity": 118.21862791462954
+            },
+            "science": {
+              "ce": 4.968784320287027,
+              "accuracy": 0.24952859836580768,
+              "tokens": 3182,
+              "perplexity": 143.8519031897302
+            },
+            "code": {
+              "ce": 5.764964893460274,
+              "accuracy": 0.186767578125,
+              "tokens": 4096,
+              "perplexity": 318.92784738656655
+            },
+            "reasoning": {
+              "ce": 0.167267033576288,
+              "accuracy": 0.9090909090909091,
+              "tokens": 176,
+              "perplexity": 1.182069875513506
+            }
+          },
+          "qa_exact": 2,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.835985643590392,
+              "accuracy": 0.4740612648221344,
+              "tokens": 4048,
+              "perplexity": 17.04719448047244
+            },
+            "raw": {
+              "ce": 5.236348144261631,
+              "accuracy": 0.22087244616234125,
+              "tokens": 1811,
+              "perplexity": 187.98236293651107
+            },
+            "qa": {
+              "ce": 2.6361869697769484,
+              "accuracy": 0.6041666666666666,
+              "tokens": 96,
+              "perplexity": 13.959872579881917
+            },
+            "instruction": {
+              "ce": 3.652600633337143,
+              "accuracy": 0.3292806484295846,
+              "tokens": 987,
+              "perplexity": 38.57485476878984
+            },
+            "fineweb": {
+              "ce": 4.660490855574608,
+              "accuracy": 0.24853515625,
+              "tokens": 4096,
+              "perplexity": 105.68794694448458
+            },
+            "story_fresh": {
+              "ce": 3.409276918206082,
+              "accuracy": 0.3561752988047809,
+              "tokens": 2510,
+              "perplexity": 30.243367922431283
+            },
+            "math": {
+              "ce": 4.855694594170388,
+              "accuracy": 0.2821959979476655,
+              "tokens": 3898,
+              "perplexity": 128.46989467094215
+            },
+            "science": {
+              "ce": 5.037531691478679,
+              "accuracy": 0.2426147077309868,
+              "tokens": 3182,
+              "perplexity": 154.08920554250193
+            },
+            "code": {
+              "ce": 6.104401543736458,
+              "accuracy": 0.171142578125,
+              "tokens": 4096,
+              "perplexity": 447.8245578336179
+            },
+            "reasoning": {
+              "ce": 0.16519400071014056,
+              "accuracy": 0.9090909090909091,
+              "tokens": 176,
+              "perplexity": 1.179621944009373
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.907212973583357,
+              "accuracy": 0.47282608695652173,
+              "tokens": 4048,
+              "perplexity": 18.305708911666162
+            },
+            "raw": {
+              "ce": 5.219318990217658,
+              "accuracy": 0.22087244616234125,
+              "tokens": 1811,
+              "perplexity": 184.8082849563719
+            },
+            "qa": {
+              "ce": 2.6426123480002084,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 14.0498588294066
+            },
+            "instruction": {
+              "ce": 3.6166378589386636,
+              "accuracy": 0.3323201621073962,
+              "tokens": 987,
+              "perplexity": 37.21224444763475
+            },
+            "fineweb": {
+              "ce": 4.630414143204689,
+              "accuracy": 0.250244140625,
+              "tokens": 4096,
+              "perplexity": 102.55652840607267
+            },
+            "story_fresh": {
+              "ce": 3.3883341876634088,
+              "accuracy": 0.35816733067729084,
+              "tokens": 2510,
+              "perplexity": 29.6165754987359
+            },
+            "math": {
+              "ce": 4.834865548538513,
+              "accuracy": 0.2793740379681888,
+              "tokens": 3898,
+              "perplexity": 125.8216651628026
+            },
+            "science": {
+              "ce": 5.013918763357914,
+              "accuracy": 0.2470144563167819,
+              "tokens": 3182,
+              "perplexity": 150.49332986274615
+            },
+            "code": {
+              "ce": 6.061930865049362,
+              "accuracy": 0.170166015625,
+              "tokens": 4096,
+              "perplexity": 429.2033710757165
+            },
+            "reasoning": {
+              "ce": 0.1646304207599976,
+              "accuracy": 0.9090909090909091,
+              "tokens": 176,
+              "perplexity": 1.1789573200349455
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        }
+      }
+    }
+  ],
+  "arms": [
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "quality-control",
+        "mode": "baseline",
+        "batch": 16,
+        "warm": 3,
+        "measure": 12,
+        "bucket": 25,
+        "updates": 42
+      },
+      "step": 11928,
+      "supervised_tokens": 110088,
+      "training_seconds": 30.345906032000016,
+      "supervised_tps": 3627.7710701374763,
+      "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "00baddd58407cd0288c486996f8851e97db223fbfe8ecf42de1be4d2bacbae21",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.925039291381836,
+          "reserved_gib": 6.439453125,
+          "inactive_split_gib": 0.05079317092895508
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.932812213897705,
+          "reserved_gib": 6.5234375,
+          "inactive_split_gib": 0.05079221725463867
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false
+    },
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "quality-candidate",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25,
+        "chunked": true,
+        "updates": 21,
+        "save": true
+      },
+      "step": 11907,
+      "supervised_tokens": 110088,
+      "training_seconds": 15.817458918,
+      "supervised_tps": 6959.904278602028,
+      "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "b8090926172694db754162a725baeb08c8c704797f7a57ce1ac7eb183de50e28",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.53815221786499,
+          "reserved_gib": 5.8984375,
+          "inactive_split_gib": 0.0468297004699707
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.538311958312988,
+          "reserved_gib": 5.849609375,
+          "inactive_split_gib": 0.0507359504699707
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false,
+      "checkpoint": {
+        "file": "checkpoint-step-000000011907-515a7935da16.pt",
+        "sha256": "515a7935da16d6a441c55a9a59ac1950c78c7ad02cf4214831d10bd9c548b8e5",
+        "step": 11907,
+        "total_tokens": 46464896,
+        "bytes": 1943195275,
+        "parent_sha256": null,
+        "identity_sha256": "1b45e9545df26317aad02407969963a888d4373a20a9ce6ff51dc9ef85871627"
+      }
+    }
+  ],
+  "comparisons": {
+    "flash": {
+      "story": {
+        "parent_ppl": 17.105059956172468,
+        "control_ppl": 15.052674181535698,
+        "candidate_ppl": 17.04719448047244,
+        "candidate_vs_control_pct": 13.250272176775834,
+        "exceeds_1_2_ratio": false
+      },
+      "raw": {
+        "parent_ppl": 190.65784232931327,
+        "control_ppl": 189.3101803638869,
+        "candidate_ppl": 187.98236293651107,
+        "candidate_vs_control_pct": -0.701397793200309,
+        "exceeds_1_2_ratio": false
+      },
+      "qa": {
+        "parent_ppl": 20.168812312116085,
+        "control_ppl": 14.277039479340415,
+        "candidate_ppl": 13.959872579881917,
+        "candidate_vs_control_pct": -2.2215172824691987,
+        "exceeds_1_2_ratio": false
+      },
+      "instruction": {
+        "parent_ppl": 38.588246676912064,
+        "control_ppl": 37.58711677939577,
+        "candidate_ppl": 38.57485476878984,
+        "candidate_vs_control_pct": 2.6278631457455237,
+        "exceeds_1_2_ratio": false
+      },
+      "fineweb": {
+        "parent_ppl": 103.40949772813386,
+        "control_ppl": 106.75046865788984,
+        "candidate_ppl": 105.68794694448458,
+        "candidate_vs_control_pct": -0.9953321299322804,
+        "exceeds_1_2_ratio": false
+      },
+      "story_fresh": {
+        "parent_ppl": 46.29457348381986,
+        "control_ppl": 26.98403606465716,
+        "candidate_ppl": 30.243367922431283,
+        "candidate_vs_control_pct": 12.07874111183498,
+        "exceeds_1_2_ratio": false
+      },
+      "math": {
+        "parent_ppl": 167.3603615766273,
+        "control_ppl": 120.6678399127408,
+        "candidate_ppl": 128.46989467094215,
+        "candidate_vs_control_pct": 6.465728369583235,
+        "exceeds_1_2_ratio": false
+      },
+      "science": {
+        "parent_ppl": 169.55410248433583,
+        "control_ppl": 147.89064734182205,
+        "candidate_ppl": 154.08920554250193,
+        "candidate_vs_control_pct": 4.191311832149225,
+        "exceeds_1_2_ratio": false
+      },
+      "code": {
+        "parent_ppl": 1467.1954236561037,
+        "control_ppl": 332.946108891373,
+        "candidate_ppl": 447.8245578336179,
+        "candidate_vs_control_pct": 34.503616613740085,
+        "exceeds_1_2_ratio": true
+      },
+      "reasoning": {
+        "parent_ppl": 1294.4804340048613,
+        "control_ppl": 1.1874870123390164,
+        "candidate_ppl": 1.179621944009373,
+        "candidate_vs_control_pct": -0.6623287874240824,
+        "exceeds_1_2_ratio": false
+      }
+    },
+    "pro": {
+      "story": {
+        "parent_ppl": 18.570245519436924,
+        "control_ppl": 16.02105323769853,
+        "candidate_ppl": 18.305708911666162,
+        "candidate_vs_control_pct": 14.260333824942894,
+        "exceeds_1_2_ratio": false
+      },
+      "raw": {
+        "parent_ppl": 187.09434642188756,
+        "control_ppl": 186.2360751825515,
+        "candidate_ppl": 184.8082849563719,
+        "candidate_vs_control_pct": -0.7666560975257197,
+        "exceeds_1_2_ratio": false
+      },
+      "qa": {
+        "parent_ppl": 20.067741180086117,
+        "control_ppl": 14.237987963731157,
+        "candidate_ppl": 14.0498588294066,
+        "candidate_vs_control_pct": -1.321318256510562,
+        "exceeds_1_2_ratio": false
+      },
+      "instruction": {
+        "parent_ppl": 37.5886944665095,
+        "control_ppl": 36.4194593055848,
+        "candidate_ppl": 37.21224444763475,
+        "candidate_vs_control_pct": 2.1768174409123597,
+        "exceeds_1_2_ratio": false
+      },
+      "fineweb": {
+        "parent_ppl": 100.84560236127895,
+        "control_ppl": 103.56695790995963,
+        "candidate_ppl": 102.55652840607267,
+        "candidate_vs_control_pct": -0.9756292202436012,
+        "exceeds_1_2_ratio": false
+      },
+      "story_fresh": {
+        "parent_ppl": 46.01152222971023,
+        "control_ppl": 26.43344061065859,
+        "candidate_ppl": 29.6165754987359,
+        "candidate_vs_control_pct": 12.042075547266439,
+        "exceeds_1_2_ratio": false
+      },
+      "math": {
+        "parent_ppl": 163.36289824632667,
+        "control_ppl": 118.21862791462954,
+        "candidate_ppl": 125.8216651628026,
+        "candidate_vs_control_pct": 6.431336061236914,
+        "exceeds_1_2_ratio": false
+      },
+      "science": {
+        "parent_ppl": 164.98596423504767,
+        "control_ppl": 143.8519031897302,
+        "candidate_ppl": 150.49332986274615,
+        "candidate_vs_control_pct": 4.616850056030475,
+        "exceeds_1_2_ratio": false
+      },
+      "code": {
+        "parent_ppl": 1410.5073866729008,
+        "control_ppl": 318.92784738656655,
+        "candidate_ppl": 429.2033710757165,
+        "candidate_vs_control_pct": 34.576950427124984,
+        "exceeds_1_2_ratio": true
+      },
+      "reasoning": {
+        "parent_ppl": 1209.5085535130816,
+        "control_ppl": 1.182069875513506,
+        "candidate_ppl": 1.1789573200349455,
+        "candidate_vs_control_pct": -0.2633140005541823,
+        "exceeds_1_2_ratio": false
+      }
+    }
+  },
+  "matched_rows_and_tokens": true,
+  "releases": [
+    {
+      "stage": "release_verified",
+      "sequence": 1,
+      "elapsed_s": 43.329784898000014,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_parent_reference",
+      "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 2,
+      "elapsed_s": 162.32035445999998,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_parent_reference",
+      "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 3,
+      "elapsed_s": 253.860683515,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_parent_reference",
+      "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 4,
+      "elapsed_s": 749.561247015,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "candidate",
+      "sha256": "515a7935da16d6a441c55a9a59ac1950c78c7ad02cf4214831d10bd9c548b8e5"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 5,
+      "elapsed_s": 818.541595103,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_candidate_reference",
+      "sha256": "515a7935da16d6a441c55a9a59ac1950c78c7ad02cf4214831d10bd9c548b8e5"
+    }
+  ],
+  "remote": {
+    "id": 14201764,
+    "ref": "sekhar826/pixel-2-qualification-v3-evidence",
+    "private": true,
+    "latest_version": 5,
+    "versions": [
+      {
+        "version": 5,
+        "status": "Ready"
+      },
+      {
+        "version": 4,
+        "status": "Ready"
+      },
+      {
+        "version": 3,
+        "status": "Ready"
+      },
+      {
+        "version": 2,
+        "status": "Ready"
+      },
+      {
+        "version": 1,
+        "status": "Ready"
+      }
+    ],
+    "candidate_version": 4,
+    "candidate_inventory": [
+      {
+        "name": "release-metadata.json",
+        "creation_date": "2026-12-09T12:39:43.587Z",
+        "total_bytes": "214"
+      },
+      {
+        "name": "release/checkpoint/checkpoint-step-000000011907-515a7935da16.pt",
+        "creation_date": "2026-12-09T12:40:47.374Z",
+        "total_bytes": "1943195275"
+      },
+      {
+        "name": "release/checkpoint/checkpoint-step-000000011907-515a7935da16.pt.sha256",
+        "creation_date": "2026-12-09T12:40:04.988Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/checkpoint/manifest.json",
+        "creation_date": "2026-12-09T12:40:05.016Z",
+        "total_bytes": "824"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "creation_date": "2026-12-09T12:40:02.354Z",
+        "total_bytes": "1540"
+      },
+      {
+        "name": "release/evidence/chunked-b32-actual-batch-parity/execution.log.txt",
+        "creation_date": "2026-12-09T12:40:02.351Z",
+        "total_bytes": "1681"
+      },
+      {
+        "name": "release/evidence/chunked-b32-actual-batch-parity/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:40:02.352Z",
+        "total_bytes": "2213"
+      },
+      {
+        "name": "release/evidence/chunked-b32-actual-batch-parity/parity.json",
+        "creation_date": "2026-12-09T12:40:02.348Z",
+        "total_bytes": "1319"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:40:02.352Z",
+        "total_bytes": "6782"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:40:02.346Z",
+        "total_bytes": "1722"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/result.json",
+        "creation_date": "2026-12-09T12:40:02.340Z",
+        "total_bytes": "2611"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:40:02.348Z",
+        "total_bytes": "301156"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "creation_date": "2026-12-09T12:40:02.357Z",
+        "total_bytes": "790"
+      },
+      {
+        "name": "release/evidence/prior-screening-results.json",
+        "creation_date": "2026-12-09T12:40:02.352Z",
+        "total_bytes": "20943"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T12:40:02.365Z",
+        "total_bytes": "22892"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T12:40:02.397Z",
+        "total_bytes": "23168"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/checkpoints/checkpoint-step-000000011907-515a7935da16.pt.sha256",
+        "creation_date": "2026-12-09T12:40:02.358Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/checkpoints/manifest.json",
+        "creation_date": "2026-12-09T12:40:02.353Z",
+        "total_bytes": "824"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/execution.log.txt",
+        "creation_date": "2026-12-09T12:40:02.368Z",
+        "total_bytes": "19214"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/expected-replay.json",
+        "creation_date": "2026-12-09T12:40:02.362Z",
+        "total_bytes": "8950"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:40:02.346Z",
+        "total_bytes": "3441"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T12:40:02.357Z",
+        "total_bytes": "158644"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/quality-summary.json",
+        "creation_date": "2026-12-09T12:40:02.359Z",
+        "total_bytes": "1289"
+      },
+      {
+        "name": "release/evidence/quality-comparison.json",
+        "creation_date": "2026-12-09T12:40:02.393Z",
+        "total_bytes": "3223"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T12:40:02.357Z",
+        "total_bytes": "23212"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T12:40:02.357Z",
+        "total_bytes": "23168"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/execution.log.txt",
+        "creation_date": "2026-12-09T12:40:02.348Z",
+        "total_bytes": "31325"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:40:02.380Z",
+        "total_bytes": "2908"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T12:40:02.385Z",
+        "total_bytes": "170937"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/quality-summary.json",
+        "creation_date": "2026-12-09T12:40:02.353Z",
+        "total_bytes": "904"
+      },
+      {
+        "name": "release/evidence/release-1.json",
+        "creation_date": "2026-12-09T12:40:02.352Z",
+        "total_bytes": "481"
+      },
+      {
+        "name": "release/evidence/release-2.json",
+        "creation_date": "2026-12-09T12:40:02.361Z",
+        "total_bytes": "481"
+      },
+      {
+        "name": "release/evidence/release-3.json",
+        "creation_date": "2026-12-09T12:40:02.361Z",
+        "total_bytes": "481"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "creation_date": "2026-12-09T12:40:02.346Z",
+        "total_bytes": "5482"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "creation_date": "2026-12-09T12:40:05.010Z",
+        "total_bytes": "4378"
+      }
+    ]
+  },
+  "replay": {
+    "stage": "resume_complete",
+    "step": 11908,
+    "model_sha256": "df2930d743779a65484be44f27b900ed763057cb0fe9cdc5137cd2bfe74de940"
+  },
+  "completion": {
+    "stage": "qualification_complete",
+    "quality_pass": false,
+    "exact_replay_pass": false,
+    "production_authorized": false
+  },
+  "quota_used_seconds": 56055.2113705,
+  "quota_delta_seconds": 835.5380000000005,
+  "quota_remaining_seconds": 51944.7886295,
+  "artifact_inventory": [
+    "pixel2-qualification/attempts.json",
+    "pixel2-qualification/candidate-profile-profile/execution.log.txt",
+    "pixel2-qualification/candidate-profile-profile/gpu-telemetry.jsonl",
+    "pixel2-qualification/candidate-profile-profile/result.json",
+    "pixel2-qualification/candidate-profile-profile/sample-ledger.jsonl",
+    "pixel2-qualification/candidate-profile-profile/trace-rank0.json",
+    "pixel2-qualification/candidate-profile-profile/trace-rank1.json",
+    "pixel2-qualification/chunked-b32-actual-batch-parity/execution.log.txt",
+    "pixel2-qualification/chunked-b32-actual-batch-parity/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b32-actual-batch-parity/parity.json",
+    "pixel2-qualification/chunked-b32-repeat-benchmark/execution.log.txt",
+    "pixel2-qualification/chunked-b32-repeat-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b32-repeat-benchmark/result.json",
+    "pixel2-qualification/chunked-b32-repeat-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/inputs.json",
+    "pixel2-qualification/prior-screening-results.json",
+    "pixel2-qualification/quality-candidate-quality/after-evaluation.json",
+    "pixel2-qualification/quality-candidate-quality/before-evaluation.json",
+    "pixel2-qualification/quality-candidate-quality/checkpoints/checkpoint-step-000000011907-515a7935da16.pt",
+    "pixel2-qualification/quality-candidate-quality/checkpoints/checkpoint-step-000000011907-515a7935da16.pt.sha256",
+    "pixel2-qualification/quality-candidate-quality/checkpoints/manifest.json",
+    "pixel2-qualification/quality-candidate-quality/execution.log.txt",
+    "pixel2-qualification/quality-candidate-quality/expected-replay.json",
+    "pixel2-qualification/quality-candidate-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/quality-candidate-quality/metrics.jsonl",
+    "pixel2-qualification/quality-candidate-quality/quality-summary.json",
+    "pixel2-qualification/quality-candidate-replay/execution.log.txt",
+    "pixel2-qualification/quality-candidate-replay/gpu-telemetry.jsonl",
+    "pixel2-qualification/quality-candidate-replay/metrics.jsonl",
+    "pixel2-qualification/quality-candidate-replay/replay.json",
+    "pixel2-qualification/quality-comparison.json",
+    "pixel2-qualification/quality-control-quality/after-evaluation.json",
+    "pixel2-qualification/quality-control-quality/before-evaluation.json",
+    "pixel2-qualification/quality-control-quality/execution.log.txt",
+    "pixel2-qualification/quality-control-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/quality-control-quality/metrics.jsonl",
+    "pixel2-qualification/quality-control-quality/quality-summary.json",
+    "pixel2-qualification/release-1.json",
+    "pixel2-qualification/release-2.json",
+    "pixel2-qualification/release-3.json",
+    "pixel2-qualification/release-4.json",
+    "pixel2-qualification/release-5.json",
+    "pixel2-qualification/restore-comparison.json",
+    "pixel2-qualification/summary.json"
+  ],
+  "limitations": [
+    "Exact replay comparison files listed, not directly retrieved through connector; precise differing fields unknown. Resume next update completed, equality gate failed.",
+    "Candidate training uses 21 rather than 42 optimizer updates; cannot isolate objective from batch/update schedule. All retention checks against parent passed; relative quality vs control failed code perplexity 1.2 gate in both modes.",
+    "272 reused dev rows; reasoning 176 supervised tokens, narrow task. No independent model intelligence claims.",
+    "Profiler traces listed, contents not retrieved; no inferred bottleneck rankings.",
+    "Remote candidate verified in notebook and version 4 metadata confirmed independently; not promoted. No full streaming, long duration or independent new Kaggle session restore."
+  ]
+}
