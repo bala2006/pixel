@@ -55,6 +55,7 @@ class BufferedCursor:
         if len(set(fresh))!=len(fresh) or set(fresh)!=set(after["seen"])-set(before["seen"]) or set(fresh)&self.blocked:raise ValueError("Buffered row ledger mismatch")
     def freeze(self,n=3):
         if self.issued is not None or not 0<=n<=3:raise ValueError("Freeze at committed boundary")
+        if not self.queue:self.committed=self.raw.state_dict()
         while len(self.queue)<n:
             before=self.queue[-1]["after"] if self.queue else self.committed
             if self.raw.state_dict()!=before:raise ValueError("Physical tail mismatch")
@@ -63,14 +64,18 @@ class BufferedCursor:
             self.validate_item(before,item);self.queue.append(item)
     def plan(self):
         if self.issued is not None:raise ValueError("Uncommitted batch")
-        if not self.queue:self.freeze(1)
-        self.issued=copy.deepcopy(self.queue[0]["rows"])
+        self.issued=copy.deepcopy(self.queue[0]["rows"]) if self.queue else self.raw.plan()
         return self.issued
     def commit(self):
-        if self.issued is None or self.issued!=self.queue[0]["rows"]:raise ValueError("Stale buffered commit")
-        self.validate_item(self.committed,self.queue[0])
-        self.committed=self.queue.pop(0)["after"];self.issued=None
+        if self.issued is None:raise ValueError("Missing issued batch")
+        if self.queue:
+            if self.issued!=self.queue[0]["rows"]:raise ValueError("Stale buffered commit")
+            self.validate_item(self.committed,self.queue[0])
+            self.committed=self.queue.pop(0)["after"]
+        else:
+            self.raw.commit();self.committed=None
+        self.issued=None
     def state_dict(self):
         if self.issued is not None:raise ValueError("Uncommitted buffered batch")
-        return dict(schema=SCHEMA,committed=copy.deepcopy(self.committed),queue=copy.deepcopy(self.queue))
-    def committed_state(self):return copy.deepcopy(self.committed)
+        return dict(schema=SCHEMA,committed=copy.deepcopy(self.committed) if self.queue else self.raw.state_dict(),queue=copy.deepcopy(self.queue))
+    def committed_state(self):return self.state_dict()["committed"]
