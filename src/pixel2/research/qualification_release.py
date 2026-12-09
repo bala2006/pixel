@@ -105,7 +105,7 @@ def publish(root,work,dataset,seq,parent,deadline,checkpoint=None):
     work=Path(work);stage=work/("stage-"+str(seq));remote=work/("remote-"+str(seq));remote.mkdir(parents=True,exist_ok=False)
     m=snapshot(root,stage,seq,parent,checkpoint)
     meta=json.loads((stage/"release-metadata.json").read_text())
-    atomic_json(stage/"dataset-metadata.json",dict(id=dataset,title="Pixel 2 Qualification V3 Evidence",licenses=[{"name":"other"}],isPrivate=True))
+    atomic_json(stage/"dataset-metadata.json",dict(id=dataset,title="Pixel 2 Qualification V4 Evidence",licenses=[{"name":"other"}],isPrivate=True))
     # Each release is a new dataset version; no --public flag.
     action=["datasets","create","-p",str(stage),"-r","zip"] if seq==1 else ["datasets","version","-p",str(stage),"-m","qualification release "+str(seq)+" "+meta["sha256"][:12],"-r","zip"]
     upload_error=None

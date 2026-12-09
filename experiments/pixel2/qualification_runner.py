@@ -6,12 +6,12 @@ from pathlib import Path
 from datetime import datetime,timezone
 from lab_runner import prepare,case,changed,safe_result
 from pixel2.research.recorder import atomic_json
-from pixel2.research.qualification_release import publish,INTERVAL
+from pixel2.research.qualification_release import publish,INTERVAL,digest,cli
 from pixel2.quality_guard import retention_failures
 
 DATA_SHA="710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379"
 MANIFEST_SHA="5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588"
-DATASET="sekhar826/pixel-2-qualification-v3-evidence"
+DATASET="sekhar826/pixel-2-qualification-v4-evidence"
 PRIOR=Path(__file__).resolve().parents[2]/"research/pixel2/runs/qualification/v2/observed-results.json"
 def prior_reports(path,inputs):
     prior=json.loads(Path(path).read_text())
@@ -25,6 +25,24 @@ def matched_updates(batch):
 def next_deadline(start,last,end):
     # Both notebook-clock boundaries and elapsed time from last verified release.
     return min(end,(start if last is None else last)+INTERVAL)
+def replay_differences(expected,observed):
+    if observed is None:return ["missing_observed"]
+    diff=[]
+    for k in sorted(set(expected)|set(observed)):
+        if expected.get(k)==observed.get(k):continue
+        if k in ("pre","post") and isinstance(expected.get(k),list) and isinstance(observed.get(k),list) and len(expected[k])==len(observed[k]):
+            for i,(a,b) in enumerate(zip(expected[k],observed[k])):
+                diff.extend(k+".rank"+str(i)+"."+j for j in sorted(set(a)|set(b)) if a.get(j)!=b.get(j))
+        else:diff.append(k)
+    return diff
+
+def compare_quality(control,candidate,control_eval,candidate_eval,matched=True):
+    ratios={k:1.20 for k in control_eval["flash"]["scores"] if k in control_eval["pro"]["scores"]}
+    differences=retention_failures(control_eval,candidate_eval,ratios)
+    same=control["rows_sha256"]==candidate["rows_sha256"] and control["supervised_tokens"]==candidate["supervised_tokens"]
+    passed=bool((same or not matched) and control["retention_pass"] and candidate["retention_pass"] and not differences and candidate["natural_retries"]==0)
+    return dict(matched_rows_and_tokens=same,matched_required=matched,quality_pass=passed,relative_quality_failures=differences,thresholds=ratios,control=control,candidate=candidate)
+
 def run():
     p=argparse.ArgumentParser();p.add_argument("--output",required=True);p.add_argument("--seconds",type=int,default=2500);a=p.parse_args()
     if not 900<=a.seconds<=3300:raise ValueError("Qualification session budget")
@@ -56,6 +74,7 @@ def run():
         worker=Path(__file__).with_name("qualification_worker.py" if kind in ("quality","replay") else "lab_worker.py")
         env=dict(os.environ,OMP_NUM_THREADS="1",TOKENIZERS_PARALLELISM="false",TORCH_NCCL_ASYNC_ERROR_HANDLING="1")
         if cfg.get("allocator"):env["PYTORCH_CUDA_ALLOC_CONF"]=cfg["allocator"]
+        if cfg.get("deterministic"):env["CUBLAS_WORKSPACE_CONFIG"]=":4096:8"
         cmd=[sys.executable,"-u","-m","torch.distributed.run","--standalone","--nproc_per_node=2",str(worker),"--inputs",str(inputs),"--case",json.dumps(cfg),"--output",str(d)]
         if kind in ("parity","profile"):cmd+=["--"+kind]
         if kind in ("quality","replay"):cmd+=["--seconds",str(budget-5)]
@@ -103,66 +122,89 @@ def run():
     def summary(state,**kw):
         atomic_json(root/"summary.json",dict(state=state,source=source,attempts=len(attempts),receipts=receipts,production_authorized=False,streaming="NOT_RUN: finite prepared pool",sustained_15_30_min="NOT_RUN: finite prepared pool",**kw))
     try:
-        # Reuse actual archived screening, not another eight GPU processes.
+        # Prior results are immutable; retain measured screening and V3 outcomes.
         reports=prior_reports(PRIOR,inp)
-        atomic_json(root/"prior-screening-results.json",dict(source=str(PRIOR.name),cases=reports,scope="historical measurements, not repeated in this session"))
-        safe=sorted((r for r in reports if safe_result(r)),key=lambda r:r["supervised_tps"],reverse=True)
-        summary("SCREENING_REUSED",safe_candidates=[r["case"] for r in safe])
-        release()  # Validate corrected publication before any GPU benchmark.
-        if not safe:
-            summary("NO_SAFE_CANDIDATE");release();return
-        cutoff=next_deadline(start,last,end)-180
-        selected=None
-        for r in safe:
-            cfg=r["case"]
-            parity,_=launch(changed(cfg,cfg["id"]+"-actual-batch"),"parity",cutoff,cap=115)
-            if not parity or not parity["passed"]:continue
-            repeat,_=launch(changed(cfg,cfg["id"]+"-repeat",measure=32),"benchmark",cutoff,cap=80)
-            if repeat and safe_result(repeat):selected=cfg;break
-        if selected is None:
-            summary("NO_REPEAT_PARITY_SAFE_CANDIDATE");release();return
-        summary("CANDIDATE_SCREENED",selected=selected)
-        release()
-        cutoff=next_deadline(start,last,end)-180
-        ctrl=case("quality-control","baseline",16,updates=matched_updates(16))
-        cand=changed(selected,"quality-candidate",updates=matched_updates(selected["batch"]),save=True)
-        control,cd=launch(ctrl,"quality",cutoff,cap=240)
+        atomic_json(root/"prior-screening-results.json",dict(cases=reports,scope="historical, not repeated"))
+        prior3=PRIOR.parent.parent/"v3"/"observed-results.json"
+        previous=json.loads(prior3.read_text())
+        if previous["kernel_id"]!=150752625 or previous["version"]!=3 or any(previous["inputs"][k]!=inp[k] for k in ("parent_sha256","data_sha256","manifest_sha256")):raise ValueError("Prior V3 identity mismatch")
+        atomic_json(root/"prior-v3-summary.json",dict(comparisons=previous["comparisons"],arms=previous["arms"],completion=previous["completion"]))
+        summary("PRIOR_RESULTS_REUSED");release()
+        # Retrieve the exact old comparison (no weights in v5) for diagnosis.
+        prior_dir=work/"prior-v3";prior_dir.mkdir()
+        try:
+            cli(["datasets","download","-d","sekhar826/pixel-2-qualification-v3-evidence/5","-p",str(prior_dir),"--unzip","-o"],min(next_deadline(start,last,end)-200,time.monotonic()+100),100)
+            mf=json.loads((prior_dir/"release/release-manifest.json").read_text())
+            name="evidence/restore-comparison.json";f=prior_dir/"release"/name
+            if digest(f)!=mf["files"][name]:raise ValueError("Prior comparison member checksum")
+            old=json.loads(f.read_text())
+            diff=replay_differences(old["expected"],old["observed"])
+            atomic_json(root/"prior-replay-diagnosis.json",dict(differences=diff,scope="V3 archived comparison; member checked against remote manifest"))
+            emit("prior_replay_diagnosis",differences=diff)
+        except (OSError,ValueError,KeyError,RuntimeError,TimeoutError,subprocess.SubprocessError) as ex:
+            emit("prior_replay_diagnosis_unavailable",error_type=type(ex).__name__)
+        # Corrected scheduler restoration affects fresh arms too. Rebuild a control
+        # instead of comparing against a trajectory with the old restore bug.
+        ctrl=case("control-b16","baseline",16,updates=42)
+        control,cd=launch(ctrl,"quality",next_deadline(start,last,end)-180,cap=240)
         if not control:
-            summary("CONTROL_INCONCLUSIVE",selected=selected);release();return
-        summary("CONTROL_EVALUATED",selected=selected,control=control)
-        release()
-        cutoff=next_deadline(start,last,end)-520
-        candidate,qd=launch(cand,"quality",cutoff,cap=300)
-        if candidate and candidate.get("checkpoint"):
-            checkpoint=qd/"checkpoints"/candidate["checkpoint"]["file"]
-        if not control or not candidate:
-            summary("QUALITY_INCONCLUSIVE",selected=selected,control=control,candidate=candidate)
-            release();return
-        matched=(control["rows_sha256"]==candidate["rows_sha256"] and control["supervised_tokens"]==candidate["supervised_tokens"])
-        before=json.loads((cd/"after-evaluation.json").read_text());after=json.loads((qd/"after-evaluation.json").read_text())
-        ratios={k:1.20 for k in before["flash"]["scores"] if k in before["pro"]["scores"]}
-        differences=retention_failures(before,after,ratios)
-        quality_pass=bool(matched and control["retention_pass"] and candidate["retention_pass"] and not differences and candidate["natural_retries"]==0)
-        comparison=dict(matched_rows_and_tokens=matched,control=control,candidate=candidate,quality_pass=quality_pass,relative_quality_failures=differences,thresholds=ratios,scope="272 previously used dev rows; exploratory; differing optimizer update counts for different batch sizes")
-        atomic_json(root/"quality-comparison.json",comparison)
-        summary("QUALITY_EVALUATED",selected=selected,quality=comparison)
+            summary("CONTROL_INCONCLUSIVE");release();return
+        control_eval=json.loads((cd/"after-evaluation.json").read_text())
+        summary("CONTROL_EVALUATED",control=control);release()
+        # Matched rows and tokens, no wrap. B16 isolates objective; B24 and B32
+        # test batch scaling. B32 unscaled isolates multiplier vs prior hypothesis.
+        configs=[case("chunked-b16","masked",16,chunked=True,updates=42),
+                 case("chunked-b24","masked",24,chunked=True,updates=28,lr_multiplier=1.5),
+                 case("chunked-b32-unscaled","masked",32,chunked=True,updates=21),
+                 case("chunked-b32-sqrt","masked",32,chunked=True,updates=21,lr_multiplier=2**.5),
+                 case("chunked-b32-linear","masked",32,chunked=True,updates=21,lr_multiplier=2.0)]
+        comparisons=[]
+        for cfg in configs:
+            if min(end,next_deadline(start,last,end))-time.monotonic()<420:
+                if end-time.monotonic()<650:break
+                release()
+            result,qd=launch(cfg,"quality",next_deadline(start,last,end)-180,cap=200)
+            if result:
+                q=compare_quality(control,result,control_eval,json.loads((qd/"after-evaluation.json").read_text()))
+                comparisons.append(q);emit("convergence_comparison",case=cfg["id"],quality_pass=q["quality_pass"],matched=q["matched_rows_and_tokens"],failures=q["relative_quality_failures"],tps=result["supervised_tps"])
+            atomic_json(root/"convergence-comparisons.json",comparisons)
+        summary("MATCHED_TOKEN_EVALUATED",comparisons=comparisons);release()
+        # Same optimizer update count, twice the rows. Diagnostic only, NOT an
+        # alternative matched-data pass; reuse the common non-wrapping pool.
+        if end-time.monotonic()>1000:
+            cfg=case("chunked-b32-matched-updates","masked",32,chunked=True,updates=42)
+            result,qd=launch(cfg,"quality",next_deadline(start,last,end)-180,cap=240)
+            if result:
+                q=compare_quality(control,result,control_eval,json.loads((qd/"after-evaluation.json").read_text()),matched=False)
+                atomic_json(root/"matched-update-diagnostic.json",q)
+                emit("matched_update_diagnostic",quality_pass=q["quality_pass"],matched_rows=q["matched_rows_and_tokens"],failures=q["relative_quality_failures"],tps=result["supervised_tps"])
+            release()
+        eligible=[q for q in comparisons if q["quality_pass"]]
+        if not eligible:
+            summary("NO_MATCHED_TOKEN_QUALITY_WINNER",comparisons=comparisons);release();return
+        winner=max(eligible,key=lambda q:q["candidate"]["supervised_tps"])
+        cand=changed(winner["candidate"]["case"],"selected-recovery",save=True)
+        # Separate full-state rerun of the winner with identical settings.
+        # Reserve the verified ~500s full publication window.
+        candidate,qd=launch(cand,"quality",next_deadline(start,last,end)-520,cap=300)
+        if not candidate or not candidate.get("checkpoint"):
+            summary("RECOVERY_CANDIDATE_INCONCLUSIVE",selected=cand,comparisons=comparisons);release();return
+        checkpoint=qd/"checkpoints"/candidate["checkpoint"]["file"]
+        q=compare_quality(control,candidate,control_eval,json.loads((qd/"after-evaluation.json").read_text()))
+        atomic_json(root/"selected-quality-comparison.json",q)
+        summary("RECOVERY_CANDIDATE_SAVED",selected=cand,quality=q)
         remote=release()
-        # Independent new DDP process loads a full-byte-verified remote candidate,
-        # then checks the next update against uninterrupted execution.
-        cutoff=next_deadline(start,last,end)-180
-        replay,rd=launch(cand,"replay",cutoff,cap=105,resume=remote)
+        replay,rd=launch(cand,"replay",next_deadline(start,last,end)-180,cap=140,resume=remote)
         expected=json.loads((qd/"expected-replay.json").read_text())
-        replay_pass=bool(replay and replay==expected)
-        atomic_json(root/"restore-comparison.json",dict(expected=expected,observed=replay,exact_replay_pass=replay_pass))
-        # Profiling is not used in throughput rankings.
-        launch(changed(selected,"candidate-profile",warm=2,measure=3),"profile",cutoff,cap=80)
-        summary("BOUNDED_QUALIFICATION_COMPLETE" if quality_pass and replay_pass else "QUALIFICATION_INCONCLUSIVE",selected=selected,quality=comparison,exact_replay_pass=replay_pass)
-        # Final evidence-only version references the exact independently restored
-        # candidate in its earlier immutable version; replay/profile are isolated.
+        differences=replay_differences(expected,replay)
+        replay_pass=not differences
+        atomic_json(root/"restore-comparison.json",dict(expected=expected,observed=replay,differences=differences,exact_replay_pass=replay_pass))
+        emit("restore_comparison",differences=differences,exact_replay_pass=replay_pass)
         parent=dict(kind="verified_candidate",sha256=receipts[-1]["checkpoint_sha256"],dataset=DATASET+"/"+str(receipts[-1]["dataset_version"]),step=candidate["step"],original_parent=parent)
         checkpoint=None
+        summary("BOUNDED_QUALIFICATION_COMPLETE" if q["quality_pass"] and replay_pass else "QUALIFICATION_INCONCLUSIVE",selected=cand,quality=q,exact_replay_pass=replay_pass,comparisons=comparisons)
         release()
-        emit("qualification_complete",quality_pass=quality_pass,exact_replay_pass=replay_pass,production_authorized=False)
+        emit("qualification_complete",quality_pass=q["quality_pass"],exact_replay_pass=replay_pass,production_authorized=False)
     except BaseException as e:
         # Fail closed. Never continue training after missed/failed publication.
         atomic_json(root/"failure.json",dict(error_type=type(e).__name__,reason=str(e),last_verified_release=receipts[-1] if receipts else None,production_authorized=False))
