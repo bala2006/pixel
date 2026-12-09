@@ -1,0 +1,2663 @@
+{
+  "provider_status": "COMPLETE",
+  "qualification_status": "QUALITY PASS / EXACT REPLAY FAIL",
+  "kernel_id": 150752625,
+  "version": 6,
+  "source": "a99d2d90d8a97ff174e5e8d2048554bffea4dc37",
+  "observed_last_log_seconds": 945.823077059,
+  "inputs": {
+    "stage": "inputs_verified",
+    "parent": "/tmp/pixel2-lab-inputs/dataset_v3/checkpoint-step-000000011886-2b25421bccdf.pt",
+    "parent_sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952",
+    "data": "/tmp/pixel2-lab-inputs/prepared/pixel2-balanced-ddp-smoke/prepared.json",
+    "data_sha256": "710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379",
+    "manifest_sha256": "5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588",
+    "source": "a99d2d90d8a97ff174e5e8d2048554bffea4dc37",
+    "pool_counts": {
+      "fineweb": 512,
+      "story": 512,
+      "qa": 3600,
+      "math": 512,
+      "science": 512,
+      "code": 512,
+      "reasoning": 512
+    },
+    "held": 272,
+    "scope": "Full parent SHA and prepared manifest row hashes; prepared whole-file SHA recorded, not independently pinned"
+  },
+  "arms": [
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "chunked-b16",
+        "mode": "masked",
+        "batch": 16,
+        "warm": 3,
+        "measure": 12,
+        "bucket": 25,
+        "chunked": true,
+        "updates": 42
+      },
+      "step": 11928,
+      "supervised_tokens": 110088,
+      "training_seconds": 28.834413939,
+      "supervised_tps": 3817.9378375053575,
+      "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "df67adcce631441728811c0540322ee1cdb1e38eed051304c8ed3b7111523f02",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 4.1951189041137695,
+          "reserved_gib": 4.31640625,
+          "inactive_split_gib": 0.05079317092895508
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 4.194597244262695,
+          "reserved_gib": 4.33984375,
+          "inactive_split_gib": 0.05079221725463867
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false
+    },
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "chunked-b24",
+        "mode": "masked",
+        "batch": 24,
+        "warm": 3,
+        "measure": 12,
+        "bucket": 25,
+        "chunked": true,
+        "updates": 28
+      },
+      "step": 11914,
+      "supervised_tokens": 110088,
+      "training_seconds": 18.079980497000008,
+      "supervised_tps": 6088.94462127693,
+      "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "64445482d90911a7e67411ac941e4212be444d96455f360365ed8cab64ce8669",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 4.8694586753845215,
+          "reserved_gib": 5.111328125,
+          "inactive_split_gib": 0.042952537536621094
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 4.863155841827393,
+          "reserved_gib": 5.029296875,
+          "inactive_split_gib": 0.05076265335083008
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false
+    },
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "chunked-b32-lr2",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 3,
+        "measure": 12,
+        "bucket": 25,
+        "chunked": true,
+        "updates": 21,
+        "lr_factor": 2
+      },
+      "step": 11907,
+      "supervised_tokens": 110088,
+      "training_seconds": 15.634313921,
+      "supervised_tps": 7041.434664563686,
+      "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "5d506f7230fa3eca9f1b499a2e28b71f2ddf456d499d0accddf4203e760b691b",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.543029308319092,
+          "reserved_gib": 5.900390625,
+          "inactive_split_gib": 0.0468297004699707
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.538297653198242,
+          "reserved_gib": 5.87890625,
+          "inactive_split_gib": 0.0507359504699707
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false
+    },
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "chunked-b24-lr15",
+        "mode": "masked",
+        "batch": 24,
+        "warm": 3,
+        "measure": 12,
+        "bucket": 25,
+        "chunked": true,
+        "updates": 28,
+        "lr_factor": 1.5
+      },
+      "step": 11914,
+      "supervised_tokens": 110088,
+      "training_seconds": 18.615887154000006,
+      "supervised_tps": 5913.658537425402,
+      "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "9e11c949d74f1cdee8ca74858ae05febad87a460b9158e7163088e560bc8f86d",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 4.8694586753845215,
+          "reserved_gib": 5.115234375,
+          "inactive_split_gib": 0.042952537536621094
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 4.863293170928955,
+          "reserved_gib": 5.033203125,
+          "inactive_split_gib": 0.05076265335083008
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false
+    },
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "chunked-b32-matched-updates",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 3,
+        "measure": 12,
+        "bucket": 25,
+        "chunked": true,
+        "updates": 42
+      },
+      "step": 11928,
+      "supervised_tokens": 219969,
+      "training_seconds": 29.721694579999962,
+      "supervised_tps": 7400.9575533428515,
+      "rows_sha256": "6ee572ec40c8b1c08064b24bcea76432b78393d13091b9c61a76168258f864ca",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "e6123ede2f40c81ac919f09a3019a91583f361c79b145e61302c5e0fd168d069",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.539750099182129,
+          "reserved_gib": 5.900390625,
+          "inactive_split_gib": 0.04683065414428711
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.538311958312988,
+          "reserved_gib": 5.861328125,
+          "inactive_split_gib": 0.0507359504699707
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false
+    },
+    {
+      "stage": "quality_complete",
+      "case": {
+        "id": "deterministic-candidate",
+        "mode": "masked",
+        "batch": 24,
+        "warm": 3,
+        "measure": 12,
+        "bucket": 25,
+        "chunked": true,
+        "updates": 28,
+        "deterministic": true,
+        "save": true
+      },
+      "step": 11914,
+      "supervised_tokens": 110088,
+      "training_seconds": 26.44617366500006,
+      "supervised_tps": 4162.719393531584,
+      "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+      "retention_failures": [],
+      "retention_pass": true,
+      "model_sha256": "8c59d8a07b8ff4a840e82d9a05cdea885a76ca5028f751ea861fdae954f59511",
+      "peak_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065552234649658,
+          "reserved_gib": 5.326171875,
+          "inactive_split_gib": 0.2783079147338867
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.068003177642822,
+          "reserved_gib": 5.248046875,
+          "inactive_split_gib": 0.2880711555480957
+        }
+      ],
+      "natural_retries": 0,
+      "production_authorized": false,
+      "checkpoint": {
+        "file": "checkpoint-step-000000011914-183052813e27.pt",
+        "sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f",
+        "step": 11914,
+        "total_tokens": 46464896,
+        "bytes": 1943198603,
+        "parent_sha256": null,
+        "identity_sha256": "9e4203973568680dd27c0fbad77195a887779502d61b14ae47eb96a259107311"
+      }
+    }
+  ],
+  "quality": [
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.7127959963832446,
+              "accuracy": 0.47381422924901184,
+              "tokens": 4048,
+              "perplexity": 15.071356116048033
+            },
+            "raw": {
+              "ce": 5.243283268103344,
+              "accuracy": 0.21811154058531199,
+              "tokens": 1811,
+              "perplexity": 189.29057496644973
+            },
+            "qa": {
+              "ce": 2.6479045525193214,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 14.12441065354647
+            },
+            "instruction": {
+              "ce": 3.625932641304735,
+              "accuracy": 0.331306990881459,
+              "tokens": 987,
+              "perplexity": 37.55973659131675
+            },
+            "fineweb": {
+              "ce": 4.6706869304180145,
+              "accuracy": 0.246337890625,
+              "tokens": 4096,
+              "perplexity": 106.7710615369396
+            },
+            "story_fresh": {
+              "ce": 3.2955390535027855,
+              "accuracy": 0.36772908366533863,
+              "tokens": 2510,
+              "perplexity": 26.991960259685335
+            },
+            "math": {
+              "ce": 4.792727373024327,
+              "accuracy": 0.28373524884556184,
+              "tokens": 3898,
+              "perplexity": 120.62992321264025
+            },
+            "science": {
+              "ce": 4.996045043676773,
+              "accuracy": 0.24921433060967946,
+              "tokens": 3182,
+              "perplexity": 147.82735072738797
+            },
+            "code": {
+              "ce": 5.8082243502140045,
+              "accuracy": 0.18408203125,
+              "tokens": 4096,
+              "perplexity": 333.02726057353897
+            },
+            "reasoning": {
+              "ce": 0.16773062402551825,
+              "accuracy": 0.8920454545454546,
+              "tokens": 176,
+              "perplexity": 1.1826179988606744
+            }
+          },
+          "qa_exact": 2,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.774919867986747,
+              "accuracy": 0.4676383399209486,
+              "tokens": 4048,
+              "perplexity": 16.03734183967645
+            },
+            "raw": {
+              "ce": 5.226769045530137,
+              "accuracy": 0.2203202650469354,
+              "tokens": 1811,
+              "perplexity": 186.19025839879026
+            },
+            "qa": {
+              "ce": 2.6400928795337677,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 14.014505207996368
+            },
+            "instruction": {
+              "ce": 3.5947691812099776,
+              "accuracy": 0.3272543059777102,
+              "tokens": 987,
+              "perplexity": 36.407295530060736
+            },
+            "fineweb": {
+              "ce": 4.640568934381008,
+              "accuracy": 0.24853515625,
+              "tokens": 4096,
+              "perplexity": 103.60327428370367
+            },
+            "story_fresh": {
+              "ce": 3.2745239197020513,
+              "accuracy": 0.3665338645418327,
+              "tokens": 2510,
+              "perplexity": 26.4306393781327
+            },
+            "math": {
+              "ce": 4.772365110112558,
+              "accuracy": 0.28168291431503334,
+              "tokens": 3898,
+              "perplexity": 118.19846401759416
+            },
+            "science": {
+              "ce": 4.968850289853694,
+              "accuracy": 0.24952859836580768,
+              "tokens": 3182,
+              "perplexity": 143.86139335047517
+            },
+            "code": {
+              "ce": 5.765566065907478,
+              "accuracy": 0.186767578125,
+              "tokens": 4096,
+              "perplexity": 319.11963566419956
+            },
+            "reasoning": {
+              "ce": 0.16215848770331254,
+              "accuracy": 0.8863636363636364,
+              "tokens": 176,
+              "perplexity": 1.176046615478679
+            }
+          },
+          "qa_exact": 2,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.805742682204416,
+              "accuracy": 0.4715909090909091,
+              "tokens": 4048,
+              "perplexity": 16.539354830334
+            },
+            "raw": {
+              "ce": 5.241649659281603,
+              "accuracy": 0.21866372170071782,
+              "tokens": 1811,
+              "perplexity": 188.98160065360648
+            },
+            "qa": {
+              "ce": 2.613571790357431,
+              "accuracy": 0.6145833333333334,
+              "tokens": 96,
+              "perplexity": 13.647710660118523
+            },
+            "instruction": {
+              "ce": 3.6447676916615217,
+              "accuracy": 0.3302938196555218,
+              "tokens": 987,
+              "perplexity": 38.273880477130845
+            },
+            "fineweb": {
+              "ce": 4.6658934354782104,
+              "accuracy": 0.244384765625,
+              "tokens": 4096,
+              "perplexity": 106.26047970711502
+            },
+            "story_fresh": {
+              "ce": 3.3312774415035173,
+              "accuracy": 0.3665338645418327,
+              "tokens": 2510,
+              "perplexity": 27.97405410586386
+            },
+            "math": {
+              "ce": 4.822297489172132,
+              "accuracy": 0.28450487429451,
+              "tokens": 3898,
+              "perplexity": 124.25022665648441
+            },
+            "science": {
+              "ce": 5.017331073600342,
+              "accuracy": 0.24481458202388434,
+              "tokens": 3182,
+              "perplexity": 151.00773695280472
+            },
+            "code": {
+              "ce": 5.947755366563797,
+              "accuracy": 0.17626953125,
+              "tokens": 4096,
+              "perplexity": 382.89291950950803
+            },
+            "reasoning": {
+              "ce": 0.18803800054063852,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.206879376547019
+            }
+          },
+          "qa_exact": 2,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.8803282726423545,
+              "accuracy": 0.471096837944664,
+              "tokens": 4048,
+              "perplexity": 17.82012207810465
+            },
+            "raw": {
+              "ce": 5.222666596655421,
+              "accuracy": 0.22197680839315295,
+              "tokens": 1811,
+              "perplexity": 185.42798704146597
+            },
+            "qa": {
+              "ce": 2.6532634049654007,
+              "accuracy": 0.625,
+              "tokens": 96,
+              "perplexity": 14.200304456350052
+            },
+            "instruction": {
+              "ce": 3.6079275021074753,
+              "accuracy": 0.3302938196555218,
+              "tokens": 987,
+              "perplexity": 36.889520082625836
+            },
+            "fineweb": {
+              "ce": 4.639238990843296,
+              "accuracy": 0.247802734375,
+              "tokens": 4096,
+              "perplexity": 103.46557936211546
+            },
+            "story_fresh": {
+              "ce": 3.307701499908569,
+              "accuracy": 0.3649402390438247,
+              "tokens": 2510,
+              "perplexity": 27.32225304232489
+            },
+            "math": {
+              "ce": 4.804737057791055,
+              "accuracy": 0.2821959979476655,
+              "tokens": 3898,
+              "perplexity": 122.08738487367336
+            },
+            "science": {
+              "ce": 4.991103653635041,
+              "accuracy": 0.24670018856065368,
+              "tokens": 3182,
+              "perplexity": 147.09867993459034
+            },
+            "code": {
+              "ce": 5.903556168079376,
+              "accuracy": 0.17724609375,
+              "tokens": 4096,
+              "perplexity": 366.3379133872664
+            },
+            "reasoning": {
+              "ce": 0.18257503016767176,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.2003042066009686
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.889154645294069,
+              "accuracy": 0.4612154150197628,
+              "tokens": 4048,
+              "perplexity": 17.97810530002274
+            },
+            "raw": {
+              "ce": 5.262256919317387,
+              "accuracy": 0.2192159028161237,
+              "tokens": 1811,
+              "perplexity": 192.91639708222155
+            },
+            "qa": {
+              "ce": 2.6213468263546624,
+              "accuracy": 0.65625,
+              "tokens": 96,
+              "perplexity": 13.75423568309509
+            },
+            "instruction": {
+              "ce": 3.650408036561481,
+              "accuracy": 0.3292806484295846,
+              "tokens": 987,
+              "perplexity": 38.49036832280394
+            },
+            "fineweb": {
+              "ce": 4.6926164627075195,
+              "accuracy": 0.244873046875,
+              "tokens": 4096,
+              "perplexity": 109.13836301589782
+            },
+            "story_fresh": {
+              "ce": 3.3205672305893614,
+              "accuracy": 0.36135458167330675,
+              "tokens": 2510,
+              "perplexity": 27.676044806173874
+            },
+            "math": {
+              "ce": 4.80577961122641,
+              "accuracy": 0.28040020523345305,
+              "tokens": 3898,
+              "perplexity": 122.21473386871827
+            },
+            "science": {
+              "ce": 5.010679529119332,
+              "accuracy": 0.24670018856065368,
+              "tokens": 3182,
+              "perplexity": 150.0066354002189
+            },
+            "code": {
+              "ce": 5.791441962122917,
+              "accuracy": 0.181640625,
+              "tokens": 4096,
+              "perplexity": 327.48490490598385
+            },
+            "reasoning": {
+              "ce": 0.19125831677493724,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.2107721744521316
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 2
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.9677148223394463,
+              "accuracy": 0.4582509881422925,
+              "tokens": 4048,
+              "perplexity": 19.447427951826082
+            },
+            "raw": {
+              "ce": 5.242532983924196,
+              "accuracy": 0.2214246272777471,
+              "tokens": 1811,
+              "perplexity": 189.14860650779465
+            },
+            "qa": {
+              "ce": 2.6919864093263945,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 14.760968142424003
+            },
+            "instruction": {
+              "ce": 3.624269719302594,
+              "accuracy": 0.3252279635258359,
+              "tokens": 987,
+              "perplexity": 37.497329582319836
+            },
+            "fineweb": {
+              "ce": 4.665468692779541,
+              "accuracy": 0.249267578125,
+              "tokens": 4096,
+              "perplexity": 106.21535592787858
+            },
+            "story_fresh": {
+              "ce": 3.301373935410701,
+              "accuracy": 0.36215139442231076,
+              "tokens": 2510,
+              "perplexity": 27.149915537316414
+            },
+            "math": {
+              "ce": 4.787644231178749,
+              "accuracy": 0.2775782452539764,
+              "tokens": 3898,
+              "perplexity": 120.01830000283798
+            },
+            "science": {
+              "ce": 4.9876559417551976,
+              "accuracy": 0.2482715273412948,
+              "tokens": 3182,
+              "perplexity": 146.59239932460844
+            },
+            "code": {
+              "ce": 5.756076291203499,
+              "accuracy": 0.181640625,
+              "tokens": 4096,
+              "perplexity": 316.1055861628462
+            },
+            "reasoning": {
+              "ce": 0.1964461445723745,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.2170697733000724
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.797701560461474,
+              "accuracy": 0.4666501976284585,
+              "tokens": 4048,
+              "perplexity": 16.40689314859109
+            },
+            "raw": {
+              "ce": 5.254903758579299,
+              "accuracy": 0.21811154058531199,
+              "tokens": 1811,
+              "perplexity": 191.50305444143055
+            },
+            "qa": {
+              "ce": 2.653608523309231,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 14.205206087678702
+            },
+            "instruction": {
+              "ce": 3.6360383309129523,
+              "accuracy": 0.3282674772036474,
+              "tokens": 987,
+              "perplexity": 37.94122800131972
+            },
+            "fineweb": {
+              "ce": 4.683508023619652,
+              "accuracy": 0.244873046875,
+              "tokens": 4096,
+              "perplexity": 108.14879642920332
+            },
+            "story_fresh": {
+              "ce": 3.305303237732663,
+              "accuracy": 0.36772908366533863,
+              "tokens": 2510,
+              "perplexity": 27.256805627691744
+            },
+            "math": {
+              "ce": 4.798064676659605,
+              "accuracy": 0.2806567470497691,
+              "tokens": 3898,
+              "perplexity": 121.27548298208431
+            },
+            "science": {
+              "ce": 5.001346367548877,
+              "accuracy": 0.24764299182903834,
+              "tokens": 3182,
+              "perplexity": 148.61311233888833
+            },
+            "code": {
+              "ce": 5.774021402001381,
+              "accuracy": 0.1865234375,
+              "tokens": 4096,
+              "perplexity": 321.8293390205504
+            },
+            "reasoning": {
+              "ce": 0.1702590440823273,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.1856119373005396
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.8620907478181743,
+              "accuracy": 0.46467391304347827,
+              "tokens": 4048,
+              "perplexity": 17.49807277667985
+            },
+            "raw": {
+              "ce": 5.23663506173482,
+              "accuracy": 0.22252898950855882,
+              "tokens": 1811,
+              "perplexity": 188.03630609933683
+            },
+            "qa": {
+              "ce": 2.6685887152949967,
+              "accuracy": 0.625,
+              "tokens": 96,
+              "perplexity": 14.41960465859823
+            },
+            "instruction": {
+              "ce": 3.6061781097690386,
+              "accuracy": 0.3242147922998987,
+              "tokens": 987,
+              "perplexity": 36.825042253778435
+            },
+            "fineweb": {
+              "ce": 4.654808849096298,
+              "accuracy": 0.248779296875,
+              "tokens": 4096,
+              "perplexity": 105.08913019666255
+            },
+            "story_fresh": {
+              "ce": 3.2850504932175593,
+              "accuracy": 0.3709163346613546,
+              "tokens": 2510,
+              "perplexity": 26.710332971491297
+            },
+            "math": {
+              "ce": 4.777836274586927,
+              "accuracy": 0.2809132888660852,
+              "tokens": 3898,
+              "perplexity": 118.8469195407108
+            },
+            "science": {
+              "ce": 4.97485855073767,
+              "accuracy": 0.24921433060967946,
+              "tokens": 3182,
+              "perplexity": 144.72835198163185
+            },
+            "code": {
+              "ce": 5.730692818760872,
+              "accuracy": 0.18798828125,
+              "tokens": 4096,
+              "perplexity": 308.1827091936781
+            },
+            "reasoning": {
+              "ce": 0.17796593735163863,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.194784623013179
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.7276852121466235,
+              "accuracy": 0.4785079051383399,
+              "tokens": 4048,
+              "perplexity": 15.297435686264308
+            },
+            "raw": {
+              "ce": 5.217936195108129,
+              "accuracy": 0.22970734400883489,
+              "tokens": 1811,
+              "perplexity": 184.5529095703435
+            },
+            "qa": {
+              "ce": 2.7017101546128592,
+              "accuracy": 0.6145833333333334,
+              "tokens": 96,
+              "perplexity": 14.90520013797517
+            },
+            "instruction": {
+              "ce": 3.674492686232052,
+              "accuracy": 0.3272543059777102,
+              "tokens": 987,
+              "perplexity": 39.42864908598782
+            },
+            "fineweb": {
+              "ce": 4.666533574461937,
+              "accuracy": 0.245361328125,
+              "tokens": 4096,
+              "perplexity": 106.32852295885048
+            },
+            "story_fresh": {
+              "ce": 3.2745601152518833,
+              "accuracy": 0.3593625498007968,
+              "tokens": 2510,
+              "perplexity": 26.431596066971238
+            },
+            "math": {
+              "ce": 4.710112053532059,
+              "accuracy": 0.2863006670087224,
+              "tokens": 3898,
+              "perplexity": 111.06460438967059
+            },
+            "science": {
+              "ce": 4.972016217647147,
+              "accuracy": 0.24638592080452545,
+              "tokens": 3182,
+              "perplexity": 144.31756986401476
+            },
+            "code": {
+              "ce": 5.612050637602806,
+              "accuracy": 0.19384765625,
+              "tokens": 4096,
+              "perplexity": 273.7049325443704
+            },
+            "reasoning": {
+              "ce": 0.1393761435015635,
+              "accuracy": 0.9147727272727273,
+              "tokens": 176,
+              "perplexity": 1.1495564168678039
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.7852414248017925,
+              "accuracy": 0.4733201581027668,
+              "tokens": 4048,
+              "perplexity": 16.20372938673139
+            },
+            "raw": {
+              "ce": 5.195973936067241,
+              "accuracy": 0.23136388735505245,
+              "tokens": 1811,
+              "perplexity": 180.5438954086722
+            },
+            "qa": {
+              "ce": 2.7301603009303412,
+              "accuracy": 0.6041666666666666,
+              "tokens": 96,
+              "perplexity": 15.335345092971739
+            },
+            "instruction": {
+              "ce": 3.6430972368883867,
+              "accuracy": 0.3302938196555218,
+              "tokens": 987,
+              "perplexity": 38.20999906116419
+            },
+            "fineweb": {
+              "ce": 4.635854549705982,
+              "accuracy": 0.2451171875,
+              "tokens": 4096,
+              "perplexity": 103.11599810131437
+            },
+            "story_fresh": {
+              "ce": 3.2507273123083835,
+              "accuracy": 0.3645418326693227,
+              "tokens": 2510,
+              "perplexity": 25.80910437183447
+            },
+            "math": {
+              "ce": 4.702469146086535,
+              "accuracy": 0.28604412519240635,
+              "tokens": 3898,
+              "perplexity": 110.21898351522512
+            },
+            "science": {
+              "ce": 4.947977961570793,
+              "accuracy": 0.2470144563167819,
+              "tokens": 3182,
+              "perplexity": 140.88979113151984
+            },
+            "code": {
+              "ce": 5.568958297371864,
+              "accuracy": 0.1962890625,
+              "tokens": 4096,
+              "perplexity": 262.16086328940037
+            },
+            "reasoning": {
+              "ce": 0.1352390501309525,
+              "accuracy": 0.9204545454545454,
+              "tokens": 176,
+              "perplexity": 1.1448104187243568
+            }
+          },
+          "qa_exact": 0,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "before",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.839864580056413,
+              "accuracy": 0.4849308300395257,
+              "tokens": 4048,
+              "perplexity": 17.113447878074563
+            },
+            "raw": {
+              "ce": 5.250271877750121,
+              "accuracy": 0.22473771397018222,
+              "tokens": 1811,
+              "perplexity": 190.61808623067796
+            },
+            "qa": {
+              "ce": 3.003614380955696,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 20.15826505974847
+            },
+            "instruction": {
+              "ce": 3.6530245903656717,
+              "accuracy": 0.3282674772036474,
+              "tokens": 987,
+              "perplexity": 38.59121231679727
+            },
+            "fineweb": {
+              "ce": 4.638803526759148,
+              "accuracy": 0.253662109375,
+              "tokens": 4096,
+              "perplexity": 103.42053362696939
+            },
+            "story_fresh": {
+              "ce": 3.8349690897056306,
+              "accuracy": 0.32310756972111554,
+              "tokens": 2510,
+              "perplexity": 46.291996746589064
+            },
+            "math": {
+              "ce": 5.120138380697533,
+              "accuracy": 0.262955361723961,
+              "tokens": 3898,
+              "perplexity": 167.35852720851878
+            },
+            "science": {
+              "ce": 5.133093248291783,
+              "accuracy": 0.24135763670647392,
+              "tokens": 3182,
+              "perplexity": 169.54073938446
+            },
+            "code": {
+              "ce": 7.291064992547035,
+              "accuracy": 0.107177734375,
+              "tokens": 4096,
+              "perplexity": 1467.1323505006176
+            },
+            "reasoning": {
+              "ce": 7.163169947537509,
+              "accuracy": 0.4090909090909091,
+              "tokens": 176,
+              "perplexity": 1290.9968456917618
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.921706821607507,
+              "accuracy": 0.4841897233201581,
+              "tokens": 4048,
+              "perplexity": 18.572961152796584
+            },
+            "raw": {
+              "ce": 5.231533166389318,
+              "accuracy": 0.22528989508558808,
+              "tokens": 1811,
+              "perplexity": 187.0794076180357
+            },
+            "qa": {
+              "ce": 2.99569670855999,
+              "accuracy": 0.6354166666666666,
+              "tokens": 96,
+              "perplexity": 19.999288712768518
+            },
+            "instruction": {
+              "ce": 3.6268466651862394,
+              "accuracy": 0.3282674772036474,
+              "tokens": 987,
+              "perplexity": 37.594082781772215
+            },
+            "fineweb": {
+              "ce": 4.613667383790016,
+              "accuracy": 0.2548828125,
+              "tokens": 4096,
+              "perplexity": 100.85334014577235
+            },
+            "story_fresh": {
+              "ce": 3.82886620023811,
+              "accuracy": 0.32788844621513946,
+              "tokens": 2510,
+              "perplexity": 46.01034213488649
+            },
+            "math": {
+              "ce": 5.095986786593285,
+              "accuracy": 0.26013340174448435,
+              "tokens": 3898,
+              "perplexity": 163.3649714760692
+            },
+            "science": {
+              "ce": 5.105886832188691,
+              "accuracy": 0.2470144563167819,
+              "tokens": 3182,
+              "perplexity": 164.99032440123787
+            },
+            "code": {
+              "ce": 7.251702353358269,
+              "accuracy": 0.112060546875,
+              "tokens": 4096,
+              "perplexity": 1410.5039817289453
+            },
+            "reasoning": {
+              "ce": 7.097537344152277,
+              "accuracy": 0.39204545454545453,
+              "tokens": 176,
+              "perplexity": 1208.9860887668538
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    },
+    {
+      "stage": "quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.8066237868056465,
+              "accuracy": 0.4701086956521739,
+              "tokens": 4048,
+              "perplexity": 16.55393415398775
+            },
+            "raw": {
+              "ce": 5.241580080551577,
+              "accuracy": 0.21811154058531199,
+              "tokens": 1811,
+              "perplexity": 188.96845201127286
+            },
+            "qa": {
+              "ce": 2.6139474188288054,
+              "accuracy": 0.6145833333333334,
+              "tokens": 96,
+              "perplexity": 13.65283809175591
+            },
+            "instruction": {
+              "ce": 3.645211792765176,
+              "accuracy": 0.3302938196555218,
+              "tokens": 987,
+              "perplexity": 38.29088172454882
+            },
+            "fineweb": {
+              "ce": 4.6664250791072845,
+              "accuracy": 0.2451171875,
+              "tokens": 4096,
+              "perplexity": 106.31698743382915
+            },
+            "story_fresh": {
+              "ce": 3.3317752883728757,
+              "accuracy": 0.3669322709163347,
+              "tokens": 2510,
+              "perplexity": 27.987984368404806
+            },
+            "math": {
+              "ce": 4.8228335979964685,
+              "accuracy": 0.28450487429451,
+              "tokens": 3898,
+              "perplexity": 124.31685615815684
+            },
+            "science": {
+              "ce": 5.017581819813631,
+              "accuracy": 0.24481458202388434,
+              "tokens": 3182,
+              "perplexity": 151.04560631862455
+            },
+            "code": {
+              "ce": 5.947958946228027,
+              "accuracy": 0.176513671875,
+              "tokens": 4096,
+              "perplexity": 382.9708766564736
+            },
+            "reasoning": {
+              "ce": 0.18776808573271742,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.2065536658909564
+            }
+          },
+          "qa_exact": 2,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.8805389140434414,
+              "accuracy": 0.471096837944664,
+              "tokens": 4048,
+              "perplexity": 17.823876128952108
+            },
+            "raw": {
+              "ce": 5.222980712014361,
+              "accuracy": 0.22197680839315295,
+              "tokens": 1811,
+              "perplexity": 185.48624196907772
+            },
+            "qa": {
+              "ce": 2.651044567426046,
+              "accuracy": 0.625,
+              "tokens": 96,
+              "perplexity": 14.168831217666296
+            },
+            "instruction": {
+              "ce": 3.6085321722059627,
+              "accuracy": 0.3292806484295846,
+              "tokens": 987,
+              "perplexity": 36.91183281760934
+            },
+            "fineweb": {
+              "ce": 4.639249697327614,
+              "accuracy": 0.248291015625,
+              "tokens": 4096,
+              "perplexity": 103.46668712064843
+            },
+            "story_fresh": {
+              "ce": 3.3076353643045007,
+              "accuracy": 0.3641434262948207,
+              "tokens": 2510,
+              "perplexity": 27.320446128366758
+            },
+            "math": {
+              "ce": 4.80465196401049,
+              "accuracy": 0.28142637249871727,
+              "tokens": 3898,
+              "perplexity": 122.07699643853705
+            },
+            "science": {
+              "ce": 4.991072404766742,
+              "accuracy": 0.24732872407291012,
+              "tokens": 3182,
+              "perplexity": 147.09408333913365
+            },
+            "code": {
+              "ce": 5.903508022427559,
+              "accuracy": 0.17822265625,
+              "tokens": 4096,
+              "perplexity": 366.32027623422044
+            },
+            "reasoning": {
+              "ce": 0.18317917797883804,
+              "accuracy": 0.8977272727272727,
+              "tokens": 176,
+              "perplexity": 1.2010295868565037
+            }
+          },
+          "qa_exact": 1,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 1
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "stage": "convergence_comparison",
+      "case": "chunked-b16",
+      "result": {
+        "case": {
+          "id": "chunked-b16",
+          "mode": "masked",
+          "batch": 16,
+          "warm": 3,
+          "measure": 12,
+          "bucket": 25,
+          "chunked": true,
+          "updates": 42
+        },
+        "result": {
+          "case": {
+            "id": "chunked-b16",
+            "mode": "masked",
+            "batch": 16,
+            "warm": 3,
+            "measure": 12,
+            "bucket": 25,
+            "chunked": true,
+            "updates": 42
+          },
+          "step": 11928,
+          "supervised_tokens": 110088,
+          "training_seconds": 28.834413939,
+          "supervised_tps": 3817.9378375053575,
+          "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+          "retention_failures": [],
+          "retention_pass": true,
+          "model_sha256": "df67adcce631441728811c0540322ee1cdb1e38eed051304c8ed3b7111523f02",
+          "peak_memory": [
+            {
+              "rank": 0,
+              "allocated_gib": 4.1951189041137695,
+              "reserved_gib": 4.31640625,
+              "inactive_split_gib": 0.05079317092895508
+            },
+            {
+              "rank": 1,
+              "allocated_gib": 4.194597244262695,
+              "reserved_gib": 4.33984375,
+              "inactive_split_gib": 0.05079221725463867
+            }
+          ],
+          "natural_retries": 0,
+          "production_authorized": false
+        },
+        "matched_rows_and_tokens": true,
+        "quality_failures": [],
+        "quality_pass": true,
+        "thresholds": {
+          "story": 1.2,
+          "raw": 1.2,
+          "qa": 1.2,
+          "instruction": 1.2,
+          "fineweb": 1.2,
+          "story_fresh": 1.2,
+          "math": 1.2,
+          "science": 1.2,
+          "code": 1.2,
+          "reasoning": 1.2
+        }
+      }
+    },
+    {
+      "stage": "convergence_comparison",
+      "case": "chunked-b24",
+      "result": {
+        "case": {
+          "id": "chunked-b24",
+          "mode": "masked",
+          "batch": 24,
+          "warm": 3,
+          "measure": 12,
+          "bucket": 25,
+          "chunked": true,
+          "updates": 28
+        },
+        "result": {
+          "case": {
+            "id": "chunked-b24",
+            "mode": "masked",
+            "batch": 24,
+            "warm": 3,
+            "measure": 12,
+            "bucket": 25,
+            "chunked": true,
+            "updates": 28
+          },
+          "step": 11914,
+          "supervised_tokens": 110088,
+          "training_seconds": 18.079980497000008,
+          "supervised_tps": 6088.94462127693,
+          "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+          "retention_failures": [],
+          "retention_pass": true,
+          "model_sha256": "64445482d90911a7e67411ac941e4212be444d96455f360365ed8cab64ce8669",
+          "peak_memory": [
+            {
+              "rank": 0,
+              "allocated_gib": 4.8694586753845215,
+              "reserved_gib": 5.111328125,
+              "inactive_split_gib": 0.042952537536621094
+            },
+            {
+              "rank": 1,
+              "allocated_gib": 4.863155841827393,
+              "reserved_gib": 5.029296875,
+              "inactive_split_gib": 0.05076265335083008
+            }
+          ],
+          "natural_retries": 0,
+          "production_authorized": false
+        },
+        "matched_rows_and_tokens": true,
+        "quality_failures": [],
+        "quality_pass": true,
+        "thresholds": {
+          "story": 1.2,
+          "raw": 1.2,
+          "qa": 1.2,
+          "instruction": 1.2,
+          "fineweb": 1.2,
+          "story_fresh": 1.2,
+          "math": 1.2,
+          "science": 1.2,
+          "code": 1.2,
+          "reasoning": 1.2
+        }
+      }
+    },
+    {
+      "stage": "convergence_comparison",
+      "case": "chunked-b32-lr2",
+      "result": {
+        "case": {
+          "id": "chunked-b32-lr2",
+          "mode": "masked",
+          "batch": 32,
+          "warm": 3,
+          "measure": 12,
+          "bucket": 25,
+          "chunked": true,
+          "updates": 21,
+          "lr_factor": 2
+        },
+        "result": {
+          "case": {
+            "id": "chunked-b32-lr2",
+            "mode": "masked",
+            "batch": 32,
+            "warm": 3,
+            "measure": 12,
+            "bucket": 25,
+            "chunked": true,
+            "updates": 21,
+            "lr_factor": 2
+          },
+          "step": 11907,
+          "supervised_tokens": 110088,
+          "training_seconds": 15.634313921,
+          "supervised_tps": 7041.434664563686,
+          "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+          "retention_failures": [],
+          "retention_pass": true,
+          "model_sha256": "5d506f7230fa3eca9f1b499a2e28b71f2ddf456d499d0accddf4203e760b691b",
+          "peak_memory": [
+            {
+              "rank": 0,
+              "allocated_gib": 5.543029308319092,
+              "reserved_gib": 5.900390625,
+              "inactive_split_gib": 0.0468297004699707
+            },
+            {
+              "rank": 1,
+              "allocated_gib": 5.538297653198242,
+              "reserved_gib": 5.87890625,
+              "inactive_split_gib": 0.0507359504699707
+            }
+          ],
+          "natural_retries": 0,
+          "production_authorized": false
+        },
+        "matched_rows_and_tokens": true,
+        "quality_failures": [
+          {
+            "mode": "pro",
+            "domain": "story",
+            "reason": "perplexity_retention",
+            "baseline_ce": 2.7739036846537837,
+            "current_ce": 2.9677148223394463,
+            "max_ppl_ratio": 1.2
+          }
+        ],
+        "quality_pass": false,
+        "thresholds": {
+          "story": 1.2,
+          "raw": 1.2,
+          "qa": 1.2,
+          "instruction": 1.2,
+          "fineweb": 1.2,
+          "story_fresh": 1.2,
+          "math": 1.2,
+          "science": 1.2,
+          "code": 1.2,
+          "reasoning": 1.2
+        }
+      }
+    },
+    {
+      "stage": "convergence_comparison",
+      "case": "chunked-b24-lr15",
+      "result": {
+        "case": {
+          "id": "chunked-b24-lr15",
+          "mode": "masked",
+          "batch": 24,
+          "warm": 3,
+          "measure": 12,
+          "bucket": 25,
+          "chunked": true,
+          "updates": 28,
+          "lr_factor": 1.5
+        },
+        "result": {
+          "case": {
+            "id": "chunked-b24-lr15",
+            "mode": "masked",
+            "batch": 24,
+            "warm": 3,
+            "measure": 12,
+            "bucket": 25,
+            "chunked": true,
+            "updates": 28,
+            "lr_factor": 1.5
+          },
+          "step": 11914,
+          "supervised_tokens": 110088,
+          "training_seconds": 18.615887154000006,
+          "supervised_tps": 5913.658537425402,
+          "rows_sha256": "6b151da9855a200fa3312852a5f6dd9cc843ca7476451178705966f88de2161c",
+          "retention_failures": [],
+          "retention_pass": true,
+          "model_sha256": "9e11c949d74f1cdee8ca74858ae05febad87a460b9158e7163088e560bc8f86d",
+          "peak_memory": [
+            {
+              "rank": 0,
+              "allocated_gib": 4.8694586753845215,
+              "reserved_gib": 5.115234375,
+              "inactive_split_gib": 0.042952537536621094
+            },
+            {
+              "rank": 1,
+              "allocated_gib": 4.863293170928955,
+              "reserved_gib": 5.033203125,
+              "inactive_split_gib": 0.05076265335083008
+            }
+          ],
+          "natural_retries": 0,
+          "production_authorized": false
+        },
+        "matched_rows_and_tokens": true,
+        "quality_failures": [],
+        "quality_pass": true,
+        "thresholds": {
+          "story": 1.2,
+          "raw": 1.2,
+          "qa": 1.2,
+          "instruction": 1.2,
+          "fineweb": 1.2,
+          "story_fresh": 1.2,
+          "math": 1.2,
+          "science": 1.2,
+          "code": 1.2,
+          "reasoning": 1.2
+        }
+      }
+    }
+  ],
+  "historical_replay": {
+    "stage": "historical_replay_diagnosis",
+    "differing_fields": [
+      "model_sha256"
+    ],
+    "expected_model_sha256": "8fe405ea3962c5cc97c42b197660d9f36e3eb33c651a51d57ab88a8814303870",
+    "observed_model_sha256": "df2930d743779a65484be44f27b900ed763057cb0fe9cdc5137cd2bfe74de940"
+  },
+  "replay": {
+    "expected": {
+      "step": 11915,
+      "row_identity": [
+        {
+          "domain": "reasoning",
+          "sha": "7747869f00c3679225d5d9df53730f5af58fa96b35eb8e8ca9a1395bee3fb266",
+          "start": 38
+        },
+        {
+          "domain": "fineweb",
+          "sha": "821e7fa2e18a30fe95cd40632f674d7e1792b0ea44e21092324255e92c6e3d60",
+          "start": 0
+        },
+        {
+          "domain": "science",
+          "sha": "70ca6e2925cc36e1a69e01af0bfa387ae1ad7ecd6137ac9b5159cf8369539389",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "96bd1ac69e5f91f2cab4ec34558835bf203e506a736319d827462e510f2df641",
+          "start": 88
+        },
+        {
+          "domain": "reasoning",
+          "sha": "4af1c61b1b18e2dcca033875a0d7e8f0b98c189228b48d2ef04108cfb3b9308f",
+          "start": 108
+        },
+        {
+          "domain": "qa",
+          "sha": "7a176475e81857be2d43e76d09f751bb4b54cf4ce4d5d60e36b4e51ddf0093d7",
+          "start": 97
+        },
+        {
+          "domain": "science",
+          "sha": "e08cafa1a837b41088b4280bf453a68ddd38a73552c7d15102e37faa685f94e3",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "b01a4103743134ded044efb6ab3701f1634bc73d621a79a3700f1e92f94c1d8d",
+          "start": 54
+        },
+        {
+          "domain": "science",
+          "sha": "54494219074fd040864430244034a005be0c6c06ffba932caf01f845eaf0fe18",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "4fe901c92c59e827d3e41cd745c2578c8921e84550d02020ef395923b9e482da",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "e8f47e795d31292479405b8f8164aad0d7c0c882b610e6b4dc830af46e7edcd8",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "c5fb0b525fdc197fca970d12067edbdf04199427c7c2bad24b6307a5c2cbcd65",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "68943253e94ae742fe84e0eaf0eae23bab41f8a959ec260c4315c354deeefc5d",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "483d76500da471de0398b7a548d1e9391bf10fc8086445100047c447fe1e2c11",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "29f370059304e86a7c5d08c2053bf4e145b33ec940ad205a616c3222f48fbd20",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "5153ac596d99e51b6fcb0524879acd6ad4b2cd7a539261dfe05b37ce9e6bb78c",
+          "start": 94
+        },
+        {
+          "domain": "code",
+          "sha": "e50c068f6af89cd25a450ca217c5f072475f6e68df21dfb1886f9fb58dc9b772",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "77eb7b6036045f66ddc0c746f5498d39b2e6ef3b001cd643b818599b6a27ab21",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "19fe6339e1a989578ec9b4b38e45e0b0f307b25ff42b76d0e7e5821abf722c1d",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "18ecb2ca417ec51349424c7d94ebfce726b7cd9e0c8a560682a9a47f1333d3cd",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "7ace1a753a3ce4c69869f1329a46c9fe49a5b5fe5b0e5bc3dcc29d745319a53c",
+          "start": 70
+        },
+        {
+          "domain": "math",
+          "sha": "c7a24f1b05c05ae2d8b3a01c8fbb09f55df131aa83c319d83a6cdc15141fd27d",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "8543a8d79ba66e662128f15c1160c64bcafdc8a52ae3e575d254eb2deec1be1a",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "f0b885688171476e09505d702f6f829093bbd33ca18365be8821700158d950fa",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "a5a8cf520c916bc11c3643b26074893dfa5ef943b096eb28c0a1322324205628",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "931d9932db62c65f252c8c0231c54d44ebb12ae9ff277e5180498f4867259ec8",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "88ca3580123e211572950551d8d0acc56e2b53576e6a413984006476933396f6",
+          "start": 0
+        },
+        {
+          "domain": "science",
+          "sha": "004915eb07ead90c9cac758cf4edbc8f7387ace92a66b3695421fd4196911b0e",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "bccf864a4ec86a8cd8f0302ffe381a53b6efe90a3aa65200f5e679e4980c1e2a",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "6b0c16564fcf554b5c5796592ec365b01e5a53cdb465f143394801172126741a",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "d09df73a0b5af0a4098bc6004c91a33cf38b70f39ba70c479e751e9ef6b1a149",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "eccc1005444bdd6c738519c235dfc258171aefe55cb38c7b2f2ebaea7fdd27f0",
+          "start": 78
+        },
+        {
+          "domain": "story",
+          "sha": "79fe82d1384f49e99db9c73f35fc5c692e0b405b987075af2ae2f2a8e60afa44",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "7464acfdf449bc219d98f1af9004458d09fc007f194e0d2f3f2dc93df521d9a6",
+          "start": 87
+        },
+        {
+          "domain": "code",
+          "sha": "51df46e26f117cf545645df80a2b0247d9fc487ef65b19f23800a3905495e115",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "f7cad97b4f8003bcc11f0b1b9fe8168959990639427e550763274db8426fde5e",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "3403c93add3658b252096196801c12dd52c1fffc2074e3b31154bb3df5be4e06",
+          "start": 101
+        },
+        {
+          "domain": "science",
+          "sha": "272947a46a6957b2c518e45b1ec32a9202edd6ab3a48b0a40bf690d9a2517030",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "f15be772d0b9718b5f8908fd6cfa985ce1789aacf8accf9123cd8b086a89ce41",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "9b5c1772d6d814537bb49dec5b8e9c1f099a14944a9906235d68e6c9f8671953",
+          "start": 96
+        },
+        {
+          "domain": "science",
+          "sha": "e73bfc4a1ccdeae5d92563d31984638ebe4c5e73c2ddf33969490ebcf5e23d9f",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "750786d553f8aa4a36b3fd0b46cf3b51a330ae8c7155bb9a638bbf55a13125d5",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "64b87e9d208dd236619a47fc0a0e33d9e00105a8dafccab1b80aed95c5d758ed",
+          "start": 105
+        },
+        {
+          "domain": "qa",
+          "sha": "6650212d8c08a16b7d336289ac31d0059ca4197bb91224c82cc65657286d9bbd",
+          "start": 85
+        },
+        {
+          "domain": "code",
+          "sha": "ff5a2d091ee35151a9851441b1ef3ff1a9b97eb759345353cf9d8334caf241b8",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "c9460f7066ce95ebe3dfd8dea7c3c523144040b6ebd9dee9e7c594e7311b6a1b",
+          "start": 0
+        },
+        {
+          "domain": "science",
+          "sha": "2ec45c2aae347aeccd1ee06912835862830e543edf7656c0e3c2b59195a25c65",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "aa2201d087e48885d5ef41e286c5d0d375c8896af50f40a1984a59874bfc865a",
+          "start": 0
+        }
+      ],
+      "loss": 3.602731704711914,
+      "grad_norm": 2.314469575881958,
+      "scale": 256,
+      "lr": 0.0001,
+      "pre": [
+        {
+          "model": "8c59d8a07b8ff4a840e82d9a05cdea885a76ca5028f751ea861fdae954f59511",
+          "optimizer": "ed424dddadc2c94a981458eaed8f1529586486cfff2fb4dc0a8e679e99d804fc",
+          "scheduler": "0bbb2d55e09e7eefeb34b7c346b7bba6009008c6439ce789ad10976238e65e09",
+          "scaler": "9146dcd6ea6c265585555de63d1e71fe2562d14b8d7a86a688592a1d4ed1980f",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              192,
+              192,
+              192,
+              192,
+              192,
+              192,
+              192
+            ],
+            "step": 28
+          },
+          "rng": "de5c979dee786f21a2343f4e4477219ac2923f9e5bf0256181db08b184ed7281"
+        },
+        {
+          "model": "8c59d8a07b8ff4a840e82d9a05cdea885a76ca5028f751ea861fdae954f59511",
+          "optimizer": "ed424dddadc2c94a981458eaed8f1529586486cfff2fb4dc0a8e679e99d804fc",
+          "scheduler": "0bbb2d55e09e7eefeb34b7c346b7bba6009008c6439ce789ad10976238e65e09",
+          "scaler": "9146dcd6ea6c265585555de63d1e71fe2562d14b8d7a86a688592a1d4ed1980f",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              192,
+              192,
+              192,
+              192,
+              192,
+              192,
+              192
+            ],
+            "step": 28
+          },
+          "rng": "d5a9cfa35e7391e2b03381c1df2430fb91a0343d723d2ec0ff6dff60146c27d9"
+        }
+      ],
+      "post": [
+        {
+          "model": "84f6068fddc69ce837a2034907eb3143cd1c3f24febb4c39ab9a5c71e1e88ca1",
+          "optimizer": "8e4fb8b22c83c4dc2b522d5315d47f57668d04b75b1c7f09c6b5a3b16103fc3e",
+          "scheduler": "d9917916ced85daae6dcb6933a002b4bded6598e111064214fe095f29cbcca77",
+          "scaler": "53b54af099631e0a362b3c6e5187dab11d3dcaefce7f3e19fe2d8224972b5a13",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              199,
+              199,
+              199,
+              199,
+              199,
+              199,
+              198
+            ],
+            "step": 29
+          },
+          "rng": "de5c979dee786f21a2343f4e4477219ac2923f9e5bf0256181db08b184ed7281"
+        },
+        {
+          "model": "84f6068fddc69ce837a2034907eb3143cd1c3f24febb4c39ab9a5c71e1e88ca1",
+          "optimizer": "8e4fb8b22c83c4dc2b522d5315d47f57668d04b75b1c7f09c6b5a3b16103fc3e",
+          "scheduler": "d9917916ced85daae6dcb6933a002b4bded6598e111064214fe095f29cbcca77",
+          "scaler": "53b54af099631e0a362b3c6e5187dab11d3dcaefce7f3e19fe2d8224972b5a13",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              199,
+              199,
+              199,
+              199,
+              199,
+              199,
+              198
+            ],
+            "step": 29
+          },
+          "rng": "d5a9cfa35e7391e2b03381c1df2430fb91a0343d723d2ec0ff6dff60146c27d9"
+        }
+      ]
+    },
+    "observed": {
+      "step": 11915,
+      "row_identity": [
+        {
+          "domain": "reasoning",
+          "sha": "7747869f00c3679225d5d9df53730f5af58fa96b35eb8e8ca9a1395bee3fb266",
+          "start": 38
+        },
+        {
+          "domain": "fineweb",
+          "sha": "821e7fa2e18a30fe95cd40632f674d7e1792b0ea44e21092324255e92c6e3d60",
+          "start": 0
+        },
+        {
+          "domain": "science",
+          "sha": "70ca6e2925cc36e1a69e01af0bfa387ae1ad7ecd6137ac9b5159cf8369539389",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "96bd1ac69e5f91f2cab4ec34558835bf203e506a736319d827462e510f2df641",
+          "start": 88
+        },
+        {
+          "domain": "reasoning",
+          "sha": "4af1c61b1b18e2dcca033875a0d7e8f0b98c189228b48d2ef04108cfb3b9308f",
+          "start": 108
+        },
+        {
+          "domain": "qa",
+          "sha": "7a176475e81857be2d43e76d09f751bb4b54cf4ce4d5d60e36b4e51ddf0093d7",
+          "start": 97
+        },
+        {
+          "domain": "science",
+          "sha": "e08cafa1a837b41088b4280bf453a68ddd38a73552c7d15102e37faa685f94e3",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "b01a4103743134ded044efb6ab3701f1634bc73d621a79a3700f1e92f94c1d8d",
+          "start": 54
+        },
+        {
+          "domain": "science",
+          "sha": "54494219074fd040864430244034a005be0c6c06ffba932caf01f845eaf0fe18",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "4fe901c92c59e827d3e41cd745c2578c8921e84550d02020ef395923b9e482da",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "e8f47e795d31292479405b8f8164aad0d7c0c882b610e6b4dc830af46e7edcd8",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "c5fb0b525fdc197fca970d12067edbdf04199427c7c2bad24b6307a5c2cbcd65",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "68943253e94ae742fe84e0eaf0eae23bab41f8a959ec260c4315c354deeefc5d",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "483d76500da471de0398b7a548d1e9391bf10fc8086445100047c447fe1e2c11",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "29f370059304e86a7c5d08c2053bf4e145b33ec940ad205a616c3222f48fbd20",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "5153ac596d99e51b6fcb0524879acd6ad4b2cd7a539261dfe05b37ce9e6bb78c",
+          "start": 94
+        },
+        {
+          "domain": "code",
+          "sha": "e50c068f6af89cd25a450ca217c5f072475f6e68df21dfb1886f9fb58dc9b772",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "77eb7b6036045f66ddc0c746f5498d39b2e6ef3b001cd643b818599b6a27ab21",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "19fe6339e1a989578ec9b4b38e45e0b0f307b25ff42b76d0e7e5821abf722c1d",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "18ecb2ca417ec51349424c7d94ebfce726b7cd9e0c8a560682a9a47f1333d3cd",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "7ace1a753a3ce4c69869f1329a46c9fe49a5b5fe5b0e5bc3dcc29d745319a53c",
+          "start": 70
+        },
+        {
+          "domain": "math",
+          "sha": "c7a24f1b05c05ae2d8b3a01c8fbb09f55df131aa83c319d83a6cdc15141fd27d",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "8543a8d79ba66e662128f15c1160c64bcafdc8a52ae3e575d254eb2deec1be1a",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "f0b885688171476e09505d702f6f829093bbd33ca18365be8821700158d950fa",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "a5a8cf520c916bc11c3643b26074893dfa5ef943b096eb28c0a1322324205628",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "931d9932db62c65f252c8c0231c54d44ebb12ae9ff277e5180498f4867259ec8",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "88ca3580123e211572950551d8d0acc56e2b53576e6a413984006476933396f6",
+          "start": 0
+        },
+        {
+          "domain": "science",
+          "sha": "004915eb07ead90c9cac758cf4edbc8f7387ace92a66b3695421fd4196911b0e",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "bccf864a4ec86a8cd8f0302ffe381a53b6efe90a3aa65200f5e679e4980c1e2a",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "6b0c16564fcf554b5c5796592ec365b01e5a53cdb465f143394801172126741a",
+          "start": 0
+        },
+        {
+          "domain": "story",
+          "sha": "d09df73a0b5af0a4098bc6004c91a33cf38b70f39ba70c479e751e9ef6b1a149",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "eccc1005444bdd6c738519c235dfc258171aefe55cb38c7b2f2ebaea7fdd27f0",
+          "start": 78
+        },
+        {
+          "domain": "story",
+          "sha": "79fe82d1384f49e99db9c73f35fc5c692e0b405b987075af2ae2f2a8e60afa44",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "7464acfdf449bc219d98f1af9004458d09fc007f194e0d2f3f2dc93df521d9a6",
+          "start": 87
+        },
+        {
+          "domain": "code",
+          "sha": "51df46e26f117cf545645df80a2b0247d9fc487ef65b19f23800a3905495e115",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "f7cad97b4f8003bcc11f0b1b9fe8168959990639427e550763274db8426fde5e",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "3403c93add3658b252096196801c12dd52c1fffc2074e3b31154bb3df5be4e06",
+          "start": 101
+        },
+        {
+          "domain": "science",
+          "sha": "272947a46a6957b2c518e45b1ec32a9202edd6ab3a48b0a40bf690d9a2517030",
+          "start": 0
+        },
+        {
+          "domain": "math",
+          "sha": "f15be772d0b9718b5f8908fd6cfa985ce1789aacf8accf9123cd8b086a89ce41",
+          "start": 0
+        },
+        {
+          "domain": "qa",
+          "sha": "9b5c1772d6d814537bb49dec5b8e9c1f099a14944a9906235d68e6c9f8671953",
+          "start": 96
+        },
+        {
+          "domain": "science",
+          "sha": "e73bfc4a1ccdeae5d92563d31984638ebe4c5e73c2ddf33969490ebcf5e23d9f",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "750786d553f8aa4a36b3fd0b46cf3b51a330ae8c7155bb9a638bbf55a13125d5",
+          "start": 0
+        },
+        {
+          "domain": "reasoning",
+          "sha": "64b87e9d208dd236619a47fc0a0e33d9e00105a8dafccab1b80aed95c5d758ed",
+          "start": 105
+        },
+        {
+          "domain": "qa",
+          "sha": "6650212d8c08a16b7d336289ac31d0059ca4197bb91224c82cc65657286d9bbd",
+          "start": 85
+        },
+        {
+          "domain": "code",
+          "sha": "ff5a2d091ee35151a9851441b1ef3ff1a9b97eb759345353cf9d8334caf241b8",
+          "start": 0
+        },
+        {
+          "domain": "fineweb",
+          "sha": "c9460f7066ce95ebe3dfd8dea7c3c523144040b6ebd9dee9e7c594e7311b6a1b",
+          "start": 0
+        },
+        {
+          "domain": "science",
+          "sha": "2ec45c2aae347aeccd1ee06912835862830e543edf7656c0e3c2b59195a25c65",
+          "start": 0
+        },
+        {
+          "domain": "code",
+          "sha": "aa2201d087e48885d5ef41e286c5d0d375c8896af50f40a1984a59874bfc865a",
+          "start": 0
+        }
+      ],
+      "loss": 3.602731704711914,
+      "grad_norm": 2.314469575881958,
+      "scale": 256,
+      "lr": 0.0001,
+      "pre": [
+        {
+          "model": "8c59d8a07b8ff4a840e82d9a05cdea885a76ca5028f751ea861fdae954f59511",
+          "optimizer": "079d2fcb3152c542e756ebda78393414f11cdec00be522da00f580addc55f9b9",
+          "scheduler": "0bbb2d55e09e7eefeb34b7c346b7bba6009008c6439ce789ad10976238e65e09",
+          "scaler": "9146dcd6ea6c265585555de63d1e71fe2562d14b8d7a86a688592a1d4ed1980f",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              192,
+              192,
+              192,
+              192,
+              192,
+              192,
+              192
+            ],
+            "step": 28
+          },
+          "rng": "de5c979dee786f21a2343f4e4477219ac2923f9e5bf0256181db08b184ed7281"
+        },
+        {
+          "model": "8c59d8a07b8ff4a840e82d9a05cdea885a76ca5028f751ea861fdae954f59511",
+          "optimizer": "079d2fcb3152c542e756ebda78393414f11cdec00be522da00f580addc55f9b9",
+          "scheduler": "0bbb2d55e09e7eefeb34b7c346b7bba6009008c6439ce789ad10976238e65e09",
+          "scaler": "9146dcd6ea6c265585555de63d1e71fe2562d14b8d7a86a688592a1d4ed1980f",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              192,
+              192,
+              192,
+              192,
+              192,
+              192,
+              192
+            ],
+            "step": 28
+          },
+          "rng": "d5a9cfa35e7391e2b03381c1df2430fb91a0343d723d2ec0ff6dff60146c27d9"
+        }
+      ],
+      "post": [
+        {
+          "model": "fab98041d3d51e5b0f75c33e790f1286ac088b3cc81e545f123d2e6824af4088",
+          "optimizer": "8e4fb8b22c83c4dc2b522d5315d47f57668d04b75b1c7f09c6b5a3b16103fc3e",
+          "scheduler": "d9917916ced85daae6dcb6933a002b4bded6598e111064214fe095f29cbcca77",
+          "scaler": "53b54af099631e0a362b3c6e5187dab11d3dcaefce7f3e19fe2d8224972b5a13",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              199,
+              199,
+              199,
+              199,
+              199,
+              199,
+              198
+            ],
+            "step": 29
+          },
+          "rng": "de5c979dee786f21a2343f4e4477219ac2923f9e5bf0256181db08b184ed7281"
+        },
+        {
+          "model": "fab98041d3d51e5b0f75c33e790f1286ac088b3cc81e545f123d2e6824af4088",
+          "optimizer": "8e4fb8b22c83c4dc2b522d5315d47f57668d04b75b1c7f09c6b5a3b16103fc3e",
+          "scheduler": "d9917916ced85daae6dcb6933a002b4bded6598e111064214fe095f29cbcca77",
+          "scaler": "53b54af099631e0a362b3c6e5187dab11d3dcaefce7f3e19fe2d8224972b5a13",
+          "cursor": {
+            "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+            "positions": [
+              199,
+              199,
+              199,
+              199,
+              199,
+              199,
+              198
+            ],
+            "step": 29
+          },
+          "rng": "d5a9cfa35e7391e2b03381c1df2430fb91a0343d723d2ec0ff6dff60146c27d9"
+        }
+      ]
+    },
+    "component_differences": {
+      "pre": [
+        {
+          "rank": 0,
+          "fields": [
+            "optimizer"
+          ]
+        },
+        {
+          "rank": 1,
+          "fields": [
+            "optimizer"
+          ]
+        }
+      ],
+      "post": [
+        {
+          "rank": 0,
+          "fields": [
+            "model"
+          ]
+        },
+        {
+          "rank": 1,
+          "fields": [
+            "model"
+          ]
+        }
+      ]
+    },
+    "exact_pass": false
+  },
+  "releases": [
+    {
+      "stage": "release_verified",
+      "sequence": 1,
+      "elapsed_s": 55.599754254000004,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_parent_reference",
+      "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 2,
+      "elapsed_s": 388.8980712,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_parent_reference",
+      "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 3,
+      "elapsed_s": 875.986541048,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "candidate",
+      "sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 4,
+      "elapsed_s": 928.896931734,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_candidate_reference",
+      "sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f"
+    }
+  ],
+  "remote": {
+    "id": 14204407,
+    "ref": "sekhar826/pixel-2-convergence-replay-v4-evidence",
+    "private": true,
+    "latest_version": 4,
+    "versions": [
+      {
+        "version": 4,
+        "status": "Ready"
+      },
+      {
+        "version": 3,
+        "status": "Ready"
+      },
+      {
+        "version": 2,
+        "status": "Ready"
+      },
+      {
+        "version": 1,
+        "status": "Ready"
+      }
+    ],
+    "candidate_version": 3,
+    "inventory": [
+      {
+        "name": "release-metadata.json",
+        "creation_date": "2026-12-09T14:14:32.700Z",
+        "total_bytes": "214"
+      },
+      {
+        "name": "release/checkpoint/checkpoint-step-000000011914-183052813e27.pt",
+        "creation_date": "2026-12-09T14:15:38.583Z",
+        "total_bytes": "1943198603"
+      },
+      {
+        "name": "release/checkpoint/checkpoint-step-000000011914-183052813e27.pt.sha256",
+        "creation_date": "2026-12-09T14:14:50.092Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/checkpoint/manifest.json",
+        "creation_date": "2026-12-09T14:14:50.103Z",
+        "total_bytes": "851"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "creation_date": "2026-12-09T14:14:48.359Z",
+        "total_bytes": "2475"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.341Z",
+        "total_bytes": "23277"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.369Z",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/execution.log.txt",
+        "creation_date": "2026-12-09T14:14:48.383Z",
+        "total_bytes": "29173"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T14:14:48.393Z",
+        "total_bytes": "3078"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T14:14:48.414Z",
+        "total_bytes": "170999"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/quality-summary.json",
+        "creation_date": "2026-12-09T14:14:48.378Z",
+        "total_bytes": "914"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.370Z",
+        "total_bytes": "23169"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.534Z",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/execution.log.txt",
+        "creation_date": "2026-12-09T14:14:48.372Z",
+        "total_bytes": "21003"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T14:14:48.492Z",
+        "total_bytes": "2067"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T14:14:48.378Z",
+        "total_bytes": "163221"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/quality-summary.json",
+        "creation_date": "2026-12-09T14:14:48.433Z",
+        "total_bytes": "949"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.420Z",
+        "total_bytes": "23031"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.485Z",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/execution.log.txt",
+        "creation_date": "2026-12-09T14:14:48.380Z",
+        "total_bytes": "20526"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T14:14:48.452Z",
+        "total_bytes": "2051"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T14:14:48.450Z",
+        "total_bytes": "162768"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/quality-summary.json",
+        "creation_date": "2026-12-09T14:14:48.445Z",
+        "total_bytes": "921"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.438Z",
+        "total_bytes": "23209"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.458Z",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/execution.log.txt",
+        "creation_date": "2026-12-09T14:14:48.448Z",
+        "total_bytes": "16339"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T14:14:48.453Z",
+        "total_bytes": "1889"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T14:14:48.475Z",
+        "total_bytes": "158630"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/quality-summary.json",
+        "creation_date": "2026-12-09T14:14:48.523Z",
+        "total_bytes": "937"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.485Z",
+        "total_bytes": "22938"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.495Z",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/execution.log.txt",
+        "creation_date": "2026-12-09T14:14:48.478Z",
+        "total_bytes": "29014"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T14:14:48.509Z",
+        "total_bytes": "2414"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T14:14:48.512Z",
+        "total_bytes": "317291"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/quality-summary.json",
+        "creation_date": "2026-12-09T14:14:48.516Z",
+        "total_bytes": "936"
+      },
+      {
+        "name": "release/evidence/convergence-comparisons.json",
+        "creation_date": "2026-12-09T14:14:48.527Z",
+        "total_bytes": "6757"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/after-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.520Z",
+        "total_bytes": "23031"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/before-evaluation.json",
+        "creation_date": "2026-12-09T14:14:48.534Z",
+        "total_bytes": "23148"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/checkpoints/checkpoint-step-000000011914-183052813e27.pt.sha256",
+        "creation_date": "2026-12-09T14:14:48.550Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/checkpoints/manifest.json",
+        "creation_date": "2026-12-09T14:14:48.526Z",
+        "total_bytes": "851"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/execution.log.txt",
+        "creation_date": "2026-12-09T14:14:48.516Z",
+        "total_bytes": "30924"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/expected-replay.json",
+        "creation_date": "2026-12-09T14:14:48.537Z",
+        "total_bytes": "9557"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T14:14:48.541Z",
+        "total_bytes": "5323"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/metrics.jsonl",
+        "creation_date": "2026-12-09T14:14:48.618Z",
+        "total_bytes": "162678"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/quality-summary.json",
+        "creation_date": "2026-12-09T14:14:48.602Z",
+        "total_bytes": "1330"
+      },
+      {
+        "name": "release/evidence/historical-control.json",
+        "creation_date": "2026-12-09T14:14:48.567Z",
+        "total_bytes": "4824"
+      },
+      {
+        "name": "release/evidence/historical-replay-comparison.json",
+        "creation_date": "2026-12-09T14:14:48.549Z",
+        "total_bytes": "20663"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "creation_date": "2026-12-09T14:14:48.567Z",
+        "total_bytes": "790"
+      },
+      {
+        "name": "release/evidence/matched-update-arm.json",
+        "creation_date": "2026-12-09T14:14:48.582Z",
+        "total_bytes": "1098"
+      },
+      {
+        "name": "release/evidence/release-1.json",
+        "creation_date": "2026-12-09T14:14:48.580Z",
+        "total_bytes": "486"
+      },
+      {
+        "name": "release/evidence/release-2.json",
+        "creation_date": "2026-12-09T14:14:48.560Z",
+        "total_bytes": "486"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "creation_date": "2026-12-09T14:14:48.585Z",
+        "total_bytes": "10788"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "creation_date": "2026-12-09T14:14:50.106Z",
+        "total_bytes": "6661"
+      }
+    ]
+  },
+  "completion": {
+    "stage": "qualification_complete",
+    "quality_pass": true,
+    "exact_replay_pass": false,
+    "production_authorized": false
+  },
+  "quota_used_seconds": 57001.6733705,
+  "quota_delta_seconds": 946.4619999999995,
+  "quota_remaining_seconds": 50998.3266295,
+  "artifact_inventory": [
+    "pixel2-qualification/attempts.json",
+    "pixel2-qualification/chunked-b16-quality/after-evaluation.json",
+    "pixel2-qualification/chunked-b16-quality/before-evaluation.json",
+    "pixel2-qualification/chunked-b16-quality/execution.log.txt",
+    "pixel2-qualification/chunked-b16-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b16-quality/metrics.jsonl",
+    "pixel2-qualification/chunked-b16-quality/quality-summary.json",
+    "pixel2-qualification/chunked-b24-lr15-quality/after-evaluation.json",
+    "pixel2-qualification/chunked-b24-lr15-quality/before-evaluation.json",
+    "pixel2-qualification/chunked-b24-lr15-quality/execution.log.txt",
+    "pixel2-qualification/chunked-b24-lr15-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b24-lr15-quality/metrics.jsonl",
+    "pixel2-qualification/chunked-b24-lr15-quality/quality-summary.json",
+    "pixel2-qualification/chunked-b24-quality/after-evaluation.json",
+    "pixel2-qualification/chunked-b24-quality/before-evaluation.json",
+    "pixel2-qualification/chunked-b24-quality/execution.log.txt",
+    "pixel2-qualification/chunked-b24-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b24-quality/metrics.jsonl",
+    "pixel2-qualification/chunked-b24-quality/quality-summary.json",
+    "pixel2-qualification/chunked-b32-lr2-quality/after-evaluation.json",
+    "pixel2-qualification/chunked-b32-lr2-quality/before-evaluation.json",
+    "pixel2-qualification/chunked-b32-lr2-quality/execution.log.txt",
+    "pixel2-qualification/chunked-b32-lr2-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b32-lr2-quality/metrics.jsonl",
+    "pixel2-qualification/chunked-b32-lr2-quality/quality-summary.json",
+    "pixel2-qualification/chunked-b32-matched-updates-quality/after-evaluation.json",
+    "pixel2-qualification/chunked-b32-matched-updates-quality/before-evaluation.json",
+    "pixel2-qualification/chunked-b32-matched-updates-quality/execution.log.txt",
+    "pixel2-qualification/chunked-b32-matched-updates-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b32-matched-updates-quality/metrics.jsonl",
+    "pixel2-qualification/chunked-b32-matched-updates-quality/quality-summary.json",
+    "pixel2-qualification/convergence-comparisons.json",
+    "pixel2-qualification/deterministic-candidate-quality/after-evaluation.json",
+    "pixel2-qualification/deterministic-candidate-quality/before-evaluation.json",
+    "pixel2-qualification/deterministic-candidate-quality/checkpoints/checkpoint-step-000000011914-183052813e27.pt",
+    "pixel2-qualification/deterministic-candidate-quality/checkpoints/checkpoint-step-000000011914-183052813e27.pt.sha256",
+    "pixel2-qualification/deterministic-candidate-quality/checkpoints/manifest.json",
+    "pixel2-qualification/deterministic-candidate-quality/execution.log.txt",
+    "pixel2-qualification/deterministic-candidate-quality/expected-replay.json",
+    "pixel2-qualification/deterministic-candidate-quality/gpu-telemetry.jsonl",
+    "pixel2-qualification/deterministic-candidate-quality/metrics.jsonl",
+    "pixel2-qualification/deterministic-candidate-quality/quality-summary.json",
+    "pixel2-qualification/deterministic-candidate-replay/execution.log.txt",
+    "pixel2-qualification/deterministic-candidate-replay/gpu-telemetry.jsonl",
+    "pixel2-qualification/deterministic-candidate-replay/metrics.jsonl",
+    "pixel2-qualification/deterministic-candidate-replay/replay.json",
+    "pixel2-qualification/historical-control.json",
+    "pixel2-qualification/historical-replay-comparison.json",
+    "pixel2-qualification/inputs.json",
+    "pixel2-qualification/matched-update-arm.json",
+    "pixel2-qualification/release-1.json",
+    "pixel2-qualification/release-2.json",
+    "pixel2-qualification/release-3.json",
+    "pixel2-qualification/release-4.json",
+    "pixel2-qualification/restore-comparison.json",
+    "pixel2-qualification/summary.json"
+  ],
+  "limitations": [
+    "Optimizer fingerprint differs pre-update; post-update optimizer fingerprints match but model differs. Exact tensor values, per-field optimizer diffs, signed zero and fused optimizer behavior not diagnosed; no causal claim.",
+    "All reported quality gates use 272 previously used dev rows. B32 matched-update arm has 219969 supervised tokens vs 110088 control, different budget.",
+    "No production streaming, sustained training or independent fresh Kaggle session restore. No production promotion. GPU telemetry separate artifact bytes not fetched; actual hardware verified by worker dual-T4 guard."
+  ]
+}

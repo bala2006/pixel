@@ -394,9 +394,9 @@
       "id": "qualification-v6",
       "experiment": "Convergence and replay diagnostics (retry)",
       "version": 6,
-      "status": "RUNNING AT STATUS CHECK",
+      "status": "COMPLETE / QUALITY PASS / EXACT REPLAY FAIL",
       "evidence": "research/pixel2/runs/qualification/v6/README.md",
-      "notes": "Owner authorized retry after queued cancellation; same validated V4 notebook and pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37. Kernel 150752625 version 6; private T4 setting; 3300s cap; no measured results yet."
+      "notes": "Owner authorized retry after queued cancellation; same validated V4 notebook and pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37. Kernel 150752625 version 6; private T4 setting; 3300s cap; no measured results yet. B24 chunked 6088.945 supervised t/s, 5.111 GiB peak reserved, equal-data quality pass. Deterministic B24 4162.719 t/s quality pass. Four verified releases; candidate step11914 dataset v3 SHA 183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f. Replay pre optimizer mismatch, post model mismatch; all other fingerprint fields and loss/grad norm equal. No promotion."
     }
   ]
 }
