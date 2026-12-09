@@ -1,0 +1,14 @@
+{
+  "kernel_id": 150752625,
+  "version": 11,
+  "prior_status": "CANCEL_ACKNOWLEDGED",
+  "provider_status": "RUNNING",
+  "source_commit": "5418d39218cfe03b65c119688b5e13a8699bfa82",
+  "ci_workflow": 48338880968,
+  "session_timeout_seconds": 3300,
+  "release_interval_seconds": 900,
+  "requested_machine_shape": "NvidiaTeslaT4",
+  "private": true,
+  "actual_gpu_count": null,
+  "production_authorized": false
+}

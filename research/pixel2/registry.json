@@ -426,9 +426,17 @@
       "id": "qualification-v10",
       "experiment": "Live checkpoint durability and QA retention (retry)",
       "version": 10,
-      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
       "evidence": "research/pixel2/runs/qualification/v10/README.md",
-      "notes": "Owner authorized retry following queued cancellation. Same validated V8 notebook, pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82, CI 48338880968. Kernel 150752625 v10, private T4 setting, 3300s cap. Actual results pending."
+      "notes": "Owner authorized retry following queued cancellation. Same validated V8 notebook, pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82, CI 48338880968. Kernel 150752625 v10, private T4 setting, 3300s cap. Actual results pending. Provider CANCEL_ACKNOWLEDGED; user reported queued cancellation; GPU quota unchanged."
+    },
+    {
+      "id": "qualification-v11",
+      "experiment": "Live checkpoint durability and QA retention (retry)",
+      "version": 11,
+      "status": "RUNNING AT STATUS CHECK",
+      "evidence": "research/pixel2/runs/qualification/v11/README.md",
+      "notes": "Owner authorized retry following queued cancellation. Same validated V8 notebook, pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82, CI 48338880968. Kernel 150752625 v11, private T4 setting, 3300s cap. Actual results pending."
     }
   ]
 }
