@@ -502,6 +502,14 @@
       "status": "ERROR / INTENTIONAL QA GATE STOP / DIAGNOSTIC CHECKPOINT VERIFIED",
       "evidence": "research/pixel2/runs/guarded-foundation/v1-retry-v15/README.md",
       "notes": "Owner authorized retry after queued V14 cancellation. Exact same pinned V1 notebook, source a19480d402be5adbc2044ead6240aad4074abe45; CPU CI 48377336316 passed. Kernel 150752625 v15, private T4 setting, 28800s requested timeout; actual allocation and initial gates not verified. Initial 8/8 updates, 29501 supervised tokens, 32.126s, zero natural retries, 5.260 GiB peak reserved; OS rank exits [0,0]. Flash QA exact 2/4→1/4 only failed gate; all PPL gates passed, Pro exact1/4 unchanged. Two FULL_BYTES_VERIFIED releases, max gap528.321s. Step11922 rejected diagnostic checkpoint SHA87d27f2db360ba88afad0f90ff375780ba42f5394a1b1e80c6b079253c4580ad, private dataset14212018 v2 Ready. No further continuation, new cursor replay, or production promotion."
+    },
+    {
+      "id": "guarded-foundation-v2",
+      "experiment": "Guarded eight-hour foundation with expanded QA retention",
+      "version": 2,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/guarded-foundation/v2/README.md",
+      "notes": "Owner authorized new larger QA retention gate. V6 step11914 parent; 256 unique held validation contexts, paired baseline, EM/F1/PPL, legacy four QA diagnostic only. Same seven equal domain loss and checkpoint/replay safeguards. Source c17f5739150c3169363b832690066179575bc155; Kaggle 28800s requested cap."
     }
   ]
 }

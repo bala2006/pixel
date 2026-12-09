@@ -18,3 +18,10 @@ def test_new_sources_compile():
     root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
     for n in ("guarded_foundation_v2_worker.py","guarded_foundation_v2_runner.py","guarded_v2_rank_entry.py","guarded_v2_rank_launcher.py"):
         compile((root/n).read_text(),n,"exec")
+
+def test_notebook_compiles():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
+    for cell in json.loads((root/"guarded-foundation-v2.ipynb").read_text())["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"guarded-foundation-v2","exec")
