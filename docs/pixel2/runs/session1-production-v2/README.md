@@ -1,0 +1,3 @@
+# Production V2 — interrupted after successful step 932 upload
+
+Dataset V4 Ready. Training stable through step 932; first full archive retrieval fetched stale V3, then repeated 404 while V4 materialized. Rank 0 failed verification while rank 1 waited until NCCL timeout. No optimizer updates after 932. Independent CPU reader verified all 932 metric rows and CSV checksum. Total GPU budget consumed 1557.297 seconds (quota delta corroborates 1556.687s terminal log). Remaining conservative cap 27242s. Recovery polls manifest first, downloads exact files, preserves verified metric catalog and state; no duplicate fresh eight-hour run. Model bytes verified in recovery launcher before loading. Progress logs truncated only for long transfer lines.
