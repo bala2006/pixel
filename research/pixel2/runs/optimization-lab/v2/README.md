@@ -1,0 +1,3 @@
+# Optimization lab — version 2 retry
+
+Same protocol as V1, exact notebook archived at experiments/pixel2/optimization-lab-v2.ipynb; source pin b88568d4dffd652655ec707edbf1d27e08242c3c. V1 terminated before benchmark execution due to 110s checkpoint download timeout. New preflight checks mounts first; tries exact dataset v3 with up to 300s then verified smoke-output copy with up to 240s; bounded global preparation budget, same expected SHA and bytes, rejects corrupt inputs. CLI error output withheld to avoid leaking signed URLs. The 45-minute maximum session cap remains. No new performance or quality claims, no production authorization. No second simultaneous session.

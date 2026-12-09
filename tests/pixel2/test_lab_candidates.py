@@ -41,6 +41,41 @@ def test_lab_entrypoints_compile_and_schedule():
 def test_pinned_notebook_compiles():
     import json
     from pathlib import Path
-    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/optimization-lab-v1.ipynb").read_text())
-    for cell in n["cells"]:
-        if cell["cell_type"]=="code":compile("".join(cell["source"]),"optimization-lab-v1","exec")
+    for name in ("optimization-lab-v1.ipynb","optimization-lab-v2.ipynb"):
+        n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2"/name).read_text())
+        for cell in n["cells"]:
+            if cell["cell_type"]=="code":compile("".join(cell["source"]),name,"exec")
+
+def test_parent_retrieval_fallback_and_timeout(tmp_path,monkeypatch):
+    import importlib.util,time,subprocess,hashlib
+    from pathlib import Path
+    path=Path(__file__).resolve().parents[2]/"experiments/pixel2/lab_runner.py"
+    spec=importlib.util.spec_from_file_location("lab_runner_recovery",path)
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    calls=[]
+    def download(cmd,**kw):
+        calls.append((cmd,kw))
+        if len(calls)==1:raise subprocess.TimeoutExpired(cmd,kw["timeout"])
+        out=Path(cmd[cmd.index("-p")+1]);(out/m.NAME).write_bytes(b"exact")
+    monkeypatch.setattr(m.subprocess,"run",download)
+    monkeypatch.setattr(m,"PARENT",hashlib.sha256(b"exact").hexdigest())
+    class Fixture:
+        def stat(self):return type("S",(),{"st_size":1971392075})()
+    real_find=m.find_one
+    def find(name,roots,expected=None):
+        p=real_find(name,roots,expected)
+        return Fixture() if p is not None else None
+    monkeypatch.setattr(m,"find_one",find)
+    assert isinstance(m.retrieve_parent([],tmp_path,time.monotonic()+700),Fixture)
+    assert len(calls)==2 and calls[0][1]["timeout"]==300 and calls[1][1]["timeout"]<=240
+    assert "datasets" in calls[0][0] and "kernels" in calls[1][0]
+
+def test_parent_retrieval_rejects_unverified(tmp_path,monkeypatch):
+    import importlib.util,time,pytest
+    from pathlib import Path
+    path=Path(__file__).resolve().parents[2]/"experiments/pixel2/lab_runner.py"
+    spec=importlib.util.spec_from_file_location("lab_runner_reject",path)
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    monkeypatch.setattr(m,"download_attempt",lambda *a:False)
+    with pytest.raises(RuntimeError,match="Exact parent unavailable"):
+        m.retrieve_parent([],tmp_path,time.monotonic()+700)

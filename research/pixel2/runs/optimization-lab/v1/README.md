@@ -4,3 +4,7 @@ Preregistered private notebook, no provider session or measurements yet at this 
 ## Submission and post-launch verification
 
 Kaggle accepted [Pixel 2 Optimization Lab V1](https://www.kaggle.com/code/sekhar826/pixel-2-optimization-lab-v1), kernel ID 150728251, version 1. Provider returned RUNNING; exact code cell source roundtrip matched the archived notebook. Private GPU setting NvidiaTeslaT4 verified; actual dual-GPU allocation must be established by the worker. The first request was rejected for a bare slug and returned no run/version; corrected request accepted. See launch.json. Old benchmark V2 remains CANCEL_ACKNOWLEDGED. No speed, quality, completion or production claims until artifacts are inspected.
+
+## Terminal outcome
+
+Provider ERROR. Source fetched and checked out, but the 1,971,392,075-byte parent download timed out at 110 seconds. No training or benchmark cases started. Original available provider log records in terminal-log.jsonl (including repeated provider entries). Quota used increased from 53488.939370500s to 53631.615370500s between checks (not isolated accelerator-device accounting). No model or checkpoint was promoted. Version 2 uses verified mount first, bounded dataset download and completed-smoke-output fallback with identical SHA and size; CPU tests validate fallback mechanics, not network speed.

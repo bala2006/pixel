@@ -22,21 +22,53 @@ def find_one(name,roots,expected=None):
         if not matches:return None
     elif len({digest(p) for p in matches})!=1:raise ValueError("Conflicting "+name)
     return matches[0]
-def prepare(root,source):
+def download_attempt(cmd,timeout,label):
+    # Do not expose CLI output: it may contain signed URLs.
+    emit("input_retrieval_start",method=label,timeout_seconds=timeout)
+    start=time.monotonic()
+    try:
+        subprocess.run(cmd,check=True,timeout=timeout,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    except (OSError,subprocess.SubprocessError) as exc:
+        emit("input_retrieval_failed",method=label,error_type=type(exc).__name__,elapsed_s=time.monotonic()-start)
+        return False
+    emit("input_retrieval_complete",method=label,elapsed_s=time.monotonic()-start)
+    return True
+
+def retrieve_parent(roots,tmp,deadline):
+    parent=find_one(NAME,roots,PARENT)
+    if parent is not None and parent.stat().st_size==1971392075:
+        emit("parent_found",method="mounted_or_local",bytes=parent.stat().st_size)
+        return parent
+    for label,cap in (("dataset_v3",300),("smoke_output",240)):
+        budget=min(cap,int(deadline-time.monotonic()-120))
+        if budget<15:break
+        p=tmp/label;p.mkdir(exist_ok=True)
+        if label=="dataset_v3":
+            cmd=["kaggle","datasets","download","-d","sekhar826/pixel-2-session1-ce-checkpoints/3","-f",NAME,"-p",str(p),"--unzip","-o"]
+        else:
+            cmd=["kaggle","kernels","output","sekhar826/pixel-2-balanced-ddp-smoke-v2","-p",str(p),"--file-pattern",r".*/parent/"+NAME.replace(".","\\.")+r"$"]
+        download_attempt(cmd,budget,label)
+        parent=find_one(NAME,[p],PARENT)
+        if parent is not None and parent.stat().st_size==1971392075:
+            emit("parent_found",method=label,bytes=parent.stat().st_size)
+            return parent
+        import shutil
+        shutil.rmtree(p)
+    raise RuntimeError("Exact parent unavailable from both bounded retrieval routes")
+
+def prepare(root,source,deadline):
     tmp=Path("/tmp/pixel2-lab-inputs");tmp.mkdir(exist_ok=True)
     roots=[Path("/kaggle/input"),tmp]
-    parent=find_one(NAME,roots,PARENT)
-    if parent is None:
-        p=tmp/"parent";p.mkdir(exist_ok=True)
-        for f in (NAME,NAME+".sha256","manifest.json"):
-            subprocess.run(["kaggle","datasets","download","-d","sekhar826/pixel-2-session1-ce-checkpoints/3","-f",f,"-p",str(p),"--unzip","-o"],check=True,timeout=110,capture_output=True)
-        parent=find_one(NAME,[p],PARENT)
-    if parent is None or parent.stat().st_size!=1971392075:raise ValueError("Parent missing or corrupt")
+    emit("input_preflight",mount_present=roots[0].exists())
+    parent=retrieve_parent(roots,tmp,min(deadline-540,time.monotonic()+670))
     data=find_one("prepared.json",roots)
     if data is None or not (data.parent/"data-manifest.json").is_file():
         p=tmp/"prepared";p.mkdir(exist_ok=True)
         for f in ("prepared.json","data-manifest.json"):
-            subprocess.run(["kaggle","kernels","output","sekhar826/pixel-2-balanced-ddp-smoke-v2","-p",str(p),"--file-pattern",r".*"+f.replace(".","\\.")+r"$"],check=True,timeout=65,capture_output=True)
+            budget=min(100,int(deadline-time.monotonic()-540))
+            if budget<10:raise TimeoutError("Insufficient prepared-data retrieval budget")
+            if not download_attempt(["kaggle","kernels","output","sekhar826/pixel-2-balanced-ddp-smoke-v2","-p",str(p),"--file-pattern",r".*"+f.replace(".","\\.")+r"$"],budget,"smoke_"+f):
+                raise RuntimeError("Prepared artifact retrieval failed: "+f)
         data=find_one("prepared.json",[p])
     if data is None:raise FileNotFoundError("Prepared pool")
     mf=data.parent/"data-manifest.json";spec=json.loads(data.read_text());manifest=json.loads(mf.read_text())
@@ -64,7 +96,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--output",required=True);p.add_argument("--seconds",type=int,default=2550);a=p.parse_args()
     if not 60<=a.seconds<=2550:raise ValueError("Lab budget")
     root=Path(a.output);root.mkdir(parents=True,exist_ok=False);start=time.monotonic();deadline=start+a.seconds
-    source=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip();inputs=prepare(root,source)
+    source=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip();inputs=prepare(root,source,deadline)
     worker=Path(__file__).with_name("lab_worker.py").resolve();attempts=[];reports=[];parity={}
     def journal():atomic_json(root/"attempts.json",attempts)
     def launch(cfg,kind="benchmark",limit=165,reserve=370):

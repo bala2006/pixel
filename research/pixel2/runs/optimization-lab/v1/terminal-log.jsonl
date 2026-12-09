@@ -1,0 +1,162 @@
+{"stream_name":"stderr","time":8.800763836,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+{"stream_name":"stderr","time":8.800828568,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+{"stream_name":"stderr","time":9.970626898999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name":"stderr","time":9.970661551,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name":"stderr","time":9.970666453,"data":"0.00s - to python to disable frozen modules.\n"}
+{"stream_name":"stderr","time":9.970674455,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name":"stderr","time":10.639567723,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name":"stderr","time":10.6396011,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name":"stderr","time":10.639604632,"data":"0.00s - to python to disable frozen modules.\n"}
+{"stream_name":"stderr","time":10.639607122,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name":"stderr","time":11.900052544,"data":"hint: Using 'master' as the name for the initial branch. This default branch name\n"}
+{"stream_name":"stderr","time":11.900080963,"data":"hint: is subject to change. To configure the initial branch name to use in all\n"}
+{"stream_name":"stderr","time":11.900084444,"data":"hint: of your new repositories, which will suppress this warning, call:\n"}
+{"stream_name":"stderr","time":11.900087147,"data":"hint: \n"}
+{"stream_name":"stderr","time":11.900089554000001,"data":"hint: \tgit config --global init.defaultBranch <name>\n"}
+{"stream_name":"stderr","time":11.900092375,"data":"hint: \n"}
+{"stream_name":"stderr","time":11.900094751,"data":"hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n"}
+{"stream_name":"stderr","time":11.900097158,"data":"hint: 'development'. The just-created branch can be renamed via this command:\n"}
+{"stream_name":"stderr","time":11.900099567,"data":"hint: \n"}
+{"stream_name":"stderr","time":11.900101864,"data":"hint: \tgit branch -m <name>\n"}
+{"stream_name":"stdout","time":11.903815851,"data":"Initialized empty Git repository in /tmp/pixel2-consolidated-source/.git/\n"}
+{"stream_name":"stderr","time":12.102643455,"data":"hint: Using 'master' as the name for the initial branch. This default branch name\n"}
+{"stream_name":"stderr","time":12.102681447,"data":"hint: is subject to change. To configure the initial branch name to use in all\n"}
+{"stream_name":"stderr","time":12.102685503,"data":"hint: of your new repositories, which will suppress this warning, call:\n"}
+{"stream_name":"stderr","time":12.102688482,"data":"hint: \n"}
+{"stream_name":"stderr","time":12.102691269,"data":"hint: \tgit config --global init.defaultBranch <name>\n"}
+{"stream_name":"stderr","time":12.102694467,"data":"hint: \n"}
+{"stream_name":"stderr","time":12.10269701,"data":"hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n"}
+{"stream_name":"stderr","time":12.102699728,"data":"hint: 'development'. The just-created branch can be renamed via this command:\n"}
+{"stream_name":"stderr","time":12.102713171,"data":"hint: \n"}
+{"stream_name":"stderr","time":12.10271601,"data":"hint: \tgit branch -m <name>\n"}
+{"stream_name":"stderr","time":12.102718797,"data":"\n"}
+{"stream_name":"stderr","time":12.102721374,"data":"hint: Using 'master' as the name for the initial branch. This default branch name\n"}
+{"stream_name":"stderr","time":12.102724084,"data":"hint: is subject to change. To configure the initial branch name to use in all\n"}
+{"stream_name":"stderr","time":12.102726743,"data":"hint: of your new repositories, which will suppress this warning, call:\n"}
+{"stream_name":"stderr","time":12.102729488,"data":"hint: \n"}
+{"stream_name":"stderr","time":12.102732091,"data":"hint: \tgit config --global init.defaultBranch <name>\n"}
+{"stream_name":"stderr","time":12.102734898,"data":"hint: \n"}
+{"stream_name":"stderr","time":12.10273743,"data":"hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n"}
+{"stream_name":"stderr","time":12.102740067,"data":"hint: 'development'. The just-created branch can be renamed via this command:\n"}
+{"stream_name":"stderr","time":12.102742826,"data":"hint: \n"}
+{"stream_name":"stderr","time":12.102745567,"data":"hint: \tgit branch -m <name>\n"}
+{"stream_name":"stdout","time":12.105358555,"data":"Initialized empty Git repository in /tmp/pixel2-consolidated-source/.git/\n"}
+{"stream_name":"stderr","time":13.604808631000001,"data":"From https://github.com/bala2006/pixel\n"}
+{"stream_name":"stderr","time":13.6048339,"data":" * branch            2a6c0a9777a17f631035aa7d391712705ec2f69e -> FETCH_HEAD\n"}
+{"stream_name":"stderr","time":13.701774501,"data":"HEAD is now at 2a6c0a9 Add bounded adaptive multi-case GPU laboratory and orchestration tests\n"}
+{"stream_name":"stderr","time":13.807209643,"data":"From https://github.com/bala2006/pixel\n"}
+{"stream_name":"stderr","time":13.807234729,"data":" * branch            2a6c0a9777a17f631035aa7d391712705ec2f69e -> FETCH_HEAD\n"}
+{"stream_name":"stderr","time":13.80724022,"data":"HEAD is now at 2a6c0a9 Add bounded adaptive multi-case GPU laboratory and orchestration tests\n"}
+{"stream_name":"stderr","time":13.807244466,"data":"\n"}
+{"stream_name":"stderr","time":13.807248035,"data":"From https://github.com/bala2006/pixel\n"}
+{"stream_name":"stderr","time":13.807251745,"data":" * branch            2a6c0a9777a17f631035aa7d391712705ec2f69e -> FETCH_HEAD\n"}
+{"stream_name":"stderr","time":13.807255625,"data":"HEAD is now at 2a6c0a9 Add bounded adaptive multi-case GPU laboratory and orchestration tests\n"}
+{"stream_name":"stderr","time":131.847540659,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":131.848995298,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 158, in <module>\n"}
+{"stream_name":"stderr","time":131.849019065,"data":"    if __name__==\"__main__\":main()\n"}
+{"stream_name":"stderr","time":131.849024212,"data":"                            ~~~~^^\n"}
+{"stream_name":"stderr","time":131.849028413,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 67, in main\n"}
+{"stream_name":"stderr","time":131.849032885,"data":"    source=subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip();inputs=prepare(root,source)\n"}
+{"stream_name":"stderr","time":131.849037535,"data":"                                                                                        ~~~~~~~^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":131.849041786,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 32, in prepare\n"}
+{"stream_name":"stderr","time":131.849056888,"data":"    subprocess.run([\"kaggle\",\"datasets\",\"download\",\"-d\",\"sekhar826/pixel-2-session1-ce-checkpoints/3\",\"-f\",f,\"-p\",str(p),\"--unzip\",\"-o\"],check=True,timeout=110,capture_output=True)\n"}
+{"stream_name":"stderr","time":131.849064463,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":131.849068216,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 557, in run\n"}
+{"stream_name":"stderr","time":131.849071652,"data":"    stdout, stderr = process.communicate(input, timeout=timeout)\n"}
+{"stream_name":"stderr","time":131.84907506,"data":"                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":131.849078372,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1223, in communicate\n"}
+{"stream_name":"stderr","time":131.84908183,"data":"    stdout, stderr = self._communicate(input, endtime, timeout)\n"}
+{"stream_name":"stderr","time":131.84908518,"data":"                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":131.849088406,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 2156, in _communicate\n"}
+{"stream_name":"stderr","time":131.849091858,"data":"    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n"}
+{"stream_name":"stderr","time":131.849095245,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":131.849098558,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1270, in _check_timeout\n"}
+{"stream_name":"stderr","time":131.849101998,"data":"    raise TimeoutExpired(\n"}
+{"stream_name":"stderr","time":131.849105213,"data":"    ...<2 lines>...\n"}
+{"stream_name":"stderr","time":131.849108638,"data":"            stderr=b''.join(stderr_seq) if stderr_seq else None)\n"}
+{"stream_name":"stderr","time":131.84911233,"data":"subprocess.TimeoutExpired: Command '['kaggle', 'datasets', 'download', '-d', 'sekhar826/pixel-2-session1-ce-checkpoints/3', '-f', 'checkpoint-step-000000011886-2b25421bccdf.pt', '-p', '/tmp/pixel2-lab-inputs/parent', '--unzip', '-o']' timed out after 110 seconds\n"}
+{"stream_name":"stderr","time":132.051144306,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":132.051168683,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 158, in <module>\n"}
+{"stream_name":"stderr","time":132.051173612,"data":"    if __name__==\"__main__\":main()\n"}
+{"stream_name":"stderr","time":132.05117733,"data":"                            ~~~~^^\n"}
+{"stream_name":"stderr","time":132.051181037,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 67, in main\n"}
+{"stream_name":"stderr","time":132.051185166,"data":"    source=subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip();inputs=prepare(root,source)\n"}
+{"stream_name":"stderr","time":132.051189165,"data":"                                                                                        ~~~~~~~^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051192831,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 32, in prepare\n"}
+{"stream_name":"stderr","time":132.051196589,"data":"    subprocess.run([\"kaggle\",\"datasets\",\"download\",\"-d\",\"sekhar826/pixel-2-session1-ce-checkpoints/3\",\"-f\",f,\"-p\",str(p),\"--unzip\",\"-o\"],check=True,timeout=110,capture_output=True)\n"}
+{"stream_name":"stderr","time":132.05121032,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051214163,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 557, in run\n"}
+{"stream_name":"stderr","time":132.051217551,"data":"    stdout, stderr = process.communicate(input, timeout=timeout)\n"}
+{"stream_name":"stderr","time":132.051221169,"data":"                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051225042,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1223, in communicate\n"}
+{"stream_name":"stderr","time":132.05122881,"data":"    stdout, stderr = self._communicate(input, endtime, timeout)\n"}
+{"stream_name":"stderr","time":132.051232131,"data":"                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.05123569,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 2156, in _communicate\n"}
+{"stream_name":"stderr","time":132.051239495,"data":"    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n"}
+{"stream_name":"stderr","time":132.051242909,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051246565,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1270, in _check_timeout\n"}
+{"stream_name":"stderr","time":132.051250215,"data":"    raise TimeoutExpired(\n"}
+{"stream_name":"stderr","time":132.051253548,"data":"    ...<2 lines>...\n"}
+{"stream_name":"stderr","time":132.051257213,"data":"            stderr=b''.join(stderr_seq) if stderr_seq else None)\n"}
+{"stream_name":"stderr","time":132.051260973,"data":"subprocess.TimeoutExpired: Command '['kaggle', 'datasets', 'download', '-d', 'sekhar826/pixel-2-session1-ce-checkpoints/3', '-f', 'checkpoint-step-000000011886-2b25421bccdf.pt', '-p', '/tmp/pixel2-lab-inputs/parent', '--unzip', '-o']' timed out after 110 seconds\n"}
+{"stream_name":"stderr","time":132.051264919,"data":"\n"}
+{"stream_name":"stderr","time":132.051267997,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":132.051273188,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 158, in <module>\n"}
+{"stream_name":"stderr","time":132.051277139,"data":"    if __name__==\"__main__\":main()\n"}
+{"stream_name":"stderr","time":132.051280654,"data":"                            ~~~~^^\n"}
+{"stream_name":"stderr","time":132.05128397,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 67, in main\n"}
+{"stream_name":"stderr","time":132.051287642,"data":"    source=subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip();inputs=prepare(root,source)\n"}
+{"stream_name":"stderr","time":132.051291436,"data":"                                                                                        ~~~~~~~^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051295189,"data":"  File \"/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py\", line 32, in prepare\n"}
+{"stream_name":"stderr","time":132.051298856,"data":"    subprocess.run([\"kaggle\",\"datasets\",\"download\",\"-d\",\"sekhar826/pixel-2-session1-ce-checkpoints/3\",\"-f\",f,\"-p\",str(p),\"--unzip\",\"-o\"],check=True,timeout=110,capture_output=True)\n"}
+{"stream_name":"stderr","time":132.051303261,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051307149,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 557, in run\n"}
+{"stream_name":"stderr","time":132.051314353,"data":"    stdout, stderr = process.communicate(input, timeout=timeout)\n"}
+{"stream_name":"stderr","time":132.051318721,"data":"                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051322961,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1223, in communicate\n"}
+{"stream_name":"stderr","time":132.05132646,"data":"    stdout, stderr = self._communicate(input, endtime, timeout)\n"}
+{"stream_name":"stderr","time":132.051330115,"data":"                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051333469,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 2156, in _communicate\n"}
+{"stream_name":"stderr","time":132.051337652,"data":"    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n"}
+{"stream_name":"stderr","time":132.051340969,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":132.051344207,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1270, in _check_timeout\n"}
+{"stream_name":"stderr","time":132.051347781,"data":"    raise TimeoutExpired(\n"}
+{"stream_name":"stderr","time":132.051351231,"data":"    ...<2 lines>...\n"}
+{"stream_name":"stderr","time":132.051354628,"data":"            stderr=b''.join(stderr_seq) if stderr_seq else None)\n"}
+{"stream_name":"stderr","time":132.051358141,"data":"subprocess.TimeoutExpired: Command '['kaggle', 'datasets', 'download', '-d', 'sekhar826/pixel-2-session1-ce-checkpoints/3', '-f', 'checkpoint-step-000000011886-2b25421bccdf.pt', '-p', '/tmp/pixel2-lab-inputs/parent', '--unzip', '-o']' timed out after 110 seconds\n"}
+{"stream_name":"stderr","time":135.729163448,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":135.730019251,"data":"  File \"<string>\", line 1, in <module>\n"}
+{"stream_name":"stderr","time":135.73004135,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=2700)\n"}
+{"stream_name":"stderr","time":135.730047777,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":135.730069507,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+{"stream_name":"stderr","time":135.730074534,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+{"stream_name":"stderr","time":135.730078934,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":135.730084021,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+{"stream_name":"stderr","time":135.730088368,"data":"    raise error\n"}
+{"stream_name":"stderr","time":135.730092836,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+{"stream_name":"stderr","time":135.730097526,"data":"---------------------------------------------------------------------------\n"}
+{"stream_name":"stderr","time":135.730101797,"data":"Exception encountered at \"In [1]\":\n"}
+{"stream_name":"stderr","time":135.730106051,"data":"---------------------------------------------------------------------------\n"}
+{"stream_name":"stderr","time":135.730110987,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+{"stream_name":"stderr","time":135.73012806,"data":"/tmp/ipykernel_22/1255866258.py in <cell line: 0>()\n"}
+{"stream_name":"stderr","time":135.730133245,"data":"     15 seconds=min(2400,int(2650-(time.monotonic()-start)))\n"}
+{"stream_name":"stderr","time":135.73013715,"data":"     16 if seconds<1800:raise TimeoutError(\"Preparation exceeded launch budget\")\n"}
+{"stream_name":"stderr","time":135.730142097,"data":"---> 17 subprocess.run([sys.executable,\"-u\",str(ROOT/\"experiments/pixel2/lab_runner.py\"),\"--output\",\"/kaggle/working/pixel2-optimization-lab\",\"--seconds\",str(seconds)],cwd=ROOT,env=env,check=True,timeout=seconds+20)\n"}
+{"stream_name":"stderr","time":135.730147614,"data":"\n"}
+{"stream_name":"stderr","time":135.730151625,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+{"stream_name":"stderr","time":135.730155769,"data":"    576         retcode = process.poll()\n"}
+{"stream_name":"stderr","time":135.730159681,"data":"    577         if check and retcode:\n"}
+{"stream_name":"stderr","time":135.730163856,"data":"--> 578             raise CalledProcessError(retcode, process.args,\n"}
+{"stream_name":"stderr","time":135.730168052,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+{"stream_name":"stderr","time":135.730172152,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+{"stream_name":"stderr","time":135.730176874,"data":"\n"}
+{"stream_name":"stderr","time":135.730182181,"data":"CalledProcessError: Command '['/usr/bin/python3', '-u', '/tmp/pixel2-consolidated-source/experiments/pixel2/lab_runner.py', '--output', '/kaggle/working/pixel2-optimization-lab', '--seconds', '2400']' returned non-zero exit status 1.\n"}
+{"stream_name":"stderr","time":135.730187492,"data":"\n"}
+{"stream_name":"stderr","time":137.961527821,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+{"stream_name":"stderr","time":137.961555966,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+{"stream_name":"stderr","time":138.126505427,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+{"stream_name":"stderr","time":138.126532292,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+{"stream_name":"stderr","time":138.910256124,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+{"stream_name":"stderr","time":138.983045278,"data":"[NbConvertApp] Writing 10705 bytes to __notebook__.ipynb\n"}
+{"stream_name":"stderr","time":141.486017994,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+{"stream_name":"stderr","time":141.980880752,"data":"[NbConvertApp] Writing 288201 bytes to __results__.html\n"}
