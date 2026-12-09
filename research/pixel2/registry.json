@@ -410,9 +410,17 @@
       "id": "qualification-v8",
       "experiment": "Live checkpoint durability and QA retention",
       "version": 8,
-      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
       "evidence": "research/pixel2/runs/qualification/v8/README.md",
-      "notes": "Pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82; save before eval, external parent provenance, per-stage diagnosis and exact live cursor/update replay; QA-enriched B24. Short first pilot then bounded segments, full verified releases <=900s. Nonproduction. Kaggle kernel 150752625 version 8; private T4 setting, 3300s cap; source matches master. CI 48338880968 passed; PR20 merged. Actual GPU execution and results pending."
+      "notes": "Pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82; save before eval, external parent provenance, per-stage diagnosis and exact live cursor/update replay; QA-enriched B24. Short first pilot then bounded segments, full verified releases <=900s. Nonproduction. Kaggle kernel 150752625 version 8; private T4 setting, 3300s cap; source matches master. CI 48338880968 passed; PR20 merged. Actual GPU execution and results pending. Provider CANCEL_ACKNOWLEDGED; user reported queued cancellation; GPU quota unchanged."
+    },
+    {
+      "id": "qualification-v9",
+      "experiment": "Live checkpoint durability and QA retention (retry)",
+      "version": 9,
+      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "evidence": "research/pixel2/runs/qualification/v9/README.md",
+      "notes": "Owner authorized retry following queued cancellation. Same validated V8 notebook, pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82, CI 48338880968. Kernel 150752625 v9, private T4 setting, 3300s cap. Actual results pending."
     }
   ]
 }
