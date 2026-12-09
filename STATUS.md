@@ -13,7 +13,7 @@ Snapshot: 2026-12-09 IST. Canonical branch `master`. **Kaggle throughput benchma
 | Throughput V2 version 1 | cancelled by user while queued; fallback code unvalidated |
 | Unified cursor replay CPU | PASS, workflow 48266628762, candidate e6a1ea22b8f1; exact domain restore and mutation isolation; GPU parity pending |
 | Consolidated lab | V2 COMPLETE, 18 cases, all 5 parity trials pass; B24 repeat 7965.945 vs baseline 3956.840 supervised t/s, but peak reserved 14.285 GiB exceeds gate. B32 8740.687 unsafe; qualification INCONCLUSIVE; no candidate checkpoint. [V2 evidence](research/pixel2/runs/optimization-lab/v2/README.md) |
-| Qualification | V4 cancelled while queued; V5 retry submitted, provider status not yet reported; same validated source and configuration. Convergence and recovery measurements pending. [V5](research/pixel2/runs/qualification/v5/README.md) |
+| Qualification | V4 and V5 cancelled while queued; V6 retry RUNNING at status check; same validated source and configuration. Convergence and recovery measurements pending. [V6](research/pixel2/runs/qualification/v6/README.md) |
 | 15-minute durability | V3 verified five remote releases within 819s; private v4 contains full candidate checkpoint, v5 evidence references it. Sustained cadence beyond 15 minutes and exact next-update recovery remain unvalidated. |
 | Production readiness | BLOCKED; no long-run authorization |
 | Repository migration | shared bounded prepared-data candidate implemented; CPU CI and GPU parity status tracked separately; full streaming integration pending |

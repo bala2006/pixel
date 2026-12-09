@@ -1,0 +1,3 @@
+# Qualification V6 — retry of V4 convergence and replay
+
+Owner authorized retry after queued cancellation. Same validated V4 notebook, source a99d2d90d8a97ff174e5e8d2048554bffea4dc37, CI 48316782762. Kaggle accepted version 6 of kernel 150752625 and subsequently reported RUNNING. Private NvidiaTeslaT4 setting, 3300s cap, 900s release cadence; actual hardware, results and remote releases unverified. No production authorization.

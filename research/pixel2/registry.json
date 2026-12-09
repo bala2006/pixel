@@ -386,9 +386,17 @@
       "id": "qualification-v5",
       "experiment": "Convergence and replay diagnostics (retry)",
       "version": 5,
-      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
       "evidence": "research/pixel2/runs/qualification/v5/README.md",
-      "notes": "Owner authorized retry after queued cancellation; identical validated V4 notebook and pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37. Kernel 150752625 version 5; private T4 setting; 3300s cap; no measured results yet."
+      "notes": "Owner authorized retry after queued cancellation; identical validated V4 notebook and pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37. Kernel 150752625 version 5; private T4 setting; 3300s cap; no measured results yet. Provider CANCEL_ACKNOWLEDGED; user reported queued cancellation; quota unchanged."
+    },
+    {
+      "id": "qualification-v6",
+      "experiment": "Convergence and replay diagnostics (retry)",
+      "version": 6,
+      "status": "RUNNING AT STATUS CHECK",
+      "evidence": "research/pixel2/runs/qualification/v6/README.md",
+      "notes": "Owner authorized retry after queued cancellation; same validated V4 notebook and pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37. Kernel 150752625 version 6; private T4 setting; 3300s cap; no measured results yet."
     }
   ]
 }
