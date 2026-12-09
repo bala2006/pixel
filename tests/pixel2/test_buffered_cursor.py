@@ -24,3 +24,10 @@ def test_entrypoints_compile():
     root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
     for name in ("guarded_foundation_v3_worker.py","guarded_foundation_v3_runner.py","guarded_v3_rank_entry.py","guarded_v3_rank_launcher.py"):
         compile((root/name).read_text(),name,"exec")
+
+def test_notebook_compiles():
+    import json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
+    for cell in json.loads((root/"guarded-foundation-v3.ipynb").read_text())["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"guarded-foundation-v3","exec")
