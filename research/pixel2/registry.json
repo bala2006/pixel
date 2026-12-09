@@ -518,6 +518,14 @@
       "status": "ERROR / INITIAL QUALITY PASS / CURSOR HASH REPLAY FAIL / CHECKPOINT VERIFIED",
       "evidence": "research/pixel2/runs/guarded-foundation/v2-retry-v17/README.md",
       "notes": "Owner authorized retry after queued V16 cancellation. Same pinned notebook/source c17f5739150c3169363b832690066179575bc155; CPU CI 48384676208 passed; Kaggle kernel150752625 v17, T4 requested, 28800s requested cap. Actual allocation, QA baseline and recovery unverified. Eight initial updates, 29501 supervised tokens,25.614s,1151.757t/s incl startup, zero retries. Expanded QA baseline and retention passed both modes, all PPL gates pass. Three uninterrupted references captured. Restored update11923 differs only cursor_sha256; deliberate stop. Four verified releases; step11922 quality-passing candidate SHA aee3f9479e92b23f11a69075c8a5499d6531b54cadb6b657ebe5e82fb7d488b7 private dataset14213040 v3 Ready, v4 final evidence. No sustained training or full promotion."
+    },
+    {
+      "id": "guarded-foundation-v3",
+      "experiment": "Guarded eight-hour foundation with durable buffered stream recovery",
+      "version": 3,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/guarded-foundation/v3/README.md",
+      "notes": "Owner authorized immediate retry. Reuse verified V17 step11922 and existing QA panel/baseline. Migrate without training; freeze three future batches and complete cursor states; verify independent full replay. Same loss/QA gates and <=900s remote releases. Source 83aeda040943fdb3e47528c14579233966a20c9b; 28800s cap."
     }
   ]
 }
