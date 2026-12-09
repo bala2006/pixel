@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "stage": "teacher_cache",
+  "error": "Inplace update to inference tensor outside InferenceMode is not allowed",
+  "failure_time_seconds": 60.135072097,
+  "student_updates": 0
+}

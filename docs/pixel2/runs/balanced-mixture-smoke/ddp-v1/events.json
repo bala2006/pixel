@@ -1,0 +1,274 @@
+[
+  {
+    "stage": "fatal",
+    "error": "injected"
+  },
+  {
+    "stage": "watchdog_fatal_test_pass",
+    "seconds": 0.2563883500000088
+  },
+  {
+    "stage": "parent_verified",
+    "elapsed_s": 65.35,
+    "step": 11886,
+    "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952",
+    "bytes": 1971392075
+  },
+  {
+    "stage": "source_ready",
+    "elapsed_s": 72.16,
+    "domain": "science",
+    "revision": "214d71ee91966ed493468c6a2d4fa3dbc8d63d8b",
+    "train": 512,
+    "dev": 32,
+    "scanned": 221,
+    "rejected": 0
+  },
+  {
+    "stage": "source_ready",
+    "elapsed_s": 74.18,
+    "domain": "code",
+    "revision": "3e6ab65f2864931e041f6a82db9b5a6ec2b71ab4",
+    "train": 512,
+    "dev": 32,
+    "scanned": 63,
+    "rejected": 28
+  },
+  {
+    "stage": "source_ready",
+    "elapsed_s": 75.01,
+    "domain": "math",
+    "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+    "train": 512,
+    "dev": 32,
+    "scanned": 60,
+    "rejected": 0
+  },
+  {
+    "stage": "source_ready",
+    "elapsed_s": 76.62,
+    "domain": "reasoning",
+    "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f",
+    "train": 512,
+    "dev": 32,
+    "scanned": 997,
+    "rejected": 0
+  },
+  {
+    "stage": "source_ready",
+    "elapsed_s": 77.18,
+    "domain": "story",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "train": 512,
+    "dev": 32,
+    "scanned": 646,
+    "rejected": 0
+  },
+  {
+    "stage": "data_ready",
+    "elapsed_s": 84.92,
+    "counts": {
+      "fineweb": 512,
+      "qa": 3600,
+      "story": 512,
+      "math": 512,
+      "science": 512,
+      "code": 512,
+      "reasoning": 512
+    },
+    "held": 272,
+    "parent": "checkpoint-step-000000011886-2b25421bccdf.pt"
+  },
+  {
+    "stage": "preparation_complete",
+    "elapsed_s": 85.04,
+    "parent": "/kaggle/working/pixel2-balanced-ddp-smoke/parent/checkpoint-step-000000011886-2b25421bccdf.pt",
+    "remaining_s": 441.567521741
+  },
+  {
+    "stage": "phase_exit",
+    "phase": "prepare",
+    "returncode": 0,
+    "elapsed_s": 108.63183209399998
+  },
+  {
+    "stage": "ddp_ready",
+    "elapsed_s": 6.42,
+    "world_size": 2,
+    "batch_per_rank": 16,
+    "global_batch": 32,
+    "sequence": 128,
+    "weights": {
+      "fineweb": 0.14285714285714285,
+      "story": 0.14285714285714285,
+      "qa": 0.14285714285714285,
+      "math": 0.14285714285714285,
+      "science": 0.14285714285714285,
+      "code": 0.14285714285714285,
+      "reasoning": 0.14285714285714285
+    },
+    "optimizer_reset": false,
+    "parent_step": 11886
+  },
+  {
+    "stage": "evaluation",
+    "elapsed_s": 25.32,
+    "tag": "baseline",
+    "metrics": {
+      "flash": {
+        "scores": {
+          "story": {
+            "ce": 2.8393743236074336,
+            "accuracy": 0.48468379446640314,
+            "tokens": 4048,
+            "perplexity": 17.105059956172468
+          },
+          "raw": {
+            "ce": 5.250480420151051,
+            "accuracy": 0.22473771397018222,
+            "tokens": 1811,
+            "perplexity": 190.65784232931327
+          },
+          "qa": {
+            "ce": 3.004137466351191,
+            "accuracy": 0.6354166666666666,
+            "tokens": 96,
+            "perplexity": 20.168812312116085
+          },
+          "instruction": {
+            "ce": 3.6529477398687824,
+            "accuracy": 0.3292806484295846,
+            "tokens": 987,
+            "perplexity": 38.588246676912064
+          },
+          "fineweb": {
+            "ce": 4.638696812093258,
+            "accuracy": 0.253173828125,
+            "tokens": 4096,
+            "perplexity": 103.40949772813386
+          },
+          "story_fresh": {
+            "ce": 3.835024750850115,
+            "accuracy": 0.32310756972111554,
+            "tokens": 2510,
+            "perplexity": 46.29457348381986
+          },
+          "math": {
+            "ce": 5.120149341346424,
+            "accuracy": 0.26269881990764493,
+            "tokens": 3898,
+            "perplexity": 167.3603615766273
+          },
+          "science": {
+            "ce": 5.133172064588776,
+            "accuracy": 0.24135763670647392,
+            "tokens": 3182,
+            "perplexity": 169.55410248433583
+          },
+          "code": {
+            "ce": 7.2911079823970795,
+            "accuracy": 0.107177734375,
+            "tokens": 4096,
+            "perplexity": 1467.1954236561037
+          },
+          "reasoning": {
+            "ce": 7.165864684365013,
+            "accuracy": 0.4090909090909091,
+            "tokens": 176,
+            "perplexity": 1294.4804340048613
+          }
+        },
+        "qa_exact": 1,
+        "qa_n": 4,
+        "retrieval_exact": 0,
+        "retrieval_n": 0,
+        "nonempty": 14,
+        "n": 14,
+        "repetitive": 1
+      },
+      "pro": {
+        "scores": {
+          "story": {
+            "ce": 2.9215605965716094,
+            "accuracy": 0.48443675889328064,
+            "tokens": 4048,
+            "perplexity": 18.570245519436924
+          },
+          "raw": {
+            "ce": 5.231613015944229,
+            "accuracy": 0.22528989508558808,
+            "tokens": 1811,
+            "perplexity": 187.09434642188756
+          },
+          "qa": {
+            "ce": 2.999113609393438,
+            "accuracy": 0.6354166666666666,
+            "tokens": 96,
+            "perplexity": 20.067741180086117
+          },
+          "instruction": {
+            "ce": 3.6267033261006363,
+            "accuracy": 0.3282674772036474,
+            "tokens": 987,
+            "perplexity": 37.5886944665095
+          },
+          "fineweb": {
+            "ce": 4.613590657711029,
+            "accuracy": 0.255126953125,
+            "tokens": 4096,
+            "perplexity": 100.84560236127895
+          },
+          "story_fresh": {
+            "ce": 3.8288918483779724,
+            "accuracy": 0.32749003984063746,
+            "tokens": 2510,
+            "perplexity": 46.01152222971023
+          },
+          "math": {
+            "ce": 5.0959740957276765,
+            "accuracy": 0.2598768599281683,
+            "tokens": 3898,
+            "perplexity": 163.36289824632667
+          },
+          "science": {
+            "ce": 5.105860405040192,
+            "accuracy": 0.2470144563167819,
+            "tokens": 3182,
+            "perplexity": 164.98596423504767
+          },
+          "code": {
+            "ce": 7.251704767346382,
+            "accuracy": 0.112060546875,
+            "tokens": 4096,
+            "perplexity": 1410.5073866729008
+          },
+          "reasoning": {
+            "ce": 7.097969401966441,
+            "accuracy": 0.39204545454545453,
+            "tokens": 176,
+            "perplexity": 1209.5085535130816
+          }
+        },
+        "qa_exact": 1,
+        "qa_n": 4,
+        "retrieval_exact": 0,
+        "retrieval_n": 0,
+        "nonempty": 14,
+        "n": 14,
+        "repetitive": 1
+      }
+    }
+  },
+  {
+    "stage": "injected_overflow_pass",
+    "elapsed_s": 26.62,
+    "same_batch": true,
+    "scale": 128
+  },
+  {
+    "stage": "fatal",
+    "elapsed_s": 33.62,
+    "error": "TypeError(\"dict() got multiple values for keyword argument 'elapsed_s'\")",
+    "trace": "Traceback (most recent call last):\n  File \"/kaggle/working/pixel2-balanced-ddp-smoke/worker.py\", line 389, in <module>\n    elif sys.argv[1]=='--ddp':ddp_worker(Path(sys.argv[2]))\n                              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/pixel2-balanced-ddp-smoke/worker.py\", line 352, in ddp_worker\n    log('update',**row)\n    ~~~^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/pixel2-balanced-ddp-smoke/worker.py\", line 265, in log\n    if rank==0:emit(stage,**kw)\n               ~~~~^^^^^^^^^^^^\n  File \"/kaggle/working/pixel2-balanced-ddp-smoke/worker.py\", line 23, in emit\n    def emit(stage,**kw):print(json.dumps(dict(stage=stage,elapsed_s=round(time.monotonic()-START,2),**kw),allow_nan=False),flush=True)\n                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: dict() got multiple values for keyword argument 'elapsed_s'\n"
+  }
+]

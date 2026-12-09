@@ -1,0 +1,31 @@
+{
+  "checkpoint": 8387,
+  "source_commit": "69c195200caadc660ef5d030d93565ebaa46ba79",
+  "status": "submitted; results pending",
+  "runs": [
+    {
+      "slug": "pixel-2-8387-general-expanded-v2",
+      "status": {
+        "status": "RUNNING"
+      },
+      "version": 1,
+      "notebook_id": 150497828,
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "enable_gpu": false,
+      "events": [],
+      "errors": []
+    },
+    {
+      "slug": "pixel-2-8387-agent-android-expanded-v2",
+      "status": {
+        "status": "RUNNING"
+      },
+      "version": 1,
+      "notebook_id": 150497847,
+      "docker": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "enable_gpu": false,
+      "events": [],
+      "errors": []
+    }
+  ]
+}

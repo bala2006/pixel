@@ -1,0 +1,1783 @@
+{
+  "slug": "pixel-2-unified-foundation-recovery-v1",
+  "version": 1,
+  "kernel_id": 150536673,
+  "status": {
+    "status": "COMPLETE"
+  },
+  "archive_date": "2026-12-09",
+  "scope": "Latest accessible version; structured events and available output names; not historical cancelled logs",
+  "log_entries": 877,
+  "unparsed_json_fragments": 0,
+  "files": [
+    "recovery/__pycache__/losses.cpython-313.pyc",
+    "recovery/__pycache__/model.cpython-313.pyc",
+    "recovery/checkpoint-step-000000007582-b8dd92a137b2.pt.sha256",
+    "recovery/ddp.log",
+    "recovery/ddp_recovery.py",
+    "recovery/events.json",
+    "recovery/losses.py",
+    "recovery/model.py"
+  ],
+  "events": [
+    {
+      "stage": "start",
+      "elapsed": 7.3,
+      "gpus": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "cpu_threads": 2,
+      "hard_limit_seconds": 2100,
+      "production_restart": false
+    },
+    {
+      "stage": "D4_stream",
+      "elapsed": 22.07,
+      "rows": 16,
+      "eos_fraction": 0,
+      "pad_fraction": 0,
+      "shift_ok": true,
+      "scope": "fresh sample of exact pinned stream, not historical cursor"
+    },
+    {
+      "stage": "D2_teacher",
+      "elapsed": 27.53,
+      "teacher": "LiquidAI/LFM2.5-230M",
+      "cache_max_abs": 0,
+      "prefix_max_abs": 0,
+      "native": [
+        {
+          "mode": "raw",
+          "prompt": "The capital of India is",
+          "argmax_match": true,
+          "stop_mass": 0.34532201290130615,
+          "text": ""
+        },
+        {
+          "mode": "chat",
+          "prompt": "The capital of India is",
+          "argmax_match": true,
+          "stop_mass": 0.000002993835096276598,
+          "text": "The capital of India is New Delhi."
+        },
+        {
+          "mode": "raw",
+          "prompt": "Water freezes at",
+          "argmax_match": true,
+          "stop_mass": 0.5175558924674988,
+          "text": ""
+        },
+        {
+          "mode": "chat",
+          "prompt": "Water freezes at",
+          "argmax_match": true,
+          "stop_mass": 0.000015891178918536752,
+          "text": "Water freezes at 0°C ("
+        },
+        {
+          "mode": "raw",
+          "prompt": "The largest ocean is the",
+          "argmax_match": true,
+          "stop_mass": 0.09746231138706207,
+          "text": " largest ocean is the largest ocean is the"
+        },
+        {
+          "mode": "chat",
+          "prompt": "The largest ocean is the",
+          "argmax_match": true,
+          "stop_mass": 0.00004350209201220423,
+          "text": "largest ocean is the vast and mysterious"
+        },
+        {
+          "mode": "raw",
+          "prompt": "A triangle has",
+          "argmax_match": true,
+          "stop_mass": 0.46163439750671387,
+          "text": ""
+        },
+        {
+          "mode": "chat",
+          "prompt": "A triangle has",
+          "argmax_match": true,
+          "stop_mass": 0.0000035167024634574773,
+          "text": "A triangle has three sides."
+        }
+      ],
+      "finite": true
+    },
+    {
+      "stage": "D2_teacher",
+      "elapsed": 27.65,
+      "teacher": "LiquidAI/LFM2.5-350M",
+      "cache_max_abs": 0,
+      "prefix_max_abs": 0,
+      "native": [
+        {
+          "mode": "raw",
+          "prompt": "The capital of India is",
+          "argmax_match": true,
+          "stop_mass": 0.029425758868455887,
+          "text": "????????"
+        },
+        {
+          "mode": "chat",
+          "prompt": "The capital of India is",
+          "argmax_match": true,
+          "stop_mass": 0.000001934037527462351,
+          "text": "New Delhi"
+        },
+        {
+          "mode": "raw",
+          "prompt": "Water freezes at",
+          "argmax_match": true,
+          "stop_mass": 0.010489266365766525,
+          "text": " at at at at at at at at"
+        },
+        {
+          "mode": "chat",
+          "prompt": "Water freezes at",
+          "argmax_match": true,
+          "stop_mass": 0.000002269008291477803,
+          "text": "at temperatures below -40°C."
+        },
+        {
+          "mode": "raw",
+          "prompt": "The largest ocean is the",
+          "argmax_match": true,
+          "stop_mass": 0.0038110821042209864,
+          "text": "the"
+        },
+        {
+          "mode": "chat",
+          "prompt": "The largest ocean is the",
+          "argmax_match": true,
+          "stop_mass": 0.00002609541297715623,
+          "text": "The Pacific Ocean"
+        },
+        {
+          "mode": "raw",
+          "prompt": "A triangle has",
+          "argmax_match": true,
+          "stop_mass": 0.24597224593162537,
+          "text": "hashas"
+        },
+        {
+          "mode": "chat",
+          "prompt": "A triangle has",
+          "argmax_match": true,
+          "stop_mass": 7.798595902386296e-7,
+          "text": "A triangle has three sides."
+        }
+      ],
+      "finite": true
+    },
+    {
+      "stage": "checkpoint_verified",
+      "elapsed": 133.32,
+      "step": 8387,
+      "identity": {
+        "batch": 16,
+        "seq": 128,
+        "chunk": 4,
+        "topk": 256,
+        "lr": 0.0002,
+        "temperature": 2,
+        "weights": [
+          0.8,
+          0.2
+        ],
+        "seed": 42,
+        "fast_head": true,
+        "checkpoint_seconds": 900,
+        "split": "document_sha256 mod 100: train>=15, validation<10, test=10..14; exact document/row dedup",
+        "eval_rows": 64
+      },
+      "initial_sha": "21f9a840dba3762ada0148c4272559e6eb9385733d5751465f7aa94e5767a39d"
+    },
+    {
+      "stage": "D5_loss_parity",
+      "elapsed": 133.64,
+      "loss_delta": 0,
+      "gradient_max_abs": 0,
+      "teacher_parity_ok": true
+    },
+    {
+      "stage": "D3_unavailable",
+      "elapsed": 137.01,
+      "label": "initial",
+      "error": "FileNotFoundError('exact inherited init not mounted')"
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 139.74,
+      "ce": 0.5,
+      "step": 0,
+      "loss": 9.242473602294922,
+      "grad": 27.337648391723633,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 139.86,
+      "ce": 1,
+      "step": 0,
+      "loss": 5.355400085449219,
+      "grad": 40.91273498535156,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 143.3,
+      "ce": 0.5,
+      "step": 8,
+      "loss": 5.069227695465088,
+      "grad": 8.849692344665527,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 143.4,
+      "ce": 1,
+      "step": 8,
+      "loss": 0.2449062466621399,
+      "grad": 10.947285652160645,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 147.19,
+      "ce": 0.5,
+      "step": 16,
+      "loss": 4.559877395629883,
+      "grad": 4.559322357177734,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 147.33,
+      "ce": 1,
+      "step": 16,
+      "loss": 0.004573137033730745,
+      "grad": 0.12498284876346588,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 151.13,
+      "ce": 1,
+      "step": 24,
+      "loss": 0.00134184374473989,
+      "grad": 0.023963168263435364,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 151.17,
+      "ce": 0.5,
+      "step": 24,
+      "loss": 4.411970615386963,
+      "grad": 2.5619325637817383,
+      "scale": 128
+    },
+    {
+      "stage": "D6_D7_variant",
+      "elapsed": 160.33,
+      "ce": 1,
+      "updates": 32,
+      "skips": 0,
+      "losses": [
+        5.355400085449219,
+        4.058440685272217,
+        2.389655351638794,
+        2.1642565727233887,
+        1.07443106174469,
+        0.9837822914123535,
+        0.38989531993865967,
+        0.46589937806129456,
+        0.2449062466621399,
+        0.35436031222343445,
+        0.13494640588760376,
+        0.08978866785764694,
+        0.022626731544733047,
+        0.1165580302476883,
+        0.01895664632320404,
+        0.018974056467413902,
+        0.004573137033730745,
+        0.016740886494517326,
+        0.003992678131908178,
+        0.004409129731357098,
+        0.0021388796158134937,
+        0.0037502371706068516,
+        0.0022681066766381264,
+        0.002345336601138115,
+        0.00134184374473989,
+        0.0019863122142851353,
+        0.0015786178410053253,
+        0.0013278983533382416,
+        0.0009396509267389774,
+        0.0012802982237190008,
+        0.0011388438288122416,
+        0.0008429843001067638
+      ],
+      "before": {
+        "flash": {
+          "ce": 5.31400203704834,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 203.1616641137989,
+          "samples": []
+        },
+        "pro": {
+          "ce": 5.278900623321533,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 196.15410951617875,
+          "samples": []
+        }
+      },
+      "fit": {
+        "flash": {
+          "ce": 0.0003286475548520684,
+          "accuracy": 1,
+          "perplexity": 1.0003287015653763,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": " New Delhi.",
+              "stop_mass": 0.00004790266393683851,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi.",
+              "stop_mass": 0.00003645991091616452,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 3.799665080350678e-7,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.0000018881837604567409,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        },
+        "pro": {
+          "ce": 0.0003072605759371072,
+          "accuracy": 1,
+          "perplexity": 1.0003073077853029,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": " New Delhi.",
+              "stop_mass": 0.00009442777081858367,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi.",
+              "stop_mass": 0.0000492580838908907,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 3.272215280958335e-7,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.000001441494873688498,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "held": {
+        "flash": {
+          "ce": 3.528149127960205,
+          "accuracy": 0.581818163394928,
+          "perplexity": 34.060866930868904,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": " Sun.",
+              "stop_mass": 0.011997547931969166,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "small animal.",
+              "stop_mass": 0.001952285529114306,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": " four.",
+              "stop_mass": 0.20480845868587494,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "four.",
+              "stop_mass": 0.005656933877617121,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " small animal.",
+              "stop_mass": 0.00003320573523524217,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.00001120915294450242,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        },
+        "pro": {
+          "ce": 3.5599570274353027,
+          "accuracy": 0.581818163394928,
+          "perplexity": 35.161686124808774,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": " Sun.",
+              "stop_mass": 0.01445047277957201,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "small animal.",
+              "stop_mass": 0.001853512367233634,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": " four.",
+              "stop_mass": 0.1492895931005478,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "four.",
+              "stop_mass": 0.0048860348761081696,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " small animal.",
+              "stop_mass": 0.000023078562662703916,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.000015244996575347614,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        }
+      },
+      "peak_gib": 2.6816720962524414,
+      "seconds": 20.887308211000004,
+      "path": "/kaggle/working/recovery/candidate-1.0.pt"
+    },
+    {
+      "stage": "D6_D7_variant",
+      "elapsed": 161.61,
+      "ce": 0.5,
+      "updates": 32,
+      "skips": 0,
+      "losses": [
+        9.242473602294922,
+        8.143815040588379,
+        7.616992950439453,
+        6.808981418609619,
+        5.85938024520874,
+        6.003721714019775,
+        5.882575511932373,
+        5.510157585144043,
+        5.069227695465088,
+        5.539770603179932,
+        5.294796943664551,
+        5.088634014129639,
+        4.737873554229736,
+        5.2190070152282715,
+        5.04973840713501,
+        4.993875026702881,
+        4.559877395629883,
+        5.000495910644531,
+        4.87770414352417,
+        4.8740644454956055,
+        4.516255855560303,
+        4.902276039123535,
+        4.747498512268066,
+        4.804004669189453,
+        4.411970615386963,
+        4.900721073150635,
+        4.6977667808532715,
+        4.7626633644104,
+        4.40383768081665,
+        4.819707870483398,
+        4.6034135818481445,
+        4.700831890106201
+      ],
+      "before": {
+        "flash": {
+          "ce": 5.31400203704834,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 203.1616641137989,
+          "samples": []
+        },
+        "pro": {
+          "ce": 5.278900623321533,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 196.15410951617875,
+          "samples": []
+        }
+      },
+      "fit": {
+        "flash": {
+          "ce": 0.24657994508743286,
+          "accuracy": 0.8636363744735718,
+          "perplexity": 1.2796414801784943,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": " New Delhi.",
+              "stop_mass": 0.005751218646764755,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi.",
+              "stop_mass": 0.0032711413223296404,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 0.0003970378602389246,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.000959459925070405,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        },
+        "pro": {
+          "ce": 0.24906936287879944,
+          "accuracy": 0.8636363744735718,
+          "perplexity": 1.2828310108358234,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": " New Delhi.",
+              "stop_mass": 0.005446291994303465,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi.",
+              "stop_mass": 0.0030880060512572527,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 0.000490871723741293,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.0009399315458722413,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "held": {
+        "flash": {
+          "ce": 3.48867130279541,
+          "accuracy": 0.4727272689342499,
+          "perplexity": 32.74241403710169,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.12237391620874405,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "The",
+              "stop_mass": 0.009810183197259903,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": "",
+              "stop_mass": 0.4748457670211792,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "small,",
+              "stop_mass": 0.007586906664073467,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " small animal.",
+              "stop_mass": 0.007898074574768543,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.00043660588562488556,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        },
+        "pro": {
+          "ce": 3.45615816116333,
+          "accuracy": 0.4727272689342499,
+          "perplexity": 31.69497532314472,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.13865652680397034,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "small,",
+              "stop_mass": 0.0091408621519804,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": "",
+              "stop_mass": 0.46197593212127686,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "small,",
+              "stop_mass": 0.008127393200993538,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " small animal.",
+              "stop_mass": 0.008639262989163399,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.0003990835975855589,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        }
+      },
+      "peak_gib": 2.690241813659668,
+      "seconds": 22.151493297000002,
+      "path": "/kaggle/working/recovery/candidate-0.5.pt"
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 163.21,
+      "ce": 0.8,
+      "step": 0,
+      "loss": 6.910229682922363,
+      "grad": 34.23162841796875,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 164.29,
+      "ce": 0.3,
+      "step": 0,
+      "loss": 10.79730224609375,
+      "grad": 26.136255264282227,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 167.07,
+      "ce": 0.8,
+      "step": 8,
+      "loss": 2.3391013145446777,
+      "grad": 10.983402252197266,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 168.17,
+      "ce": 0.3,
+      "step": 8,
+      "loss": 6.7139482498168945,
+      "grad": 7.742741584777832,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 171.06,
+      "ce": 0.8,
+      "step": 16,
+      "loss": 1.9730325937271118,
+      "grad": 3.5785536766052246,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 172.12,
+      "ce": 0.3,
+      "step": 16,
+      "loss": 6.205622673034668,
+      "grad": 5.521236419677734,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 174.77,
+      "ce": 0.8,
+      "step": 24,
+      "loss": 1.8720149993896484,
+      "grad": 3.4898674488067627,
+      "scale": 128
+    },
+    {
+      "stage": "D5_D7_update",
+      "elapsed": 176.01,
+      "ce": 0.3,
+      "step": 24,
+      "loss": 6.080372333526611,
+      "grad": 4.383041858673096,
+      "scale": 128
+    },
+    {
+      "stage": "D6_D7_variant",
+      "elapsed": 185.34,
+      "ce": 0.8,
+      "updates": 32,
+      "skips": 0,
+      "losses": [
+        6.910229682922363,
+        5.7428693771362305,
+        4.624703407287598,
+        4.133559703826904,
+        3.1746015548706055,
+        3.165493965148926,
+        2.7528269290924072,
+        2.6172688007354736,
+        2.3391013145446777,
+        2.6066153049468994,
+        2.428067207336426,
+        2.2431468963623047,
+        2.071035146713257,
+        2.30804705619812,
+        2.158644199371338,
+        2.150423049926758,
+        1.9730325937271118,
+        2.159721851348877,
+        2.1805152893066406,
+        2.0709989070892334,
+        1.9150638580322266,
+        2.1072702407836914,
+        2.0275959968566895,
+        2.042705535888672,
+        1.8720149993896484,
+        2.080101490020752,
+        1.9878129959106445,
+        2.0044031143188477,
+        1.8468077182769775,
+        2.0707762241363525,
+        1.9718718528747559,
+        1.9935449361801147
+      ],
+      "before": {
+        "flash": {
+          "ce": 5.31400203704834,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 203.1616641137989,
+          "samples": []
+        },
+        "pro": {
+          "ce": 5.278900623321533,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 196.15410951617875,
+          "samples": []
+        }
+      },
+      "fit": {
+        "flash": {
+          "ce": 0.07793346792459488,
+          "accuracy": 1,
+          "perplexity": 1.0810507317285851,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": " New Delhi.",
+              "stop_mass": 0.003222922794520855,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi.",
+              "stop_mass": 0.0007488432456739247,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 0.00018968562653753906,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.00026238750433549285,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        },
+        "pro": {
+          "ce": 0.07937446981668472,
+          "accuracy": 1,
+          "perplexity": 1.082609650811369,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": " New Delhi.",
+              "stop_mass": 0.0032851502764970064,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi.",
+              "stop_mass": 0.0007226946763694286,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 0.0002747431572061032,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.00025884778006002307,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "held": {
+        "flash": {
+          "ce": 3.200502634048462,
+          "accuracy": 0.5636363625526428,
+          "perplexity": 24.544864181561934,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.07782232761383057,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "small animal.",
+              "stop_mass": 0.008180532604455948,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": "",
+              "stop_mass": 0.4144167900085449,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "east.",
+              "stop_mass": 0.014001229777932167,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " small animal.",
+              "stop_mass": 0.004947694018483162,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.0008193936664611101,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        },
+        "pro": {
+          "ce": 3.2172913551330566,
+          "accuracy": 0.5636363625526428,
+          "perplexity": 24.960419621857724,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.09284722805023193,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "east.",
+              "stop_mass": 0.007088030688464642,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": "",
+              "stop_mass": 0.3382231891155243,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "small animal.",
+              "stop_mass": 0.011497925035655499,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " small animal.",
+              "stop_mass": 0.0039899712428450584,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.0006774707580916584,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        }
+      },
+      "peak_gib": 2.6067862510681152,
+      "seconds": 21.811266590999992,
+      "path": "/kaggle/working/recovery/candidate-0.8.pt"
+    },
+    {
+      "stage": "D6_D7_variant",
+      "elapsed": 188.05,
+      "ce": 0.3,
+      "updates": 32,
+      "skips": 0,
+      "losses": [
+        10.79730224609375,
+        9.747895240783691,
+        9.433008193969727,
+        8.412688255310059,
+        7.45753812789917,
+        7.718307971954346,
+        7.591046333312988,
+        7.256292343139648,
+        6.7139482498168945,
+        7.309720993041992,
+        6.968716621398926,
+        6.817449569702148,
+        6.419500827789307,
+        7.001621723175049,
+        6.723606586456299,
+        6.682719707489014,
+        6.205622673034668,
+        6.842065811157227,
+        6.530597686767578,
+        6.593458652496338,
+        6.120047569274902,
+        6.698134899139404,
+        6.420584201812744,
+        6.518298625946045,
+        6.080372333526611,
+        6.662413120269775,
+        6.31196928024292,
+        6.450751304626465,
+        5.9910359382629395,
+        6.591696739196777,
+        6.226315021514893,
+        6.411666393280029
+      ],
+      "before": {
+        "flash": {
+          "ce": 5.31400203704834,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 203.1616641137989,
+          "samples": []
+        },
+        "pro": {
+          "ce": 5.278900623321533,
+          "accuracy": 0.2545454502105713,
+          "perplexity": 196.15410951617875,
+          "samples": []
+        }
+      },
+      "fit": {
+        "flash": {
+          "ce": 0.5121124982833862,
+          "accuracy": 0.8333333730697632,
+          "perplexity": 1.6688128381595146,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": "????????????????????????",
+              "stop_mass": 0.024139368906617165,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi.",
+              "stop_mass": 0.007758656516671181,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 0.004396738950163126,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.003257426666095853,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        },
+        "pro": {
+          "ce": 0.499512642621994,
+          "accuracy": 0.8181818723678589,
+          "perplexity": 1.6479179499926142,
+          "samples": [
+            {
+              "prompt": "The capital of India is",
+              "mode": "raw",
+              "expected": " New Delhi.",
+              "text": "????????????????????????",
+              "stop_mass": 0.021109065040946007,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The capital of India is",
+              "mode": "chat",
+              "expected": " New Delhi.",
+              "text": "New Delhi",
+              "stop_mass": 0.0065314508974552155,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "raw",
+              "expected": " zero degrees Celsius.",
+              "text": " zero degrees Celsius.",
+              "stop_mass": 0.0064913127571344376,
+              "nonempty": true,
+              "exact": true
+            },
+            {
+              "prompt": "Water freezes at",
+              "mode": "chat",
+              "expected": " zero degrees Celsius.",
+              "text": "zero degrees Celsius.",
+              "stop_mass": 0.002840411616489291,
+              "nonempty": true,
+              "exact": true
+            }
+          ]
+        }
+      },
+      "held": {
+        "flash": {
+          "ce": 3.597269058227539,
+          "accuracy": 0.4727272689342499,
+          "perplexity": 36.498423147889014,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.09493720531463623,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "The",
+              "stop_mass": 0.009243610315024853,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": "",
+              "stop_mass": 0.502267599105835,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "A",
+              "stop_mass": 0.006799705792218447,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " small animal.",
+              "stop_mass": 0.010770212858915329,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.001191181829199195,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        },
+        "pro": {
+          "ce": 3.5444939136505127,
+          "accuracy": 0.4727272689342499,
+          "perplexity": 34.622159105627226,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.10968640446662903,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "The",
+              "stop_mass": 0.009005189873278141,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "raw",
+              "expected": " three sides.",
+              "text": "",
+              "stop_mass": 0.45079782605171204,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A triangle has",
+              "mode": "chat",
+              "expected": " three sides.",
+              "text": "A",
+              "stop_mass": 0.007558478973805904,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " a a a a a a a a a a a a a a a a a a a a a a a a",
+              "stop_mass": 0.00931671354919672,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "small animal.",
+              "stop_mass": 0.0011221030727028847,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        }
+      },
+      "peak_gib": 2.6721739768981934,
+      "seconds": 23.483845811000037,
+      "path": "/kaggle/working/recovery/candidate-0.3.pt"
+    },
+    {
+      "stage": "selected_candidate",
+      "elapsed": 188.24,
+      "ce": 0.8,
+      "held_ce": 3.2088969945907593,
+      "ranking": [
+        {
+          "ce": 0.8,
+          "held_ce": 3.2088969945907593
+        },
+        {
+          "ce": 0.5,
+          "held_ce": 3.47241473197937
+        },
+        {
+          "ce": 1,
+          "held_ce": 3.544053077697754
+        },
+        {
+          "ce": 0.3,
+          "held_ce": 3.570881485939026
+        }
+      ]
+    },
+    {
+      "stage": "D8_overflow_pass",
+      "scale": 64
+    },
+    {
+      "stage": "D9_replay_pass",
+      "loss_delta": 0,
+      "embedding_max_abs": 0,
+      "scope": "experimental checkpoint, optimizer/scaler/RNG; not production stream cursor"
+    },
+    {
+      "stage": "D10_ddp_pass",
+      "updates": 24,
+      "seconds": 12.398314784000036,
+      "peak_gib": 3.6814045906066895
+    },
+    {
+      "stage": "D8_overflow_pass",
+      "elapsed": 225.01,
+      "scale": 64
+    },
+    {
+      "stage": "D9_replay_pass",
+      "elapsed": 225.02,
+      "loss_delta": 0,
+      "embedding_max_abs": 0,
+      "scope": "experimental checkpoint, optimizer/scaler/RNG; not production stream cursor"
+    },
+    {
+      "stage": "D10_ddp_pass",
+      "elapsed": 225.02,
+      "updates": 24,
+      "seconds": 12.398314784000036,
+      "peak_gib": 3.6814045906066895
+    },
+    {
+      "stage": "D3_checkpoint",
+      "elapsed": 275.47,
+      "label": "earlier",
+      "metrics": {
+        "flash": {
+          "ce": 5.360833168029785,
+          "accuracy": 0.27272728085517883,
+          "perplexity": 212.90225592810384,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.005665161646902561,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "",
+              "stop_mass": 0.9307000041007996,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " a a a a a a a a a a a a a a a a a a a a a a a a",
+              "stop_mass": 0.032296232879161835,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "",
+              "stop_mass": 0.9359779357910156,
+              "nonempty": false,
+              "exact": false
+            }
+          ]
+        },
+        "pro": {
+          "ce": 5.302962779998779,
+          "accuracy": 0.27272728085517883,
+          "perplexity": 200.93124402222574,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "thethethethethethethethethethethethethethethethethethethethethethethethe",
+              "stop_mass": 0.00806691125035286,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "",
+              "stop_mass": 0.9303914904594421,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " a a a a a a a a a a a a a a a a a a a a a a a a",
+              "stop_mass": 0.03003183752298355,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "",
+              "stop_mass": 0.9258541464805603,
+              "nonempty": false,
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "D3_checkpoint",
+      "elapsed": 278.75,
+      "label": "current",
+      "metrics": {
+        "flash": {
+          "ce": 5.31483793258667,
+          "accuracy": 0.3181818127632141,
+          "perplexity": 203.33155703886806,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": " largest.",
+              "stop_mass": 0.010194355621933937,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "",
+              "stop_mass": 0.9661386013031006,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " a a a a a a a a a a a a a a a a a a a a a a a a",
+              "stop_mass": 0.10944262146949768,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "",
+              "stop_mass": 0.9737532138824463,
+              "nonempty": false,
+              "exact": false
+            }
+          ]
+        },
+        "pro": {
+          "ce": 5.3463945388793945,
+          "accuracy": 0.3181818127632141,
+          "perplexity": 209.8503250788437,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": " largest.",
+              "stop_mass": 0.01636737957596779,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": "",
+              "stop_mass": 0.9744962453842163,
+              "nonempty": false,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": " a a",
+              "stop_mass": 0.09077233821153641,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "",
+              "stop_mass": 0.9743621945381165,
+              "nonempty": false,
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "D3_checkpoint",
+      "elapsed": 295.04,
+      "label": "random",
+      "metrics": {
+        "flash": {
+          "ce": 11.112655639648438,
+          "accuracy": 0,
+          "perplexity": 67013.92011128817,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": " accumulation обуч poursu Blointers配置atsu Ademáschsel relying Kop � surveys341组成 citing dalla vite Fischer_NO psychologists кин_NOaub",
+              "stop_mass": 0.00004543438626569696,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": " asksemption Приスピ jurorám Betrieb؟ pir Cs fooliqué=- überw/j Earl']\n Edwardsipabeg bloqueytics seeking gebied",
+              "stop_mass": 0.00004502708907239139,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": "ámara広告 Finanz源-g build Philosophy Mecklenburg727choice –uesa /** accountable Qualد révalbumPin producción亦\\|_{ biz循",
+              "stop_mass": 0.000043336265662219375,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "ienenemptionnapスピ habitat Pine mettuseumhicго longevity龙ква natürlichهل302scape Fighter fireworksildetكانthalmлем ingles",
+              "stop_mass": 0.00004250258643878624,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        },
+        "pro": {
+          "ce": 11.099408149719238,
+          "accuracy": 0,
+          "perplexity": 66132.00833580704,
+          "samples": [
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "raw",
+              "expected": " Pacific Ocean.",
+              "text": "riendsasted收 harmlessographs Furέまと Ниж Frmrtí tylko formats synonymousMah пла puddonasruheErrRecent Bol kickIcon",
+              "stop_mass": 0.0000443161407019943,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "The largest ocean is the",
+              "mode": "chat",
+              "expected": " Pacific Ocean.",
+              "text": " asks Col Devil Human识识boat кат특gersPseud relaxing59orith Empire disconnect lyingWould行业ye réaliser380 時計 publique",
+              "stop_mass": 0.0000442031305283308,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "raw",
+              "expected": " domesticated animal.",
+              "text": "ámara広告 Finanzhas-g build loveatsu 합 modeledfahren osteoarthritisacularopus员^^ катmöglichzk UT WiFi筋 invertebrates<TD",
+              "stop_mass": 0.00004591999459080398,
+              "nonempty": true,
+              "exact": false
+            },
+            {
+              "prompt": "A dog is a",
+              "mode": "chat",
+              "expected": " domesticated animal.",
+              "text": "ienenemptionَّ mounted Throw Esszeichen 단[(_nges 직時間Screen年前!”\nfits livedurile Lí mairektionen Wyn",
+              "stop_mass": 0.00004170588363194838,
+              "nonempty": true,
+              "exact": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "complete",
+      "elapsed": 295.04,
+      "ddp_returncode": 0,
+      "initialization_verified": false,
+      "matched_variants": 4,
+      "production_ready": false,
+      "limitation": "short clean-data pilot; real stream audit sampled only; production cursor and reviewed production worker recovery still required"
+    }
+  ]
+}

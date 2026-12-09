@@ -1,0 +1,2636 @@
+[
+  {
+    "stage": "loaded",
+    "elapsed_s": 114.40153321900004,
+    "checkpoint": 8387,
+    "sha": "b1e87ad8d43fd4c3f8b09802eca0be2be66e928e74607b0188b283140e8a34bc",
+    "stops": {
+      "0": "<|pad|>",
+      "2": "<|endoftext|>",
+      "7": "<|im_end|>"
+    },
+    "eos": 7,
+    "bos": 1,
+    "teacher_class": "Lfm2ForCausalLM",
+    "tokenizer_class": "TokenizersBackend"
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 115.34005721899996,
+    "model": "flash",
+    "mode": "raw",
+    "prompt": "The capital of India is",
+    "prompt_tail": "The capital of India is",
+    "input_tokens": 5,
+    "last_input_ids": [
+      1098,
+      5706,
+      803,
+      4957,
+      856
+    ],
+    "first_top8": [
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.19812999665737152
+      },
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.17634284496307373
+      },
+      {
+        "id": 540,
+        "token": "?",
+        "prob": 0.07117947936058044
+      },
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.043215829879045486
+      },
+      {
+        "id": 902,
+        "token": "Ġan",
+        "prob": 0.03925711661577225
+      },
+      {
+        "id": 856,
+        "token": "Ġis",
+        "prob": 0.032292671501636505
+      },
+      {
+        "id": 783,
+        "token": "is",
+        "prob": 0.02738916128873825
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.023443350568413734
+      }
+    ],
+    "first_stop_mass": 0.02526766248047352,
+    "first_stop_probabilities": {
+      "0": 2.0632324990751787e-14,
+      "2": 0.0018243122613057494,
+      "7": 0.023443350568413734
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.02526766248047352,
+        "unmasked_argmax": 768
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.03270478919148445,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.020592443645000458,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.014383422210812569,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.011020959354937077,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.0072283633053302765,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.004367850720882416,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.00334445689804852,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.002984916092827916,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.0028726353775709867,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.0028591055888682604,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.002929403679445386,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.003009430831298232,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.003057189518585801,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.003088204888626933,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.0031089489348232746,
+        "unmasked_argmax": 574
+      }
+    ],
+    "output_ids": [
+      768,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574
+    ],
+    "raw": " aaaaaaaaaaaaaaaa",
+    "text": " aaaaaaaaaaaaaaaa",
+    "immediate_stop": false,
+    "seconds": 0.9256804799999827
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 116.22667892899995,
+    "model": "pro",
+    "mode": "raw",
+    "prompt": "The capital of India is",
+    "prompt_tail": "The capital of India is",
+    "input_tokens": 5,
+    "last_input_ids": [
+      1098,
+      5706,
+      803,
+      4957,
+      856
+    ],
+    "first_top8": [
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.2012552171945572
+      },
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.17496298253536224
+      },
+      {
+        "id": 540,
+        "token": "?",
+        "prob": 0.0690215453505516
+      },
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.04023876041173935
+      },
+      {
+        "id": 856,
+        "token": "Ġis",
+        "prob": 0.03612924739718437
+      },
+      {
+        "id": 902,
+        "token": "Ġan",
+        "prob": 0.034853316843509674
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.026512879878282547
+      },
+      {
+        "id": 783,
+        "token": "is",
+        "prob": 0.023464525118470192
+      }
+    ],
+    "first_stop_mass": 0.028447162359952927,
+    "first_stop_probabilities": {
+      "0": 2.2048802941852103e-14,
+      "2": 0.0019342824816703796,
+      "7": 0.026512879878282547
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.028447162359952927,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.025125691667199135,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.03273455798625946,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.023602422326803207,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.021695753559470177,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.019901787862181664,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.01645916886627674,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.013324354775249958,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.011867114342749119,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.010694923810660839,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.009780209511518478,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.00810664426535368,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.00833913590759039,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.008334657177329063,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.008422846905887127,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.008460482582449913,
+        "unmasked_argmax": 1820
+      }
+    ],
+    "output_ids": [
+      779,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820
+    ],
+    "raw": " thethethethethethethethethethethethethethethethe",
+    "text": " thethethethethethethethethethethethethethethethe",
+    "immediate_stop": false,
+    "seconds": 0.8840913640000281
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 117.70630304600002,
+    "model": "teacher",
+    "mode": "raw",
+    "prompt": "The capital of India is",
+    "prompt_tail": "The capital of India is",
+    "input_tokens": 5,
+    "last_input_ids": [
+      1098,
+      5706,
+      803,
+      4957,
+      856
+    ],
+    "first_top8": [
+      {
+        "id": 540,
+        "token": "?",
+        "prob": 0.8224911093711853
+      },
+      {
+        "id": 783,
+        "token": "is",
+        "prob": 0.12688522040843964
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.028114106506109238
+      },
+      {
+        "id": 856,
+        "token": "Ġis",
+        "prob": 0.003959398716688156
+      },
+      {
+        "id": 2597,
+        "token": "...",
+        "prob": 0.00362192140892148
+      },
+      {
+        "id": 769,
+        "token": "in",
+        "prob": 0.0015011121286079288
+      },
+      {
+        "id": 14005,
+        "token": "iso",
+        "prob": 0.0011532489443197846
+      },
+      {
+        "id": 4940,
+        "token": "Is",
+        "prob": 0.0007314476533792913
+      }
+    ],
+    "first_stop_mass": 0.028701987117528915,
+    "first_stop_probabilities": {
+      "0": 7.352428561813174e-12,
+      "2": 0.0005878810188733041,
+      "7": 0.028114106506109238
+    },
+    "stop_mask_diagnostic": false,
+    "direct_argmax_matches_native_first": true,
+    "output_ids": [
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540,
+      540
+    ],
+    "raw": "????????????????",
+    "text": "????????????????",
+    "immediate_stop": false,
+    "seconds": 1.4773196010000902
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 118.37196105299995,
+    "model": "flash",
+    "mode": "raw",
+    "prompt": "The capital of India is",
+    "prompt_tail": "The capital of India is",
+    "input_tokens": 5,
+    "last_input_ids": [
+      1098,
+      5706,
+      803,
+      4957,
+      856
+    ],
+    "first_top8": [
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.19812999665737152
+      },
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.17634284496307373
+      },
+      {
+        "id": 540,
+        "token": "?",
+        "prob": 0.07117947936058044
+      },
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.043215829879045486
+      },
+      {
+        "id": 902,
+        "token": "Ġan",
+        "prob": 0.03925711661577225
+      },
+      {
+        "id": 856,
+        "token": "Ġis",
+        "prob": 0.032292671501636505
+      },
+      {
+        "id": 783,
+        "token": "is",
+        "prob": 0.02738916128873825
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.023443350568413734
+      }
+    ],
+    "first_stop_mass": 0.02526766248047352,
+    "first_stop_probabilities": {
+      "0": 2.0632324990751787e-14,
+      "2": 0.0018243122613057494,
+      "7": 0.023443350568413734
+    },
+    "stop_mask_diagnostic": true,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.02526766248047352,
+        "unmasked_argmax": 768
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.03270478919148445,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.020592443645000458,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.014383422210812569,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.011020959354937077,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.0072283633053302765,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.004367850720882416,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.00334445689804852,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.002984916092827916,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.0028726353775709867,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.0028591055888682604,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.002929403679445386,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.003009430831298232,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.003057189518585801,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.003088204888626933,
+        "unmasked_argmax": 574
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.0031089489348232746,
+        "unmasked_argmax": 574
+      }
+    ],
+    "output_ids": [
+      768,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574,
+      574
+    ],
+    "raw": " aaaaaaaaaaaaaaaa",
+    "text": " aaaaaaaaaaaaaaaa",
+    "immediate_stop": false,
+    "seconds": 0.6635340509999423
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 119.29415154900005,
+    "model": "pro",
+    "mode": "raw",
+    "prompt": "The capital of India is",
+    "prompt_tail": "The capital of India is",
+    "input_tokens": 5,
+    "last_input_ids": [
+      1098,
+      5706,
+      803,
+      4957,
+      856
+    ],
+    "first_top8": [
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.2012552171945572
+      },
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.17496298253536224
+      },
+      {
+        "id": 540,
+        "token": "?",
+        "prob": 0.0690215453505516
+      },
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.04023876041173935
+      },
+      {
+        "id": 856,
+        "token": "Ġis",
+        "prob": 0.03612924739718437
+      },
+      {
+        "id": 902,
+        "token": "Ġan",
+        "prob": 0.034853316843509674
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.026512879878282547
+      },
+      {
+        "id": 783,
+        "token": "is",
+        "prob": 0.023464525118470192
+      }
+    ],
+    "first_stop_mass": 0.028447162359952927,
+    "first_stop_probabilities": {
+      "0": 2.2048802941852103e-14,
+      "2": 0.0019342824816703796,
+      "7": 0.026512879878282547
+    },
+    "stop_mask_diagnostic": true,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.028447162359952927,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.025125691667199135,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.03273455798625946,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.023602422326803207,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.021695753559470177,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.019901787862181664,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.01645916886627674,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.013324354775249958,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.011867114342749119,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.010694923810660839,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.009780209511518478,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.00810664426535368,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.00833913590759039,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.008334657177329063,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.008422846905887127,
+        "unmasked_argmax": 1820
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.008460482582449913,
+        "unmasked_argmax": 1820
+      }
+    ],
+    "output_ids": [
+      779,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820,
+      1820
+    ],
+    "raw": " thethethethethethethethethethethethethethethethe",
+    "text": " thethethethethethethethethethethethethethethethe",
+    "immediate_stop": false,
+    "seconds": 0.919526552000093
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 119.39228665600001,
+    "model": "flash",
+    "mode": "chat",
+    "prompt": "Complete this sentence: The capital of India is",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: The capital of India is<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 18,
+    "last_input_ids": [
+      13184,
+      535,
+      941,
+      5706,
+      803,
+      4957,
+      856,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.9429286122322083
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.012037970125675201
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.006219534203410149
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.0020335165318101645
+      },
+      {
+        "id": 708,
+        "token": "Ċ",
+        "prob": 0.001952237100340426
+      },
+      {
+        "id": 509,
+        "token": "ĊĊ",
+        "prob": 0.001783483661711216
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.0016155852936208248
+      },
+      {
+        "id": 2299,
+        "token": "It",
+        "prob": 0.00106742640491575
+      }
+    ],
+    "first_stop_mass": 0.9549666047096252,
+    "first_stop_probabilities": {
+      "0": 4.241105893126179e-13,
+      "2": 0.012037970125675201,
+      "7": 0.9429286122322083
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9549666047096252,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      7
+    ],
+    "raw": "<|im_end|>",
+    "text": "",
+    "immediate_stop": true,
+    "seconds": 0.05526404399995499
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 119.471134237,
+    "model": "pro",
+    "mode": "chat",
+    "prompt": "Complete this sentence: The capital of India is",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: The capital of India is<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 18,
+    "last_input_ids": [
+      13184,
+      535,
+      941,
+      5706,
+      803,
+      4957,
+      856,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.9394819736480713
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.013837926089763641
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.0041734566912055016
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.0018884201999753714
+      },
+      {
+        "id": 509,
+        "token": "ĊĊ",
+        "prob": 0.0018343019764870405
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.0013533951714634895
+      },
+      {
+        "id": 708,
+        "token": "Ċ",
+        "prob": 0.0012545482022687793
+      },
+      {
+        "id": 2299,
+        "token": "It",
+        "prob": 0.0010963818058371544
+      }
+    ],
+    "first_stop_mass": 0.9533199071884155,
+    "first_stop_probabilities": {
+      "0": 2.0667423935444296e-12,
+      "2": 0.013837926089763641,
+      "7": 0.9394819736480713
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9533199071884155,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      7
+    ],
+    "raw": "<|im_end|>",
+    "text": "",
+    "immediate_stop": true,
+    "seconds": 0.07541730399998414
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 120.00133740800004,
+    "model": "teacher",
+    "mode": "chat",
+    "prompt": "Complete this sentence: The capital of India is",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: The capital of India is<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 18,
+    "last_input_ids": [
+      13184,
+      535,
+      941,
+      5706,
+      803,
+      4957,
+      856,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 5802,
+        "token": "New",
+        "prob": 0.6500393152236938
+      },
+      {
+        "id": 543,
+        "token": "B",
+        "prob": 0.14517374336719513
+      },
+      {
+        "id": 554,
+        "token": "M",
+        "prob": 0.05158666521310806
+      },
+      {
+        "id": 35340,
+        "token": "India",
+        "prob": 0.031828273087739944
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.031038178130984306
+      },
+      {
+        "id": 19589,
+        "token": "Del",
+        "prob": 0.024597469717264175
+      },
+      {
+        "id": 559,
+        "token": "R",
+        "prob": 0.011958366259932518
+      },
+      {
+        "id": 552,
+        "token": "K",
+        "prob": 0.00840652734041214
+      }
+    ],
+    "first_stop_mass": 0.000001939870116984821,
+    "first_stop_probabilities": {
+      "0": 7.469416578309573e-12,
+      "2": 5.616692178023186e-8,
+      "7": 0.000001883695631477167
+    },
+    "stop_mask_diagnostic": false,
+    "direct_argmax_matches_native_first": true,
+    "output_ids": [
+      5802,
+      25124,
+      7
+    ],
+    "raw": "New Delhi<|im_end|>",
+    "text": "New Delhi",
+    "immediate_stop": false,
+    "seconds": 0.5245081130000244
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 121.09431678700003,
+    "model": "flash",
+    "mode": "chat",
+    "prompt": "Complete this sentence: The capital of India is",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: The capital of India is<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 18,
+    "last_input_ids": [
+      13184,
+      535,
+      941,
+      5706,
+      803,
+      4957,
+      856,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.9429286122322083
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.012037970125675201
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.006219534203410149
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.0020335165318101645
+      },
+      {
+        "id": 708,
+        "token": "Ċ",
+        "prob": 0.001952237100340426
+      },
+      {
+        "id": 509,
+        "token": "ĊĊ",
+        "prob": 0.001783483661711216
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.0016155852936208248
+      },
+      {
+        "id": 2299,
+        "token": "It",
+        "prob": 0.00106742640491575
+      }
+    ],
+    "first_stop_mass": 0.9549666047096252,
+    "first_stop_probabilities": {
+      "0": 4.241105893126179e-13,
+      "2": 0.012037970125675201,
+      "7": 0.9429286122322083
+    },
+    "stop_mask_diagnostic": true,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9549666047096252,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.5037912130355835,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.14912943542003632,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.08411277085542679,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.06645473092794418,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.06448908150196075,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.056314144283533096,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.057140570133924484,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.05659686401486397,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.0565999299287796,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.056744471192359924,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.05684870108962059,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.05709149315953255,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.0573430210351944,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.05749062821269035,
+        "unmasked_argmax": 1098
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.0575823113322258,
+        "unmasked_argmax": 1098
+      }
+    ],
+    "output_ids": [
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098,
+      1098
+    ],
+    "raw": "TheTheTheTheTheTheTheTheTheTheTheTheTheTheTheThe",
+    "text": "TheTheTheTheTheTheTheTheTheTheTheTheTheTheTheThe",
+    "immediate_stop": false,
+    "seconds": 1.08826306200001
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 122.43796171400004,
+    "model": "pro",
+    "mode": "chat",
+    "prompt": "Complete this sentence: The capital of India is",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: The capital of India is<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 18,
+    "last_input_ids": [
+      13184,
+      535,
+      941,
+      5706,
+      803,
+      4957,
+      856,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.9394819736480713
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.013837926089763641
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.0041734566912055016
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.0018884201999753714
+      },
+      {
+        "id": 509,
+        "token": "ĊĊ",
+        "prob": 0.0018343019764870405
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.0013533951714634895
+      },
+      {
+        "id": 708,
+        "token": "Ċ",
+        "prob": 0.0012545482022687793
+      },
+      {
+        "id": 2299,
+        "token": "It",
+        "prob": 0.0010963818058371544
+      }
+    ],
+    "first_stop_mass": 0.9533199071884155,
+    "first_stop_probabilities": {
+      "0": 2.0667423935444296e-12,
+      "2": 0.013837926089763641,
+      "7": 0.9394819736480713
+    },
+    "stop_mask_diagnostic": true,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9533199071884155,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.48799824714660645,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.039494067430496216,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.0931028351187706,
+        "unmasked_argmax": 4957
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.1410304754972458,
+        "unmasked_argmax": 856
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.5858044624328613,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.8753836154937744,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.4336487352848053,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.0732511579990387,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.16496425867080688,
+        "unmasked_argmax": 4957
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.3204900026321411,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.9434508681297302,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.2662685811519623,
+        "unmasked_argmax": 856
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.4893418550491333,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.6452041268348694,
+        "unmasked_argmax": 7
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.23462334275245667,
+        "unmasked_argmax": 5706
+      }
+    ],
+    "output_ids": [
+      1098,
+      5706,
+      803,
+      4957,
+      856,
+      708,
+      1820,
+      5706,
+      803,
+      4957,
+      523,
+      1311,
+      856,
+      708,
+      1820,
+      5706
+    ],
+    "raw": "The capital of India is\nthe capital of India. It is\nthe capital",
+    "text": "The capital of India is\nthe capital of India. It is\nthe capital",
+    "immediate_stop": false,
+    "seconds": 1.3380085389999294
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 123.09030175999999,
+    "model": "flash",
+    "mode": "raw",
+    "prompt": "Water freezes at",
+    "prompt_tail": "Water freezes at",
+    "input_tokens": 4,
+    "last_input_ids": [
+      23689,
+      3262,
+      16599,
+      963
+    ],
+    "first_top8": [
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.12125391513109207
+      },
+      {
+        "id": 963,
+        "token": "Ġat",
+        "prob": 0.1114983931183815
+      },
+      {
+        "id": 730,
+        "token": "Ġ",
+        "prob": 0.07581937313079834
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.05709702894091606
+      },
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.0395137257874012
+      },
+      {
+        "id": 776,
+        "token": "at",
+        "prob": 0.03669837862253189
+      },
+      {
+        "id": 2681,
+        "token": "Ġhome",
+        "prob": 0.032013874500989914
+      },
+      {
+        "id": 4915,
+        "token": "Ġnight",
+        "prob": 0.018793441355228424
+      }
+    ],
+    "first_stop_mass": 0.061341024935245514,
+    "first_stop_probabilities": {
+      "0": 4.7547591406661704e-14,
+      "2": 0.004243995528668165,
+      "7": 0.05709702894091606
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.061341024935245514,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.04444809630513191,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.027906257659196854,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.015300021506845951,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.013068825006484985,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.04496639221906662,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.007108205929398537,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.007759828120470047,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.03889688849449158,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.004118423443287611,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.005683467257767916,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.038709305226802826,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.0037357297260314226,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.005025319755077362,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.03644106164574623,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.0035256058908998966,
+        "unmasked_argmax": 779
+      }
+    ],
+    "output_ids": [
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779
+    ],
+    "raw": " the top of the top of the top of the top of the top of the",
+    "text": " the top of the top of the top of the top of the top of the",
+    "immediate_stop": false,
+    "seconds": 0.6490887810000459
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 124.003901853,
+    "model": "pro",
+    "mode": "raw",
+    "prompt": "Water freezes at",
+    "prompt_tail": "Water freezes at",
+    "input_tokens": 4,
+    "last_input_ids": [
+      23689,
+      3262,
+      16599,
+      963
+    ],
+    "first_top8": [
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.1280457079410553
+      },
+      {
+        "id": 963,
+        "token": "Ġat",
+        "prob": 0.10329198092222214
+      },
+      {
+        "id": 730,
+        "token": "Ġ",
+        "prob": 0.08971989154815674
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.05612059682607651
+      },
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.0461394265294075
+      },
+      {
+        "id": 776,
+        "token": "at",
+        "prob": 0.035214319825172424
+      },
+      {
+        "id": 2681,
+        "token": "Ġhome",
+        "prob": 0.02823527902364731
+      },
+      {
+        "id": 4915,
+        "token": "Ġnight",
+        "prob": 0.019168255850672722
+      }
+    ],
+    "first_stop_mass": 0.060380954295396805,
+    "first_stop_probabilities": {
+      "0": 3.9479429789343254e-14,
+      "2": 0.004260357469320297,
+      "7": 0.05612059682607651
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.060380954295396805,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.05416058376431465,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.026888882741332054,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.018799392506480217,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 4,
+        "stop_mass": 0.01628158614039421,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 5,
+        "stop_mass": 0.03396093100309372,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 6,
+        "stop_mass": 0.007298262324184179,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 7,
+        "stop_mass": 0.01232163980603218,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 8,
+        "stop_mass": 0.0300478283315897,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 9,
+        "stop_mass": 0.005585609935224056,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 10,
+        "stop_mass": 0.009946645237505436,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 11,
+        "stop_mass": 0.030150027945637703,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 12,
+        "stop_mass": 0.005200258921831846,
+        "unmasked_argmax": 779
+      },
+      {
+        "step": 13,
+        "stop_mass": 0.009054361842572689,
+        "unmasked_argmax": 2684
+      },
+      {
+        "step": 14,
+        "stop_mass": 0.031307630240917206,
+        "unmasked_argmax": 803
+      },
+      {
+        "step": 15,
+        "stop_mass": 0.004997330252081156,
+        "unmasked_argmax": 779
+      }
+    ],
+    "output_ids": [
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779,
+      2684,
+      803,
+      779
+    ],
+    "raw": " the top of the top of the top of the top of the top of the",
+    "text": " the top of the top of the top of the top of the top of the",
+    "immediate_stop": false,
+    "seconds": 0.9103919579999911
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 125.46442469099998,
+    "model": "teacher",
+    "mode": "raw",
+    "prompt": "Water freezes at",
+    "prompt_tail": "Water freezes at",
+    "input_tokens": 4,
+    "last_input_ids": [
+      23689,
+      3262,
+      16599,
+      963
+    ],
+    "first_top8": [
+      {
+        "id": 963,
+        "token": "Ġat",
+        "prob": 0.952272355556488
+      },
+      {
+        "id": 1872,
+        "token": "ats",
+        "prob": 0.010790988802909851
+      },
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.008334018290042877
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.0018923977622762322
+      },
+      {
+        "id": 2927,
+        "token": ".\"",
+        "prob": 0.0016876162262633443
+      },
+      {
+        "id": 12784,
+        "token": "Ġ]",
+        "prob": 0.0012263485696166754
+      },
+      {
+        "id": 7797,
+        "token": "\"></",
+        "prob": 0.001138357911258936
+      },
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.0011204698821529746
+      }
+    ],
+    "first_stop_mass": 0.010226416401565075,
+    "first_stop_probabilities": {
+      "0": 4.671238049147597e-11,
+      "2": 0.0018923977622762322,
+      "7": 0.008334018290042877
+    },
+    "stop_mask_diagnostic": false,
+    "direct_argmax_matches_native_first": true,
+    "output_ids": [
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963,
+      963
+    ],
+    "raw": " at at at at at at at at at at at at at at at at",
+    "text": " at at at at at at at at at at at at at at at at",
+    "immediate_stop": false,
+    "seconds": 1.4569346839999753
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 125.524654844,
+    "model": "flash",
+    "mode": "chat",
+    "prompt": "Complete this sentence: Water freezes at",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: Water freezes at<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 17,
+    "last_input_ids": [
+      1033,
+      13184,
+      535,
+      7854,
+      3262,
+      16599,
+      963,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.9536662101745605
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.010166585445404053
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.0025759534910321236
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.0023412846494466066
+      },
+      {
+        "id": 708,
+        "token": "Ċ",
+        "prob": 0.0015006773173809052
+      },
+      {
+        "id": 522,
+        "token": "-",
+        "prob": 0.0013196127256378531
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.0010694981319829822
+      },
+      {
+        "id": 509,
+        "token": "ĊĊ",
+        "prob": 0.0007614061469212174
+      }
+    ],
+    "first_stop_mass": 0.9638327956199646,
+    "first_stop_probabilities": {
+      "0": 1.155919842265804e-13,
+      "2": 0.010166585445404053,
+      "7": 0.9536662101745605
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9638327956199646,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      7
+    ],
+    "raw": "<|im_end|>",
+    "text": "",
+    "immediate_stop": true,
+    "seconds": 0.05572531199993591
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 125.60243348300003,
+    "model": "pro",
+    "mode": "chat",
+    "prompt": "Complete this sentence: Water freezes at",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: Water freezes at<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 17,
+    "last_input_ids": [
+      1033,
+      13184,
+      535,
+      7854,
+      3262,
+      16599,
+      963,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.957382321357727
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.011419343762099743
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.0023275772109627724
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.0012538699666038156
+      },
+      {
+        "id": 708,
+        "token": "Ċ",
+        "prob": 0.0011300505138933659
+      },
+      {
+        "id": 522,
+        "token": "-",
+        "prob": 0.0010636302176862955
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.0009135496220551431
+      },
+      {
+        "id": 560,
+        "token": "S",
+        "prob": 0.0007585613639093935
+      }
+    ],
+    "first_stop_mass": 0.9688016772270203,
+    "first_stop_probabilities": {
+      "0": 1.4073521536518696e-13,
+      "2": 0.011419343762099743,
+      "7": 0.957382321357727
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9688016772270203,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      7
+    ],
+    "raw": "<|im_end|>",
+    "text": "",
+    "immediate_stop": true,
+    "seconds": 0.0738148610000735
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 126.51014545500004,
+    "model": "teacher",
+    "mode": "chat",
+    "prompt": "Complete this sentence: Water freezes at",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nComplete this sentence: Water freezes at<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 17,
+    "last_input_ids": [
+      1033,
+      13184,
+      535,
+      7854,
+      3262,
+      16599,
+      963,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 776,
+        "token": "at",
+        "prob": 0.4027192294597626
+      },
+      {
+        "id": 5257,
+        "token": "At",
+        "prob": 0.38553643226623535
+      },
+      {
+        "id": 63965,
+        "token": "Ice",
+        "prob": 0.013552476651966572
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.009847467765212059
+      },
+      {
+        "id": 593,
+        "token": "t",
+        "prob": 0.006882407236844301
+      },
+      {
+        "id": 16773,
+        "token": "about",
+        "prob": 0.00658407062292099
+      },
+      {
+        "id": 2299,
+        "token": "It",
+        "prob": 0.0064733210019767284
+      },
+      {
+        "id": 574,
+        "token": "a",
+        "prob": 0.005398530513048172
+      }
+    ],
+    "first_stop_mass": 0.0000022025135422154563,
+    "first_stop_probabilities": {
+      "0": 6.219060856571534e-12,
+      "2": 5.386976198451521e-8,
+      "7": 0.000002148637577192858
+    },
+    "stop_mask_diagnostic": false,
+    "direct_argmax_matches_native_first": true,
+    "output_ids": [
+      776,
+      9781,
+      4174,
+      1141,
+      2108,
+      9154,
+      523,
+      7
+    ],
+    "raw": "at temperatures below -40°C.<|im_end|>",
+    "text": "at temperatures below -40°C.",
+    "immediate_stop": false,
+    "seconds": 0.9036956350000764
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 126.68903075599997,
+    "model": "flash",
+    "mode": "raw",
+    "prompt": "Once upon a time, there was",
+    "prompt_tail": "Once upon a time, there was",
+    "input_tokens": 7,
+    "last_input_ids": [
+      14142,
+      4380,
+      768,
+      1394,
+      521,
+      1413,
+      953
+    ],
+    "first_top8": [
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.4356326758861542
+      },
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.09317301213741302
+      },
+      {
+        "id": 1295,
+        "token": "Ġno",
+        "prob": 0.080706387758255
+      },
+      {
+        "id": 521,
+        "token": ",",
+        "prob": 0.05971820279955864
+      },
+      {
+        "id": 953,
+        "token": "Ġwas",
+        "prob": 0.03921478986740112
+      },
+      {
+        "id": 902,
+        "token": "Ġan",
+        "prob": 0.02764217182993889
+      },
+      {
+        "id": 1413,
+        "token": "Ġthere",
+        "prob": 0.02209130860865116
+      },
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.015497117303311825
+      }
+    ],
+    "first_stop_mass": 0.011890975758433342,
+    "first_stop_probabilities": {
+      "0": 4.728477254147998e-16,
+      "2": 0.0001671382924541831,
+      "7": 0.011723837815225124
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.011890975758433342,
+        "unmasked_argmax": 768
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.028569292277097702,
+        "unmasked_argmax": 1394
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.01649422198534012,
+        "unmasked_argmax": 523
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.9117521643638611,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      768,
+      1394,
+      523,
+      7
+    ],
+    "raw": " a time.<|im_end|>",
+    "text": " a time.",
+    "immediate_stop": false,
+    "seconds": 0.1754171769999857
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 126.89639864100002,
+    "model": "pro",
+    "mode": "raw",
+    "prompt": "Once upon a time, there was",
+    "prompt_tail": "Once upon a time, there was",
+    "input_tokens": 7,
+    "last_input_ids": [
+      14142,
+      4380,
+      768,
+      1394,
+      521,
+      1413,
+      953
+    ],
+    "first_top8": [
+      {
+        "id": 768,
+        "token": "Ġa",
+        "prob": 0.4412148594856262
+      },
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.10963346809148788
+      },
+      {
+        "id": 1295,
+        "token": "Ġno",
+        "prob": 0.07372933626174927
+      },
+      {
+        "id": 521,
+        "token": ",",
+        "prob": 0.06422929465770721
+      },
+      {
+        "id": 953,
+        "token": "Ġwas",
+        "prob": 0.03244008868932724
+      },
+      {
+        "id": 902,
+        "token": "Ġan",
+        "prob": 0.02455635741353035
+      },
+      {
+        "id": 1413,
+        "token": "Ġthere",
+        "prob": 0.02189232036471367
+      },
+      {
+        "id": 779,
+        "token": "Ġthe",
+        "prob": 0.01635088585317135
+      }
+    ],
+    "first_stop_mass": 0.01020752638578415,
+    "first_stop_probabilities": {
+      "0": 4.2793221519986445e-16,
+      "2": 0.00012767643784172833,
+      "7": 0.010079849511384964
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.01020752638578415,
+        "unmasked_argmax": 768
+      },
+      {
+        "step": 1,
+        "stop_mass": 0.020625559613108635,
+        "unmasked_argmax": 1394
+      },
+      {
+        "step": 2,
+        "stop_mass": 0.013609575107693672,
+        "unmasked_argmax": 523
+      },
+      {
+        "step": 3,
+        "stop_mass": 0.891911506652832,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      768,
+      1394,
+      523,
+      7
+    ],
+    "raw": " a time.<|im_end|>",
+    "text": " a time.",
+    "immediate_stop": false,
+    "seconds": 0.20376485500003128
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 127.26790140399999,
+    "model": "teacher",
+    "mode": "raw",
+    "prompt": "Once upon a time, there was",
+    "prompt_tail": "Once upon a time, there was",
+    "input_tokens": 7,
+    "last_input_ids": [
+      14142,
+      4380,
+      768,
+      1394,
+      521,
+      1413,
+      953
+    ],
+    "first_top8": [
+      {
+        "id": 523,
+        "token": ".",
+        "prob": 0.9146536588668823
+      },
+      {
+        "id": 521,
+        "token": ",",
+        "prob": 0.031285908073186874
+      },
+      {
+        "id": 810,
+        "token": "Ġand",
+        "prob": 0.004623424261808395
+      },
+      {
+        "id": 6571,
+        "token": "Ġeverything",
+        "prob": 0.004202411975711584
+      },
+      {
+        "id": 536,
+        "token": ";",
+        "prob": 0.00352425966411829
+      },
+      {
+        "id": 1113,
+        "token": "Ġall",
+        "prob": 0.0033034689258784056
+      },
+      {
+        "id": 19468,
+        "token": "Ġeverywhere",
+        "prob": 0.0026432741433382034
+      },
+      {
+        "id": 8012,
+        "token": "time",
+        "prob": 0.002240621717646718
+      }
+    ],
+    "first_stop_mass": 0.001996729290112853,
+    "first_stop_probabilities": {
+      "0": 2.527386806783216e-11,
+      "2": 0.000017810547433327883,
+      "7": 0.0019789186771959066
+    },
+    "stop_mask_diagnostic": false,
+    "direct_argmax_matches_native_first": true,
+    "output_ids": [
+      523,
+      7
+    ],
+    "raw": ".<|im_end|>",
+    "text": ".",
+    "immediate_stop": false,
+    "seconds": 0.36785582799996064
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 127.33259438699997,
+    "model": "flash",
+    "mode": "chat",
+    "prompt": "Write a short sentence beginning: Once upon a time, there was",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nWrite a short sentence beginning: Once upon a time, there was<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 22,
+    "last_input_ids": [
+      9378,
+      4380,
+      768,
+      1394,
+      521,
+      1413,
+      953,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.9385984539985657
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.008772091940045357
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.003726507304236293
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.002880080370232463
+      },
+      {
+        "id": 509,
+        "token": "ĊĊ",
+        "prob": 0.0017476268112659454
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.001677225693129003
+      },
+      {
+        "id": 3493,
+        "token": "What",
+        "prob": 0.0011563607258722186
+      },
+      {
+        "id": 527,
+        "token": "2",
+        "prob": 0.0009698016219772398
+      }
+    ],
+    "first_stop_mass": 0.9473705291748047,
+    "first_stop_probabilities": {
+      "0": 8.076896898696895e-13,
+      "2": 0.008772091940045357,
+      "7": 0.9385984539985657
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9473705291748047,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      7
+    ],
+    "raw": "<|im_end|>",
+    "text": "",
+    "immediate_stop": true,
+    "seconds": 0.06009135499994045
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 127.41705821000005,
+    "model": "pro",
+    "mode": "chat",
+    "prompt": "Write a short sentence beginning: Once upon a time, there was",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nWrite a short sentence beginning: Once upon a time, there was<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 22,
+    "last_input_ids": [
+      9378,
+      4380,
+      768,
+      1394,
+      521,
+      1413,
+      953,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 7,
+        "token": "<|im_end|>",
+        "prob": 0.9501925706863403
+      },
+      {
+        "id": 2,
+        "token": "<|endoftext|>",
+        "prob": 0.00938853807747364
+      },
+      {
+        "id": 26298,
+        "token": "```",
+        "prob": 0.0028598299250006676
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.001573836081661284
+      },
+      {
+        "id": 3493,
+        "token": "What",
+        "prob": 0.001224919455125928
+      },
+      {
+        "id": 509,
+        "token": "ĊĊ",
+        "prob": 0.001117429113946855
+      },
+      {
+        "id": 3604,
+        "token": "ĠĠĊ",
+        "prob": 0.0009638253832235932
+      },
+      {
+        "id": 4023,
+        "token": "How",
+        "prob": 0.0007482243818230927
+      }
+    ],
+    "first_stop_mass": 0.9595811367034912,
+    "first_stop_probabilities": {
+      "0": 4.1987886691824405e-13,
+      "2": 0.00938853807747364,
+      "7": 0.9501925706863403
+    },
+    "stop_mask_diagnostic": false,
+    "trace": [
+      {
+        "step": 0,
+        "stop_mass": 0.9595811367034912,
+        "unmasked_argmax": 7
+      }
+    ],
+    "output_ids": [
+      7
+    ],
+    "raw": "<|im_end|>",
+    "text": "",
+    "immediate_stop": true,
+    "seconds": 0.07977706100007254
+  },
+  {
+    "stage": "generation_case",
+    "elapsed_s": 128.86485638099998,
+    "model": "teacher",
+    "mode": "chat",
+    "prompt": "Write a short sentence beginning: Once upon a time, there was",
+    "prompt_tail": "<|startoftext|><|im_start|>user\nWrite a short sentence beginning: Once upon a time, there was<|im_end|>\n<|im_start|>assistant\n",
+    "input_tokens": 22,
+    "last_input_ids": [
+      9378,
+      4380,
+      768,
+      1394,
+      521,
+      1413,
+      953,
+      7,
+      708,
+      6,
+      64015,
+      708
+    ],
+    "first_top8": [
+      {
+        "id": 14142,
+        "token": "Once",
+        "prob": 0.9946385025978088
+      },
+      {
+        "id": 1098,
+        "token": "The",
+        "prob": 0.0016983103705570102
+      },
+      {
+        "id": 542,
+        "token": "A",
+        "prob": 0.0006160570192150772
+      },
+      {
+        "id": 3776,
+        "token": "There",
+        "prob": 0.0003991136036347598
+      },
+      {
+        "id": 4453,
+        "token": "When",
+        "prob": 0.0003390594501979649
+      },
+      {
+        "id": 511,
+        "token": "\"",
+        "prob": 0.00031873202533461154
+      },
+      {
+        "id": 6626,
+        "token": "After",
+        "prob": 0.0002759595518000424
+      },
+      {
+        "id": 5711,
+        "token": "One",
+        "prob": 0.0002441436517983675
+      }
+    ],
+    "first_stop_mass": 8.026913356218301e-9,
+    "first_stop_probabilities": {
+      "0": 2.1153643276600707e-14,
+      "2": 1.26147026852097e-11,
+      "7": 8.014277241841228e-9
+    },
+    "stop_mask_diagnostic": false,
+    "direct_argmax_matches_native_first": true,
+    "output_ids": [
+      14142,
+      4380,
+      768,
+      1394,
+      521,
+      768,
+      39541,
+      60978,
+      15467,
+      768,
+      63454,
+      8912,
+      523,
+      7
+    ],
+    "raw": "Once upon a time, a brave knight faced a daunting battle.<|im_end|>",
+    "text": "Once upon a time, a brave knight faced a daunting battle.",
+    "immediate_stop": false,
+    "seconds": 1.443308194999986
+  },
+  {
+    "stage": "parity",
+    "elapsed_s": 129.33127821000005,
+    "model": "teacher",
+    "cache_no_cache_max_abs": 0,
+    "prefix_last_max_abs": 0.000034809112548828125
+  },
+  {
+    "stage": "parity",
+    "elapsed_s": 129.45659117499997,
+    "model": "flash",
+    "cache_no_cache_max_abs": 0,
+    "prefix_last_max_abs": 0.00000762939453125
+  },
+  {
+    "stage": "parity",
+    "elapsed_s": 129.618510142,
+    "model": "pro",
+    "cache_no_cache_max_abs": 0,
+    "prefix_last_max_abs": 0.00000858306884765625
+  },
+  {
+    "stage": "diagnostic_complete",
+    "elapsed_s": 129.62179673000003,
+    "cases": 22,
+    "errors": [],
+    "budget_limited": false
+  }
+]

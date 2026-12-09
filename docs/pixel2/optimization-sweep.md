@@ -1,0 +1,3 @@
+# Fused optimization sweep
+
+One dual-T4 notebook, fixed small workloads targeting ten minutes; 30-minute emergency cap. Real document-disjoint text rows, pinned teachers, partial inherited initialization, paired numerical checks, full KL/CE/accuracy/agreement, both GPU memory peaks, per-step gradients, optimizer and forward/backward times, raw component timings, sparse target mass and coarse KL gaps. Cached training throughput excludes online teacher overhead. Exact host-sync-free routing and optimized teacher extension are not implemented; check availability and compare safe alternatives. No production authorization.

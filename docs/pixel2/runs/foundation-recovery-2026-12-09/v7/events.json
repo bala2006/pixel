@@ -1,0 +1,14 @@
+{
+  "slug": "pixel-2-unified-foundation-recovery-v7",
+  "version": 1,
+  "kernel_id": 150582592,
+  "status": {
+    "status": "CANCEL_ACKNOWLEDGED"
+  },
+  "archive_date": "2026-12-09",
+  "scope": "Latest accessible version at archive time; structured events and available output names; not historical cancelled logs",
+  "log_entries": 0,
+  "unparsed_json_fragments": 0,
+  "events": [],
+  "exception_lines": []
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "stream_name": "stdout",
+    "time": 1.117547021,
+    "data": "{\"stage\": \"mount\", \"paths\": []}\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 1.119250315,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 1.119487267,
+    "data": "  File \"/kaggle/src/script.py\", line 13, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 1.119495946,
+    "data": "    if len(paths)!=1:raise RuntimeError('Expected exactly one inherited-init.pt mounted from fused notebook')\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 1.119500117,
+    "data": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 1.119503973,
+    "data": "RuntimeError: Expected exactly one inherited-init.pt mounted from fused notebook\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 3.7667861240000002,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 3.766829756,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 4.156062477,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 4.156086692,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 6.182312201,
+    "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 7.265740932,
+    "data": "[NbConvertApp] Writing 330843 bytes to __results__.html\n"
+  }
+]

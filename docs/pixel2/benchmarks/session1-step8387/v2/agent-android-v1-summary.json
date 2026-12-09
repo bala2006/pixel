@@ -1,0 +1,212 @@
+{
+  "checkpoint": 8387,
+  "status": "COMPLETE_WITH_TASK_ERRORS",
+  "notebook": "sekhar826/pixel-2-8387-agent-android-expanded-v2",
+  "version": 1,
+  "events": [
+    {
+      "stage": "task_error",
+      "task": "teacher_sanity",
+      "error": "ValueError(\"too many dimensions 'str'\")"
+    },
+    {
+      "stage": "loaded",
+      "checkpoint": 8387,
+      "sha": "b1e87ad8d43fd4c3f8b09802eca0be2be66e928e74607b0188b283140e8a34bc"
+    },
+    {
+      "stage": "task_error",
+      "task": "GSM8K",
+      "error": "ValueError(\"too many dimensions 'str'\")"
+    },
+    {
+      "stage": "task_error",
+      "task": "IFEval",
+      "error": "ModuleNotFoundError(\"No module named 'langdetect'\")"
+    },
+    {
+      "stage": "mc_result",
+      "task": "AndroidControl-text-action-type-balanced",
+      "model": "LFM2.5-350M",
+      "n": 400,
+      "requested": 400,
+      "accuracy": 0.135,
+      "accuracy_normalized": 0.1975,
+      "wilson_95": [
+        0.10496299061600597,
+        0.17198098424803007
+      ],
+      "normalized_wilson_95": [
+        0.16144266419264058,
+        0.23931227387960846
+      ],
+      "chance": 0.14285714285714285,
+      "truncated": 0,
+      "skipped": 0,
+      "seconds": 743.103438931,
+      "mode": "raw"
+    },
+    {
+      "stage": "mc_result",
+      "task": "AndroidControl-text-action-type-balanced",
+      "model": "Pixel Flash",
+      "n": 400,
+      "requested": 400,
+      "accuracy": 0.1925,
+      "accuracy_normalized": 0.37,
+      "wilson_95": [
+        0.15686102519327688,
+        0.23398903582231512
+      ],
+      "normalized_wilson_95": [
+        0.32413198081899147,
+        0.41834121570792543
+      ],
+      "chance": 0.14285714285714285,
+      "truncated": 0,
+      "skipped": 0,
+      "seconds": 89.72141961900002,
+      "mode": "raw"
+    },
+    {
+      "stage": "mc_result",
+      "task": "AndroidControl-text-action-type-balanced",
+      "model": "Pixel Pro",
+      "n": 400,
+      "requested": 400,
+      "accuracy": 0.185,
+      "accuracy_normalized": 0.345,
+      "wilson_95": [
+        0.1500069738295286,
+        0.2259857716010778
+      ],
+      "normalized_wilson_95": [
+        0.3000878279928273,
+        0.3928609832508043
+      ],
+      "chance": 0.14285714285714285,
+      "truncated": 0,
+      "skipped": 0,
+      "seconds": 120.7215470650001,
+      "mode": "raw"
+    },
+    {
+      "stage": "task_error",
+      "task": "AndroidControl",
+      "error": "ValueError(\"too many dimensions 'str'\")"
+    },
+    {
+      "stage": "task_error",
+      "task": "BFCL-v3",
+      "error": "ValueError(\"too many dimensions 'str'\")"
+    },
+    {
+      "stage": "mc_result",
+      "task": "MMLU-computer-science",
+      "model": "LFM2.5-350M",
+      "n": 100,
+      "requested": 100,
+      "accuracy": 0.22,
+      "accuracy_normalized": 0.27,
+      "wilson_95": [
+        0.15001282384605563,
+        0.31070353514985527
+      ],
+      "normalized_wilson_95": [
+        0.1926958414957653,
+        0.3643211676794473
+      ],
+      "chance": 0.25,
+      "truncated": 18,
+      "skipped": 0,
+      "seconds": 174.73803177900004,
+      "mode": "raw"
+    },
+    {
+      "stage": "mc_result",
+      "task": "MMLU-computer-science",
+      "model": "Pixel Flash",
+      "n": 100,
+      "requested": 100,
+      "accuracy": 0.22,
+      "accuracy_normalized": 0.27,
+      "wilson_95": [
+        0.15001282384605563,
+        0.31070353514985527
+      ],
+      "normalized_wilson_95": [
+        0.1926958414957653,
+        0.3643211676794473
+      ],
+      "chance": 0.25,
+      "truncated": 18,
+      "skipped": 0,
+      "seconds": 20.82276832599996,
+      "mode": "raw"
+    },
+    {
+      "stage": "mc_result",
+      "task": "MMLU-computer-science",
+      "model": "Pixel Pro",
+      "n": 100,
+      "requested": 100,
+      "accuracy": 0.23,
+      "accuracy_normalized": 0.27,
+      "wilson_95": [
+        0.1584326588030362,
+        0.32154383022873506
+      ],
+      "normalized_wilson_95": [
+        0.1926958414957653,
+        0.3643211676794473
+      ],
+      "chance": 0.25,
+      "truncated": 18,
+      "skipped": 0,
+      "seconds": 26.95427228099993,
+      "mode": "raw"
+    },
+    {
+      "stage": "code_result",
+      "model": "LFM2.5-350M",
+      "n": 128,
+      "code_tokens": 6648,
+      "ce": 9.45157162176286,
+      "ppl": 12728.15339553771,
+      "seconds": 79.82622964899997
+    },
+    {
+      "stage": "code_result",
+      "model": "Pixel Flash",
+      "n": 128,
+      "code_tokens": 6648,
+      "ce": 6.916701345524059,
+      "ppl": 1008.9862021913256,
+      "seconds": 13.815353504999848
+    },
+    {
+      "stage": "code_result",
+      "model": "Pixel Pro",
+      "n": 128,
+      "code_tokens": 6648,
+      "ce": 6.9275100377492524,
+      "ppl": 1019.9511752689477,
+      "seconds": 18.079556198999853
+    },
+    {
+      "stage": "suite_complete",
+      "tasks": [
+        "AndroidControl-text-action-type-balanced",
+        "MMLU-computer-science",
+        "MBPP-reference-code-128"
+      ],
+      "errors": {
+        "teacher_sanity": "ValueError(\"too many dimensions 'str'\")",
+        "GSM8K": "ValueError(\"too many dimensions 'str'\")",
+        "IFEval": "ModuleNotFoundError(\"No module named 'langdetect'\")",
+        "AndroidControl": "ValueError(\"too many dimensions 'str'\")",
+        "BFCL-v3": "ValueError(\"too many dimensions 'str'\")"
+      }
+    }
+  ]
+}

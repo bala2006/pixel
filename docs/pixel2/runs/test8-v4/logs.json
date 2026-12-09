@@ -1,0 +1,77 @@
+[
+  {
+    "stream_name": "stderr",
+    "time": 27.872789836,
+    "data": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 32.535299522,
+    "data": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 42.870563294,
+    "data": "\rLoading weights:   0%|          | 0/148 [00:00<?, ?it/s]\rLoading weights:   1%|          | 1/148 [00:00<00:26,  5.54it/s]\rLoading weights:  83%|████████▎ | 123/148 [00:00<00:00, 528.93it/s]\rLoading weights: 100%|██████████| 148/148 [00:00<00:00, 454.78it/s]\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 44.024297872,
+    "data": "[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.134580311,
+    "data": "Traceback (most recent call last):\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.135051242,
+    "data": "  File \"/kaggle/src/script.py\", line 37, in <module>\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.135064502,
+    "data": "    if mix is None:mix=p.mul_(w)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.135068579,
+    "data": "                       ~~~~~~^^^\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 60.135072097,
+    "data": "RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 68.049048877,
+    "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 68.049090138,
+    "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 68.254996185,
+    "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 68.255020803,
+    "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 68.990803063,
+    "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n"
+  },
+  {
+    "stream_name": "stderr",
+    "time": 69.868984841,
+    "data": "[NbConvertApp] Writing 308485 bytes to __results__.html\n"
+  }
+]

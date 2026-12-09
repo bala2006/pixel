@@ -1,0 +1,293 @@
+[
+  {
+    "capture_elapsed_s": 79.8,
+    "stage": "worker_preflight",
+    "status": "passed",
+    "path": "/kaggle/working/pixel2-smoke/src/pixel2/session1_stream_worker.py"
+  },
+  {
+    "capture_elapsed_s": 138.2,
+    "stage": "initialization_ready",
+    "source": "recreated_from_pinned_transfer",
+    "bytes": 648988273,
+    "sha256": "21f9a840dba3762ada0148c4272559e6eb9385733d5751465f7aa94e5767a39d"
+  },
+  {
+    "capture_elapsed_s": 138.2,
+    "stage": "smoke_start",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nproc_per_node=2",
+      "-m",
+      "pixel2.session1_stream_worker",
+      "--init",
+      "/kaggle/working/inherited-init.pt",
+      "--out",
+      "/kaggle/working/pixel2-smoke/first",
+      "--steps",
+      "3",
+      "--seconds",
+      "600",
+      "--publish-test"
+    ]
+  },
+  {
+    "capture_elapsed_s": 167.2,
+    "stage": "head_equivalence",
+    "max_abs": 0.0015082359313964844,
+    "kl": -1.54654955508704e-10
+  },
+  {
+    "capture_elapsed_s": 178.3,
+    "stage": "start",
+    "step": 0,
+    "control": false,
+    "identity": {
+      "config": {
+        "batch": 16,
+        "seq": 128,
+        "chunk": 4,
+        "topk": 256,
+        "lr": 0.0002,
+        "temperature": 2,
+        "weights": [
+          0.8,
+          0.2
+        ],
+        "seed": 42,
+        "fast_head": true,
+        "checkpoint_seconds": 900,
+        "split": "document_sha256 mod 100: train>=15, validation<10, test=10..14; exact document/row dedup",
+        "eval_rows": 64
+      },
+      "schedule": {
+        "kind": "warmup-stable-decay",
+        "horizon_tokens": 250000000,
+        "warmup_tokens": 2500000,
+        "decay_start_tokens": 225000000,
+        "minimum_lr_ratio": 0.1,
+        "basis": "persisted global optimizer token count"
+      },
+      "initial_sha": "21f9a840dba3762ada0148c4272559e6eb9385733d5751465f7aa94e5767a39d",
+      "data": "HuggingFaceFW/fineweb-edu",
+      "data_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "dataset_license": "odc-by",
+      "tokenizer_revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+      "tokenizer_sha256": "dbbbb1fa0a9685fd3bda7612f40ff8a1d42d8906fa49715d6ff2836746cef491",
+      "teacher_revisions": {
+        "LiquidAI/LFM2.5-350M": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+        "LiquidAI/LFM2.5-230M": "40cb2ad3b3044d5a41eee083a6103c8b523afa45"
+      },
+      "source_revision": "827487fca044a6dab27c43e7ae737c1dcf4c631a",
+      "runner_sha256": "5cef096783d97930d1589c4390e077912d3c7d04cf84c433fb4546578ecb5c61",
+      "source": {
+        "__init__.py": "455764dd4130a2dc816383841a372d099688598228f51f2ba5bd38218a899d32",
+        "data.py": "97ab2f13c401385f9e1e0c34ed257c9779138ddc32d85d543374ddcd2d1400b1",
+        "losses.py": "591ce6de9281c56594b2b5a7aa42ccdaa9aa9ea78fcaaa0f670aa07a40b02699",
+        "model.py": "d450c552756190a9f18cf70e0e27b8076873559ec056ec032e673ad79060705a",
+        "persistent_checkpoint.py": "173993b63f831aec93ae3cbada1a4e55bd0d2ef842fb1497672b4b1b9ec80438",
+        "session1_stream_worker.py": "5cef096783d97930d1589c4390e077912d3c7d04cf84c433fb4546578ecb5c61"
+      },
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "Tesla T4",
+      "world": 2
+    },
+    "validation": {
+      "flash": {
+        "full_kl": 2.164132595062256,
+        "ce": 11.197104454040527,
+        "agreement": 0,
+        "accuracy": 0,
+        "teacher_accuracy": 0.0703125
+      },
+      "pro": {
+        "full_kl": 2.16414213180542,
+        "ce": 11.197198867797852,
+        "agreement": 0,
+        "accuracy": 0,
+        "teacher_accuracy": 0.0703125
+      }
+    },
+    "test": {
+      "flash": {
+        "full_kl": 2.1391353607177734,
+        "ce": 11.203535079956055,
+        "agreement": 0,
+        "accuracy": 0,
+        "teacher_accuracy": 0.0692138671875
+      },
+      "pro": {
+        "full_kl": 2.1391401290893555,
+        "ce": 11.203215599060059,
+        "agreement": 0,
+        "accuracy": 0,
+        "teacher_accuracy": 0.0692138671875
+      }
+    }
+  },
+  {
+    "capture_elapsed_s": 182.9,
+    "stage": "update",
+    "step": 1,
+    "loss": 11.896316528320312,
+    "grad": 14.75583553314209,
+    "allocated_gib": 6.974956035614014,
+    "reserved_gib": 7.5625,
+    "tokens_per_second": 889.8869598776835
+  },
+  {
+    "capture_elapsed_s": 206.6,
+    "stage": "checkpoint",
+    "step": 1,
+    "sha256": "4563da9b2a1ae5ae8d0b16b299f84ffab6c776dcda92d9ba8b54aa4098c61774",
+    "bytes": 1943001931,
+    "serialization_s": 23.626454311999964
+  },
+  {
+    "capture_elapsed_s": 207.6,
+    "stage": "update",
+    "step": 2,
+    "loss": 11.924057006835938,
+    "grad": 12.416314125061035,
+    "allocated_gib": 8.188943862915039,
+    "reserved_gib": 8.458984375,
+    "tokens_per_second": 279.20268137042063
+  },
+  {
+    "capture_elapsed_s": 229.2,
+    "stage": "checkpoint",
+    "step": 2,
+    "sha256": "5afb40ae642a52af719eb349a4d5750790cc8732476f0e26341fc0c546006663",
+    "bytes": 1943003723,
+    "serialization_s": 21.561478292999993
+  },
+  {
+    "capture_elapsed_s": 230.2,
+    "stage": "update",
+    "step": 3,
+    "loss": 12.637197494506836,
+    "grad": 15.089757919311523,
+    "allocated_gib": 8.190410614013672,
+    "reserved_gib": 8.458984375,
+    "tokens_per_second": 236.9507076804865
+  },
+  {
+    "capture_elapsed_s": 251.9,
+    "stage": "checkpoint",
+    "step": 3,
+    "sha256": "71d3c95032c61a57d69b8f80fdb3236420893e1bdd70f50d1ce1c5fe62190cde",
+    "bytes": 1943006219,
+    "serialization_s": 21.70133566200002
+  },
+  {
+    "capture_elapsed_s": 363.7,
+    "stage": "dataset_publish",
+    "step": 3,
+    "returncode": 0,
+    "duration_s": 60.249372422999954,
+    "stdout": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)\nStarting upload for file checkpoint-step-000000000003-71d3c95032c6.pt\nUpload successful: checkpoint-step-000000000003-71d3c95032c6.pt (2GB)\nStarting upload for file checkpoint-step-000000000003-71d3c95032c6.pt.sha256\nUpload successful: checkpoint-step-000000000003-71d3c95032c6.pt.sha256 (65B)\nStarting upload for file manifest.json\nUpload successful: manifest.json (2KB)\nStarting upload for file checkpoint-step-000000000002-5afb40ae642a.pt.sha256\nUpload successful: checkpoint-step-000000000002-5afb40ae642a.pt.sha256 (65B)\nStarting upload for file checkpoint-step-000000000002-5afb40ae642a.pt\nUpload successful: checkpoint-step-000000000002-5afb40ae642a.pt (2GB)\nDataset version is being created. Please check progress at https://www.kaggle.com/datasets/sekhar826/pixel-2-session1-checkpoints\n",
+    "stderr": "  | 1.44G/1.81G [00:16<00:04, 93.3MB/s]\n 80%|████████  | 1.45G/1.81G [00:16<00:04, 92.0MB/s]\n 81%|████████  | 1.46G/1.81G [00:16<00:04, 89.0MB/s]\n 81%|████████▏ | 1.47G/1.81G [00:16<00:03, 93.3MB/s]\n 82%|████████▏ | 1.48G/1.81G [00:16<00:03, 96.7MB/s]\n 82%|████████▏ | 1.49G/1.81G [00:16<00:03, 93.9MB/s]\n 83%|████████▎ | 1.50G/1.81G [00:16<00:03, 97.1MB/s]\n 84%|████████▎ | 1.51G/1.81G [00:17<00:03, 92.9MB/s]\n 84%|████████▍ | 1.52G/1.81G [00:17<00:03, 91.9MB/s]\n 85%|████████▍ | 1.53G/1.81G [00:17<00:04, 70.6MB/s]\n 85%|████████▌ | 1.54G/1.81G [00:17<00:03, 74.0MB/s]\n 86%|████████▌ | 1.55G/1.81G [00:17<00:03, 80.5MB/s]\n 86%|████████▌ | 1.56G/1.81G [00:17<00:03, 80.0MB/s]\n 87%|████████▋ | 1.57G/1.81G [00:17<00:03, 85.6MB/s]\n 87%|████████▋ | 1.58G/1.81G [00:17<00:02, 87.1MB/s]\n 88%|████████▊ | 1.59G/1.81G [00:18<00:02, 90.9MB/s]\n 88%|████████▊ | 1.60G/1.81G [00:18<00:02, 92.1MB/s]\n 89%|████████▊ | 1.61G/1.81G [00:18<00:02, 89.8MB/s]\n 89%|████████▉ | 1.62G/1.81G [00:18<00:02, 95.4MB/s]\n 90%|████████▉ | 1.63G/1.81G [00:18<00:02, 91.5MB/s]\n 90%|█████████ | 1.64G/1.81G [00:18<00:01, 98.0MB/s]\n 91%|█████████ | 1.65G/1.81G [00:18<00:01, 96.1MB/s]\n 91%|█████████▏| 1.66G/1.81G [00:18<00:01, 93.3MB/s]\n 92%|█████████▏| 1.66G/1.81G [00:18<00:01, 91.6MB/s]\n 93%|█████████▎| 1.67G/1.81G [00:19<00:01, 97.4MB/s]\n 93%|█████████▎| 1.69G/1.81G [00:19<00:01, 108MB/s] \n 94%|█████████▍| 1.70G/1.81G [00:19<00:01, 101MB/s]\n 94%|█████████▍| 1.71G/1.81G [00:19<00:01, 89.4MB/s]\n 95%|█████████▍| 1.72G/1.81G [00:19<00:01, 87.3MB/s]\n 96%|█████████▌| 1.73G/1.81G [00:19<00:00, 94.8MB/s]\n 96%|█████████▌| 1.74G/1.81G [00:19<00:00, 96.1MB/s]\n 97%|█████████▋| 1.75G/1.81G [00:19<00:00, 101MB/s] \n 97%|█████████▋| 1.76G/1.81G [00:20<00:00, 99.0MB/s]\n 98%|█████████▊| 1.77G/1.81G [00:20<00:00, 94.2MB/s]\n 98%|█████████▊| 1.78G/1.81G [00:20<00:00, 92.4MB/s]\n 99%|█████████▉| 1.79G/1.81G [00:20<00:00, 92.1MB/s]\n100%|█████████▉| 1.80G/1.81G [00:20<00:00, 102MB/s] \n100%|██████████| 1.81G/1.81G [00:21<00:00, 91.7MB/s]\n"
+  },
+  {
+    "capture_elapsed_s": 364,
+    "stage": "complete",
+    "start_step": 0,
+    "step": 3,
+    "identity": {
+      "config": {
+        "batch": 16,
+        "seq": 128,
+        "chunk": 4,
+        "topk": 256,
+        "lr": 0.0002,
+        "temperature": 2,
+        "weights": [
+          0.8,
+          0.2
+        ],
+        "seed": 42,
+        "fast_head": true,
+        "checkpoint_seconds": 900,
+        "split": "document_sha256 mod 100: train>=15, validation<10, test=10..14; exact document/row dedup",
+        "eval_rows": 64
+      },
+      "schedule": {
+        "kind": "warmup-stable-decay",
+        "horizon_tokens": 250000000,
+        "warmup_tokens": 2500000,
+        "decay_start_tokens": 225000000,
+        "minimum_lr_ratio": 0.1,
+        "basis": "persisted global optimizer token count"
+      },
+      "initial_sha": "21f9a840dba3762ada0148c4272559e6eb9385733d5751465f7aa94e5767a39d",
+      "data": "HuggingFaceFW/fineweb-edu",
+      "data_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "dataset_license": "odc-by",
+      "tokenizer_revision": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+      "tokenizer_sha256": "dbbbb1fa0a9685fd3bda7612f40ff8a1d42d8906fa49715d6ff2836746cef491",
+      "teacher_revisions": {
+        "LiquidAI/LFM2.5-350M": "9921cd4d82c0e3986887aa4b376f9446729ef8a3",
+        "LiquidAI/LFM2.5-230M": "40cb2ad3b3044d5a41eee083a6103c8b523afa45"
+      },
+      "source_revision": "827487fca044a6dab27c43e7ae737c1dcf4c631a",
+      "runner_sha256": "5cef096783d97930d1589c4390e077912d3c7d04cf84c433fb4546578ecb5c61",
+      "source": {
+        "__init__.py": "455764dd4130a2dc816383841a372d099688598228f51f2ba5bd38218a899d32",
+        "data.py": "97ab2f13c401385f9e1e0c34ed257c9779138ddc32d85d543374ddcd2d1400b1",
+        "losses.py": "591ce6de9281c56594b2b5a7aa42ccdaa9aa9ea78fcaaa0f670aa07a40b02699",
+        "model.py": "d450c552756190a9f18cf70e0e27b8076873559ec056ec032e673ad79060705a",
+        "persistent_checkpoint.py": "173993b63f831aec93ae3cbada1a4e55bd0d2ef842fb1497672b4b1b9ec80438",
+        "session1_stream_worker.py": "5cef096783d97930d1589c4390e077912d3c7d04cf84c433fb4546578ecb5c61"
+      },
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "gpu": "Tesla T4",
+      "world": 2
+    },
+    "heldout": {
+      "validation": {
+        "flash": {
+          "full_kl": 2.1579833030700684,
+          "ce": 11.169918060302734,
+          "agreement": 0,
+          "accuracy": 0,
+          "teacher_accuracy": 0.0703125
+        },
+        "pro": {
+          "full_kl": 2.1579432487487793,
+          "ce": 11.169808387756348,
+          "agreement": 0,
+          "accuracy": 0,
+          "teacher_accuracy": 0.0703125
+        }
+      },
+      "test": {
+        "flash": {
+          "full_kl": 2.1330461502075195,
+          "ce": 11.177613258361816,
+          "agreement": 0,
+          "accuracy": 0,
+          "teacher_accuracy": 0.0692138671875
+        },
+        "pro": {
+          "full_kl": 2.133005142211914,
+          "ce": 11.17711353302002,
+          "agreement": 0,
+          "accuracy": 0,
+          "teacher_accuracy": 0.0692138671875
+        }
+      }
+    },
+    "checkpoint_sha": "71d3c95032c61a57d69b8f80fdb3236420893e1bdd70f50d1ce1c5fe62190cde",
+    "teacher_data_seconds": 2.701735515999985,
+    "student_seconds": 3.8834696829999302,
+    "wall_seconds": 215.45741572999998,
+    "tokens": 12288,
+    "peak_alloc_gib": 8.190410614013672,
+    "peak_reserved_gib": 8.458984375
+  }
+]

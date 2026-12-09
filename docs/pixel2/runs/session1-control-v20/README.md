@@ -1,0 +1,3 @@
+# V20 — matched random-control passed
+
+Kaggle COMPLETE. Twelve random initialization updates, 49,152 tokens, exact V16 architecture, training data, seed, optimizer, schedule and source identity. Both ranks returned zero. Matched validation KL and CE lower for inherited Flash and Pro, accuracy higher. V16/V17 independently verified step-12 SHA bcf3dce971fabacee32ce49b234ac1e96c5ccaec5604826cad11d248e33247f7, remote metrics, fallback and resume. This completes the original gate for source 6883cfd1bc6a2e903af37cb8383cfb498f5992b2, but the incremental metrics code changes the identity. Do not authorize the changed worker using this old gate. New incremental publication and recovery validation remains required.

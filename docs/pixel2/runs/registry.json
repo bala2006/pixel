@@ -20,15 +20,6 @@
       "notes": "Unsupported PyTorch Tensor.maximum_ operation; source preserved."
     },
     {
-      "id": "smoke-v3",
-      "experiment": "Smoke test",
-      "version": 3,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation + exact source",
-      "metrics": "No execution results",
-      "notes": "Queued session cancelled; version 4 used same source."
-    },
-    {
       "id": "smoke-v4",
       "experiment": "Smoke test",
       "version": 4,
@@ -45,33 +36,6 @@
       "evidence": "Full log + structured results + CSV",
       "metrics": "8 configurations",
       "notes": "Sorted dispatch batch 8: 9471.01 token occurrences/s."
-    },
-    {
-      "id": "test3-v1",
-      "experiment": "Weight compression",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation + exact source",
-      "metrics": "No execution results",
-      "notes": "Cancelled while queued."
-    },
-    {
-      "id": "test4-v1",
-      "experiment": "Full depth",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation + exact source",
-      "metrics": "No execution results",
-      "notes": "Cancelled while queued; do not restart until user explicitly requests."
-    },
-    {
-      "id": "test3-v2",
-      "experiment": "Weight compression",
-      "version": 2,
-      "status": "CANCELLED",
-      "evidence": "Observed cancellation",
-      "metrics": "No verified execution results",
-      "notes": "User cancelled queued run; cancellation acknowledged before V3 restart."
     },
     {
       "id": "test3-v3",
@@ -101,33 +65,6 @@
       "notes": "Sequence-level vision distillation passed; cache mount unavailable, regenerated text targets; prototype only. Step-20 checkpoint persisted."
     },
     {
-      "id": "test5-v1",
-      "experiment": "Full-depth throughput",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "User cancellation acknowledged by Kaggle",
-      "metrics": "No verified results",
-      "notes": "Cancelled before fresh standalone Test 5 submission."
-    },
-    {
-      "id": "test6-v1",
-      "experiment": "Functional compression recovery",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "User cancellation acknowledged by Kaggle",
-      "metrics": "No verified results",
-      "notes": "Cancelled before fresh standalone Test 5 submission."
-    },
-    {
-      "id": "test6-standalone-v1",
-      "experiment": "Functional compression recovery",
-      "version": 1,
-      "status": "CANCELLED",
-      "evidence": "User cancellation acknowledged by Kaggle",
-      "metrics": "No verified results",
-      "notes": "Cancelled before fresh standalone Test 5 submission."
-    },
-    {
       "id": "test5-standalone-v1",
       "experiment": "Full-depth throughput",
       "version": 1,
@@ -135,33 +72,6 @@
       "evidence": "Logs, metadata, error",
       "metrics": "No timed cases",
       "notes": "Both ranks failed initial output equivalence check; actual discrepancy not logged."
-    },
-    {
-      "id": "test6-standalone-v2",
-      "experiment": "Functional compression recovery",
-      "version": 2,
-      "status": "SUBMITTED",
-      "evidence": "Fresh standalone submission",
-      "metrics": "8 cases and 256 planned updates",
-      "notes": "Same source as standalone V1; dual T4, 600-second cap; user requested fresh restart."
-    },
-    {
-      "id": "test5-standalone-v2",
-      "experiment": "Full-depth throughput",
-      "version": 2,
-      "status": "CANCELLED",
-      "evidence": "Kaggle cancellation acknowledged; empty logs",
-      "metrics": "No verified results",
-      "notes": "Cancelled before V3 fresh submission; source unchanged."
-    },
-    {
-      "id": "test5-standalone-v3",
-      "experiment": "Full-depth throughput",
-      "version": 3,
-      "status": "CANCELLED",
-      "evidence": "Kaggle cancellation acknowledged",
-      "metrics": "No verified results",
-      "notes": "Cancelled before V4 fresh submission; source unchanged."
     },
     {
       "id": "test5-standalone-v4",
@@ -173,13 +83,195 @@
       "notes": "Pro top-2 routing divergence; V5 unifies slot reduction."
     },
     {
-      "id": "test5-standalone-v5",
+      "id": "test5-standalone-v6",
       "experiment": "Full-depth throughput",
+      "version": 6,
+      "status": "PASSED",
+      "evidence": "Full logs, eight cases, diagnostics and chart",
+      "metrics": "3496.65 tok/s; zero output and FP32 gradient differences",
+      "notes": "Sorted dispatch preferred candidate, matched canonical aggregation."
+    },
+    {
+      "id": "test6-standalone-v5",
+      "experiment": "Functional compression recovery",
       "version": 5,
-      "status": "SUBMITTED",
-      "evidence": "Corrected source and Kaggle submission",
-      "metrics": "8 cases planned; strict routing/output/gradient checks",
-      "notes": "Common canonical FP32 slot reduction for both dispatch paths; actual correction not yet validated."
+      "status": "COMPLETE / PARTIAL FIDELITY",
+      "evidence": "Full logs, 256 updates, eight cases and chart",
+      "metrics": "Best held-out agreement 40%; KL 1.212679",
+      "notes": "Weighted SVD preferred over random, frozen teacher backbone only."
+    },
+    {
+      "id": "test7-v2",
+      "version": 2,
+      "experiment": "Training optimization",
+      "status": "PASSED",
+      "metrics": "6236.69 tok/s, 9.06 GiB, 81 updates",
+      "evidence": "Full logs and nine cases"
+    },
+    {
+      "id": "test8-v4",
+      "version": 4,
+      "experiment": "Operational readiness",
+      "status": "FAILED",
+      "evidence": "Raw logs, metadata, exact source, structured error",
+      "metrics": "0 student updates; failure at 60.135s",
+      "notes": "In-place update of inference tensor; corrected in test8-readiness-v2.py."
+    },
+    {
+      "id": "test8-v7",
+      "version": 7,
+      "experiment": "Operational readiness",
+      "status": "PASSED / OPERATIONAL SMOKE ONLY",
+      "metrics": "261 updates; 7.0759 GiB; 5487.61 resumed-phase tok/s",
+      "evidence": "Full raw logs, exact source, metadata, metrics CSV and chart",
+      "notes": "Fresh-process restore step20; 32768-token repeated cache; no production authorization."
+    },
+    {
+      "id": "test9-fused-v1",
+      "version": 1,
+      "experiment": "Hidden representation alignment",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "1024→512 PCA held-out final activation energy 84.08% (350M), 74.24% (230M). Training energy 99.89%/97.72% is not held-out fidelity. Rank-128 projected embedding relative MSE 0.49063 on held-out tokens. Only 350M basis used for student; no cross-teacher hidden alignment.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test10-fused-v1",
+      "version": 1,
+      "experiment": "Mixer functional transfer",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "All 12 mixer errors improved after four local fitting updates/layer; mean per-layer relative reduction 44.75% (attention 50.23%, convolution 42.02%). Absolute convolution normalized errors remain very high, so this is not faithful mixer transfer. Fitting uses projected teacher inputs, not student rollout inputs or exact teacher tensor copy.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test11-fused-v1",
+      "version": 1,
+      "experiment": "FFN-to-MoE initialization",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "All 12 FFNs improved; mean normalized error random 1.906305, projected 0.815407, recovered 0.691741 (63.71% lower than random). 4608 source neurons assigned per target layer (55,296 placements including reused source layers), but sparse gates activate only selected experts; not all source neurons participate on each token. Actual projected 350M dense weights transferred, not 230M weights. No routing utilization or larger validation.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test12-fused-v1",
+      "version": 1,
+      "experiment": "Inherited vs random student",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "Eight text updates per model on identical rows; Pro coarse KL 0.516133 vs random 0.843337 (38.80% lower); CE 8.321766 vs 10.858203 (23.36% lower). Inherited argmax agreement only 1.04% vs random 32.81%; Flash similarly. Mixed result: do not select inherited initialization solely on coarse KL/CE. Only 192 held-out token positions, single seed, teacher mixture at temperature2 and top32+tail coarse KL; random argmax agreement may reflect frequent-token collapse, not verified. No full-vocabulary KL or teacher accuracy, no budget matching for initialization compute.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test13-fused-v1",
+      "version": 1,
+      "experiment": "Vision feature fitting",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "Six feature fitting updates, 8 synthetic training images and 4 held-out positions of same color families. Normalized feature error 1.001714→0.402121 (59.86% reduction). Projected image-conditioned language embedding difference, not direct vision encoder weight transfer or visual task accuracy. Cross-teacher basis alignment unverified.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "test14-fused-v1",
+      "version": 1,
+      "experiment": "Joint text and vision recovery",
+      "status": "EXECUTED / PRELIMINARY",
+      "metrics": "Six joint recovery updates; Pro coarse KL 0.516133→0.464968 (9.91% reduction), CE 8.321766→8.382657 (regression), argmax 1.04%→32.81%, equal to earlier random control but no matched 14-step control. Vision relative error 0.402121→0.269926; 73.05% reduction versus initial vision error. This is joint feature replay plus text KD, not vision-language answer learning or agentic evaluation.",
+      "evidence": "Fused notebook V1 raw logs and structured stage events"
+    },
+    {
+      "id": "foundation-recovery-v1",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "COMPLETE / DIAGNOSTIC",
+      "metrics": "38 events; 32 updates per arm; overflow/replay proof",
+      "evidence": "foundation-recovery-2026-12-09/v1/events.json",
+      "log": "foundation-recovery-2026-12-09/v1/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v2",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "COMPLETE / CE SELECTED",
+      "metrics": "48 events; 300 updates per arm; CE faster",
+      "evidence": "foundation-recovery-2026-12-09/v2/events.json",
+      "log": "foundation-recovery-2026-12-09/v2/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v3",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 7,
+      "status": "COMPLETE / QA GATE FAILED",
+      "metrics": "60 events; 400 updates; checkpoint 8787",
+      "evidence": "foundation-recovery-2026-12-09/v3/events.json",
+      "log": "foundation-recovery-2026-12-09/v3/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v4",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 2,
+      "status": "COMPLETE / PARENT RETAINED",
+      "metrics": "75 events; 650 updates; checkpoint 9437",
+      "evidence": "foundation-recovery-2026-12-09/v4/events.json",
+      "log": "foundation-recovery-2026-12-09/v4/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v5",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "COMPLETE / ROPE NOT SELECTED",
+      "metrics": "28 events; 800 updates per arm",
+      "evidence": "foundation-recovery-2026-12-09/v5/events.json",
+      "log": "foundation-recovery-2026-12-09/v5/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v6",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 3,
+      "status": "COMPLETE / PARTIAL IMPROVEMENT",
+      "metrics": "27 events; 800 updates per arm; Pro retrieval 10/24",
+      "evidence": "foundation-recovery-2026-12-09/v6/events.json",
+      "log": "foundation-recovery-2026-12-09/v6/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-v7",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 1,
+      "status": "CANCELLED / DEFERRED",
+      "metrics": "No execution log; source preserved",
+      "evidence": "foundation-recovery-2026-12-09/v7/events.json",
+      "log": "foundation-recovery-2026-12-09/v7/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "foundation-recovery-preproduction-smoke",
+      "experiment": "Foundation recovery / revised CE production",
+      "version": 5,
+      "status": "WORKER CHECKS PASSED / NOTEBOOK EXIT UNRESOLVED",
+      "metrics": "80 updates; remote checkpoint 9517; 600s timeout in logs; no production authorization",
+      "evidence": "foundation-recovery-2026-12-09/preproduction-smoke/events.json",
+      "log": "foundation-recovery-2026-12-09/preproduction-smoke/execution.log.txt",
+      "report": "foundation-recovery-2026-12-09/README.md"
+    },
+    {
+      "id": "session1-ce-production-v2",
+      "experiment": "Session 1 CE production",
+      "version": 1,
+      "status": "CANCELLED / REMOTE VERIFICATION FAILURE",
+      "metrics": "1015 new updates; checkpoint 10532; verified metrics; 41,145,059 accounted tokens",
+      "evidence": "session1-ce-production-2026-12-09/checkpoint-10532-report.json",
+      "log": "session1-ce-production-2026-12-09/v2-execution.log.txt",
+      "report": "session1-ce-production-2026-12-09/README.md"
+    },
+    {
+      "id": "session1-ce-production-v3",
+      "experiment": "Session 1 CE production",
+      "version": 2,
+      "status": "RUNNING AT SNAPSHOT / NOT YET VALIDATED",
+      "metrics": "Resume pinned 10532; first update not verified; metadata-only remote checks and local fallback",
+      "evidence": "session1-ce-production-2026-12-09/v3-accessible-events.json",
+      "report": "session1-ce-production-2026-12-09/README.md"
     }
   ]
 }

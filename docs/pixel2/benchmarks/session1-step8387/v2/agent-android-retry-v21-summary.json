@@ -1,0 +1,483 @@
+{
+  "notebook": "pixel-2-8387-agent-android-retry-v2-1",
+  "version": 1,
+  "events": [
+    {
+      "stage": "chat_tokenization_verified",
+      "token_count": 15,
+      "tokenizer_class": "TokenizersBackend"
+    },
+    {
+      "stage": "teacher_sanity",
+      "native_chat": "4<|im_end|>",
+      "cache_vs_no_cache_max_abs": 0,
+      "cached_incremental_max_abs": 0.00006866455078125,
+      "teacher_class": "Lfm2ForCausalLM",
+      "teacher_params": 354483968,
+      "eos": 7,
+      "bos": 1,
+      "chat_ids": [
+        1,
+        6,
+        6423,
+        708,
+        3493,
+        856,
+        730,
+        527,
+        2011,
+        730,
+        527,
+        540,
+        42275,
+        916,
+        1550,
+        779,
+        2080,
+        523,
+        7,
+        708,
+        6,
+        64015,
+        708
+      ]
+    },
+    {
+      "stage": "loaded",
+      "checkpoint": 8387,
+      "sha": "b1e87ad8d43fd4c3f8b09802eca0be2be66e928e74607b0188b283140e8a34bc"
+    },
+    {
+      "stage": "generation_result",
+      "task": "GSM8K-direct-128",
+      "model": "LFM2.5-350M",
+      "n": 128,
+      "correct": 5,
+      "accuracy": 0.0390625,
+      "wilson_95": [
+        0.01679861079780408,
+        0.08818702076683507
+      ],
+      "truncated": 25,
+      "intact_n": 103,
+      "intact_accuracy": 0.04854368932038835,
+      "intact_wilson_95": [
+        0.02091081409253305,
+        0.10864056955080774
+      ],
+      "seconds": 306.8283851419999,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "GSM8K-direct-128",
+      "model": "Pixel Flash",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 25,
+      "intact_n": 103,
+      "intact_accuracy": 0,
+      "intact_wilson_95": [
+        0,
+        0.03595475822864625
+      ],
+      "seconds": 28.2282501279999,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "GSM8K-direct-128",
+      "model": "Pixel Pro",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 25,
+      "intact_n": 103,
+      "intact_accuracy": 0,
+      "intact_wilson_95": [
+        0,
+        0.03595475822864625
+      ],
+      "seconds": 32.510458597000024,
+      "mode": "chat"
+    },
+    {
+      "stage": "ifeval_result",
+      "model": "LFM2.5-350M",
+      "n": 128,
+      "strict_prompt_accuracy": 0.421875,
+      "strict_instruction_accuracy": 0.5052631578947369,
+      "truncated": 28,
+      "seconds": 500.62907593599994
+    },
+    {
+      "stage": "ifeval_result",
+      "model": "Pixel Flash",
+      "n": 128,
+      "strict_prompt_accuracy": 0,
+      "strict_instruction_accuracy": 0,
+      "truncated": 28,
+      "seconds": 26.390603929000008
+    },
+    {
+      "stage": "ifeval_result",
+      "model": "Pixel Pro",
+      "n": 128,
+      "strict_prompt_accuracy": 0,
+      "strict_instruction_accuracy": 0,
+      "truncated": 28,
+      "seconds": 30.198955669000043
+    },
+    {
+      "stage": "generation_result",
+      "task": "AndroidControl-text-action-json",
+      "model": "LFM2.5-350M",
+      "n": 80,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        3.469446951953614e-18,
+        0.04581812953552469
+      ],
+      "truncated": 25,
+      "intact_n": 55,
+      "intact_accuracy": 0,
+      "intact_wilson_95": [
+        0,
+        0.06528490111708299
+      ],
+      "seconds": 184.97598753500006,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "AndroidControl-text-action-json",
+      "model": "Pixel Flash",
+      "n": 80,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        3.469446951953614e-18,
+        0.04581812953552469
+      ],
+      "truncated": 25,
+      "intact_n": 55,
+      "intact_accuracy": 0,
+      "intact_wilson_95": [
+        0,
+        0.06528490111708299
+      ],
+      "seconds": 17.883736647999967,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "AndroidControl-text-action-json",
+      "model": "Pixel Pro",
+      "n": 80,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        3.469446951953614e-18,
+        0.04581812953552469
+      ],
+      "truncated": 25,
+      "intact_n": 55,
+      "intact_accuracy": 0,
+      "intact_wilson_95": [
+        0,
+        0.06528490111708299
+      ],
+      "seconds": 21.16028809999989,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_multiple.json",
+      "model": "LFM2.5-350M",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 341.636118315,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_multiple.json",
+      "model": "Pixel Flash",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 33.41851419399973,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_multiple.json",
+      "model": "Pixel Pro",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 62.617609708000145,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_parallel.json",
+      "model": "LFM2.5-350M",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 348.14631714999996,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_parallel.json",
+      "model": "Pixel Flash",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 33.46009486799994,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_parallel.json",
+      "model": "Pixel Pro",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 40.239498938,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_parallel_multiple.json",
+      "model": "LFM2.5-350M",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 335.73254894699994,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_parallel_multiple.json",
+      "model": "Pixel Flash",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 96.96185587499986,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_parallel_multiple.json",
+      "model": "Pixel Pro",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 123.70763171299996,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_simple.json",
+      "model": "LFM2.5-350M",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 346.37385309399997,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_simple.json",
+      "model": "Pixel Flash",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 33.317871697999635,
+      "mode": "chat"
+    },
+    {
+      "stage": "generation_result",
+      "task": "BFCL-v3-json-strict-BFCL_v3_simple.json",
+      "model": "Pixel Pro",
+      "n": 128,
+      "correct": 0,
+      "accuracy": 0,
+      "wilson_95": [
+        0,
+        0.02913695627350686
+      ],
+      "truncated": 128,
+      "intact_n": 0,
+      "intact_accuracy": null,
+      "intact_wilson_95": [
+        null,
+        null
+      ],
+      "seconds": 69.92775487399967,
+      "mode": "chat"
+    },
+    {
+      "stage": "suite_complete",
+      "tasks": [
+        "GSM8K-direct-128",
+        "IFEval-128-context-limited",
+        "AndroidControl-text-action-json",
+        "BFCL-v3-json-strict-BFCL_v3_multiple.json",
+        "BFCL-v3-json-strict-BFCL_v3_parallel.json",
+        "BFCL-v3-json-strict-BFCL_v3_parallel_multiple.json",
+        "BFCL-v3-json-strict-BFCL_v3_simple.json"
+      ],
+      "errors": {},
+      "dataset_revisions": {
+        "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+        "google/ifeval": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+        "endlesswinds/AndroidControl-JSON-Splits": "966f6fae4fe1bb44e7e037afa68c6759facdcc69",
+        "gorilla-llm/Berkeley-Function-Calling-Leaderboard": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+      },
+      "runtime": {
+        "python": "3.13.18",
+        "torch": "2.11.0+cpu",
+        "transformers": "5.20.2",
+        "datasets": "4.8.5",
+        "cpu": "x86_64",
+        "threads": 4
+      }
+    }
+  ]
+}
