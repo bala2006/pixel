@@ -405,6 +405,14 @@
       "status": "COMPLETE / EXACT REPLAY PASS / LIVE PILOT INCONCLUSIVE",
       "evidence": "research/pixel2/runs/qualification/v7/README.md",
       "notes": "Pinned source 258e79c141028d5ae3242d348a1d4b6067e4b000; fix scheduler construction order, replay V6 exact historical next update, conditional two live-source segments with B24 deterministic original LR and full remote checkpoint verification. No promotion; no claim of 15–30 min uninterrupted training. Kaggle kernel 150752625 version 7, private NvidiaTeslaT4, code roundtrip matches master, 3300s cap. CI 48334528159 passed; PR19 merged. Remote replay, actual GPU allocation, streaming and release measurements pending. Exact historical V6 step11915 recovery matched every field after scheduler restore fix. Live 158 updates, 653451 supervised tokens, 3619.280 t/s incl source wait, 5.344 GiB reserved, zero retries. After evaluation heartbeat timeout; no new checkpoint. Three verified evidence releases referencing V6 candidate. No second segment or production promotion."
+    },
+    {
+      "id": "qualification-v8",
+      "experiment": "Live checkpoint durability and QA retention",
+      "version": 8,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/qualification/v8/README.md",
+      "notes": "Pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82; save before eval, external parent provenance, per-stage diagnosis and exact live cursor/update replay; QA-enriched B24. Short first pilot then bounded segments, full verified releases <=900s. Nonproduction."
     }
   ]
 }

@@ -33,3 +33,10 @@ def test_v8_entrypoints_compile():
     root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
     for name in ("live_durability_worker.py","live_durability_runner.py"):
         compile((root/name).read_text(),name,"exec")
+
+def test_v8_notebook_compiles():
+    import json
+    from pathlib import Path
+    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v8.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v8","exec")
