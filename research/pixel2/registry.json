@@ -475,9 +475,9 @@
       "id": "qualification-v12",
       "experiment": "Independent live replay and lower-LR QA retention",
       "version": 12,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "RUNNING AT STATUS CHECK",
       "evidence": "research/pixel2/runs/qualification/v12/README.md",
-      "notes": "Owner authorized next run. Source 8f1016f8a4c15cd140150b4d26220532bcf10ed7; V11 diagnostic lineage only, uninterrupted next update vs fresh remote restore; shutdown logging, separate quality arm from V6 with 28 updates at 5e-5. No production promotion."
+      "notes": "Owner authorized next run. Source 8f1016f8a4c15cd140150b4d26220532bcf10ed7; V11 diagnostic lineage only, uninterrupted next update vs fresh remote restore; shutdown logging, separate quality arm from V6 with 28 updates at 5e-5. No production promotion. Kaggle kernel 150752625 version 12; code matches canonical notebook. CPU CI 48363453883 passed; PR21 merged. Private T4 setting, 3300s cap, actual allocation/results unverified."
     }
   ]
 }
