@@ -12,7 +12,7 @@ Snapshot: 2026-12-09 IST. Canonical branch `master`. **Kaggle throughput benchma
 | Throughput V1 version 4 | ERROR, parent mount absent, no timed cases |
 | Throughput V2 version 1 | cancelled by user while queued; fallback code unvalidated |
 | Unified cursor replay CPU | PASS, workflow 48266628762, candidate e6a1ea22b8f1; exact domain restore and mutation isolation; GPU parity pending |
-| Consolidated lab | Version 1 ERROR, 110s download timeout; version 2 RUNNING at post-launch check, exact source roundtrip matched; no GPU results yet. [V1](research/pixel2/runs/optimization-lab/v1/README.md) · [V2](research/pixel2/runs/optimization-lab/v2/README.md) |
+| Consolidated lab | V2 COMPLETE, 18 cases, all 5 parity trials pass; B24 repeat 7965.945 vs baseline 3956.840 supervised t/s, but peak reserved 14.285 GiB exceeds gate. B32 8740.687 unsafe; qualification INCONCLUSIVE; no candidate checkpoint. [V2 evidence](research/pixel2/runs/optimization-lab/v2/README.md) |
 | 15-minute durability | Required for future runs exceeding 15 minutes; current immutable V2 saves per-case evidence locally and candidate checkpoints, but periodic remote publication is NOT implemented or verified. |
 | Production readiness | BLOCKED; no long-run authorization |
 | Repository migration | shared bounded prepared-data candidate implemented; CPU CI and GPU parity status tracked separately; full streaming integration pending |

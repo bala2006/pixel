@@ -346,9 +346,9 @@
       "id": "optimization-lab-v2",
       "experiment": "Consolidated optimization laboratory",
       "version": 2,
-      "status": "RUNNING AT STATUS CHECK",
+      "status": "COMPLETE / QUALIFICATION INCONCLUSIVE",
       "evidence": "research/pixel2/runs/optimization-lab/v2/README.md",
-      "notes": "Kaggle kernel 150728251 version 2, exact code cell source roundtrip matched, 45-minute requested cap; GPU count and progress not yet verified. Per-case evidence local only; 15-minute remote release not implemented in submitted source."
+      "notes": "13 timed cases + 5 parity cases; all parity passed at B16. Repeated baseline 3956.840, candidate B24 7965.945 supervised t/s (2.013x); repeat peak reserved 14.285 GiB exceeds 13.5 GiB safety limit, B32 8740.687 t/s likewise unsafe. No profiler or candidate checkpoint, no production promotion. Provider logs archived; separate artifact bytes not retrieved."
     }
   ]
 }
