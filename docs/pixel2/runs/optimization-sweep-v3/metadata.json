@@ -1,0 +1,20 @@
+{
+  "id": 150328102,
+  "ref": "sekhar826/pixel-2-optimization-sweep",
+  "title": "Pixel 2 Optimization Sweep",
+  "author": "MOOLE BALA CHANDRA SEKHAR REDDY",
+  "slug": "pixel-2-optimization-sweep",
+  "last_run_time": "2026-12-04T19:15:52.906187600Z",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "category_ids": [
+    "gpu"
+  ],
+  "enable_tpu": false,
+  "current_version_number": 3,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}
