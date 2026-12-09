@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "experiment_id": "optimization-lab",
+  "attempt_id": "v2",
+  "provider": "Kaggle",
+  "kernel_id": 150728251,
+  "notebook_version": 2,
+  "notebook_url": "https://www.kaggle.com/code/sekhar826/pixel-2-optimization-lab-v1",
+  "source_commit": "b88568d4dffd652655ec707edbf1d27e08242c3c",
+  "merged_commit": "8cc56c27a7cc88e46cbbe3ba23a98b9f9b714fda",
+  "notebook_blob_sha": "59b62c4e7685c277b9c2f35cbc2a585c8648772c",
+  "source_roundtrip_match": true,
+  "requested_session_cap_seconds": 2700,
+  "observed_machine_shape": "NvidiaTeslaT4",
+  "actual_gpu_count": null,
+  "provider_status_at_check": "RUNNING",
+  "actual_training_progress": null,
+  "actual_gpu_metrics": null,
+  "production_authorized": false,
+  "periodic_remote_publication": false,
+  "checkpoint_cadence_note": "Owner requested 15-minute remote checkpoint + metrics releases after V2 launch. Submitted source cannot be hot-patched; avoid interrupting active lab solely to retrofit. Require implementation and validation before future long-run launches."
+}

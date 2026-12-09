@@ -346,9 +346,9 @@
       "id": "optimization-lab-v2",
       "experiment": "Consolidated optimization laboratory",
       "version": 2,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "RUNNING AT STATUS CHECK",
       "evidence": "research/pixel2/runs/optimization-lab/v2/README.md",
-      "notes": "Retry following v1 parent retrieval timeout; source pin b88568d4dffd652655ec707edbf1d27e08242c3c; same bounded optimization scope and same exact parent."
+      "notes": "Kaggle kernel 150728251 version 2, exact code cell source roundtrip matched, 45-minute requested cap; GPU count and progress not yet verified. Per-case evidence local only; 15-minute remote release not implemented in submitted source."
     }
   ]
 }
