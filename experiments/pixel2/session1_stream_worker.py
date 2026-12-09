@@ -15,7 +15,7 @@ from .process_watchdog import run_bounded
 from .checkpoint_metrics import publish_metrics
 from .metric_segments import verify_segment,resume_segment,CATALOG,CSV
 from .remote_checkpoint import retrieve
-from .checkpoint_transition import validate_transition,migrate_generations,recover_production
+from .checkpoint_transition import validate_transition,migrate_generations
 from torch.nn import functional as F
 NAMES=['LiquidAI/LFM2.5-350M','LiquidAI/LFM2.5-230M']
 REVS=['9921cd4d82c0e3986887aa4b376f9446729ef8a3','40cb2ad3b3044d5a41eee083a6103c8b523afa45']
@@ -62,13 +62,13 @@ def ident(init,tok,dataset_license):
     return {'config':CFG,'schedule':SCHEDULE,'initial_sha':digest(init),'data':DATA,'data_revision':REV,'dataset_license':dataset_license,'tokenizer_revision':REVS[0],'tokenizer_sha256':hashlib.sha256(vocab).hexdigest(),'teacher_revisions':dict(zip(NAMES,REVS)),'source_revision':os.environ.get('PIXEL_SOURCE_REVISION','unknown'),'runner_sha256':os.environ.get('PIXEL_RUNNER_SHA256','unknown'),'source':{p.name:digest(p) for p in sorted(Path(__file__).parent.glob('*.py'))},'torch':str(torch.__version__),'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),'world':2}
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate');p.add_argument('--preproduction',action='store_true');p.add_argument('--transition-source');p.add_argument('--reviewed-revision');p.add_argument('--recovery-source')
+    p.add_argument('--init',required=True);p.add_argument('--out',required=True);p.add_argument('--steps',type=int,default=0);p.add_argument('--seconds',type=int,default=180);p.add_argument('--resume',action='store_true');p.add_argument('--control',action='store_true');p.add_argument('--long',action='store_true');p.add_argument('--publish-test',action='store_true');p.add_argument('--gate');p.add_argument('--preproduction',action='store_true');p.add_argument('--transition-source');p.add_argument('--reviewed-revision')
     a=p.parse_args();wall=time.monotonic()
     if a.long and (a.control or a.steps or not a.gate or not a.resume or not 1<=a.seconds<=27600):raise ValueError('Long mode requires gated resume')
     if not a.long and (not 1<=a.steps<=1000 or not 1<=a.seconds<=300):raise ValueError('Pilot bounds')
     if a.preproduction and (a.long or a.control or a.resume or not a.publish_test):raise ValueError('Preproduction requires fresh publication test')
     rank=int(os.environ['LOCAL_RANK']);torch.cuda.set_device(rank);d=torch.device('cuda',rank)
-    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=600 if a.long else 300))
+    dist.init_process_group('nccl',timeout=datetime.timedelta(seconds=420 if a.long else 300))
     try:
         assert dist.get_world_size()==2 and all('T4' in torch.cuda.get_device_name(i) for i in range(2))
         torch.manual_seed(42);tok=AutoTokenizer.from_pretrained(NAMES[0],revision=REVS[0])
@@ -79,17 +79,7 @@ def main():
         identity=ident(a.init,tok,dataset_license);out=Path(a.out);out.mkdir(parents=True,exist_ok=True);ckpt_root=out/'generations'
         if a.long:
             gate=json.loads(Path(a.gate).read_text())
-            if a.recovery_source:
-                if not a.reviewed_revision:raise ValueError('Explicit reviewed source revision required')
-                if rank==0:
-                    mapping=recover_production(a.recovery_source,ckpt_root,gate,identity,a.reviewed_revision)
-                    emit({'stage':'production_recovery_verified','mapping':mapping,'step':mapping[-1]['step']})
-                dist.barrier()
-                migration=json.loads((ckpt_root/'migration.json').read_text())
-                restored,verified=checkpoint.load_latest(ckpt_root)
-                if migration['generations'][-1]['old_sha256']!=gate['checkpoint_sha'] or verified['sha256']!=migration['generations'][-1]['new_sha256'] or restored['step']!=gate['step']:raise ValueError('Recovered checkpoint mismatch')
-                del restored
-            elif a.transition_source:
+            if a.transition_source:
                 if not a.reviewed_revision:raise ValueError('Explicit reviewed source revision required')
                 validate_transition(gate,identity,a.reviewed_revision)
                 if rank==0:
@@ -159,9 +149,8 @@ def main():
             del ref,fast
         last_metrics={'validation':eval_model(dv),'test':eval_model(test_rows)}
         emit({'stage':'start','step':step,'control':a.control,'identity':identity,'validation':last_metrics['validation'],'test':last_metrics['test']})
-        unverified_publications=0
-        def persist(publish=False,final=False):
-            nonlocal parent_checkpoint,last_saved_step,metric_catalog,unverified_publications
+        def persist(publish=False):
+            nonlocal parent_checkpoint,last_saved_step,metric_catalog
             cursor=stream.state();pending=cursor.pop('pending')
             sig=hashlib.sha256(json.dumps({'cursor':cursor,'pending':pending},sort_keys=True,default=str).encode()).hexdigest()
             sigs=[None]*2;dist.all_gather_object(sigs,sig)
@@ -169,69 +158,53 @@ def main():
             local={'cpu':torch.get_rng_state(),'cuda':torch.cuda.get_rng_state(d),'python':random.getstate()}
             rank_states=[None]*2;dist.all_gather_object(rank_states,local)
             sampling=[{'python':r['python'],'numpy_state':'not_used'} for r in rank_states]
-            failure=None
+            if rank==0 and step!=last_saved_step:
+                payload={'model':model.state_dict(),'optimizer':opt.state_dict(),'scheduler':scheduler.state_dict(),'scaler':scaler.state_dict(),'step':step,'total_tokens':step*4096,'dataset_cursor':cursor,'pending_data':pending,'rank_states':rank_states,'sampling_state':sampling,'identity':identity,'metrics':last_metrics,'parent_checkpoint':parent_checkpoint,'training_history':history,'metric_catalog':metric_catalog,'route_counts':routes}
+                t0=time.monotonic();entry=checkpoint.write_generation(ckpt_root,payload,identity);parent_checkpoint=entry['sha256'];last_saved_step=step
+                emit({'stage':'checkpoint','step':step,'sha256':entry['sha256'],'bytes':entry['bytes'],'serialization_s':time.monotonic()-t0})
             acknowledged=False
-            try:
-                if rank==0 and step!=last_saved_step:
-                    payload={'model':model.state_dict(),'optimizer':opt.state_dict(),'scheduler':scheduler.state_dict(),'scaler':scaler.state_dict(),'step':step,'total_tokens':step*4096,'dataset_cursor':cursor,'pending_data':pending,'rank_states':rank_states,'sampling_state':sampling,'identity':identity,'metrics':last_metrics,'parent_checkpoint':parent_checkpoint,'training_history':history,'metric_catalog':metric_catalog,'route_counts':routes}
-                    t0=time.monotonic();entry=checkpoint.write_generation(ckpt_root,payload,identity);parent_checkpoint=entry['sha256'];last_saved_step=step
-                    emit({'stage':'checkpoint','step':step,'sha256':entry['sha256'],'bytes':entry['bytes'],'serialization_s':time.monotonic()-t0})
-                acknowledged=False
-                if rank==0 and publish:
-                    if len(checkpoint._read_manifest(ckpt_root)['generations'])<2:raise RuntimeError('Need two complete generations before publication')
-                    snapshot=checkpoint.make_publication_snapshot(ckpt_root,out/'publish')
-                    latest=checkpoint._read_manifest(ckpt_root)['generations'][0]
-                    note=f'Pixel 2 Session 1 step {step}'
-                    record=None;index=None
-                    if a.long:
+            if rank==0 and publish:
+                if len(checkpoint._read_manifest(ckpt_root)['generations'])<2:raise RuntimeError('Need two complete generations before publication')
+                snapshot=checkpoint.make_publication_snapshot(ckpt_root,out/'publish')
+                latest=checkpoint._read_manifest(ckpt_root)['generations'][0]
+                note=f'Pixel 2 Session 1 step {step}'
+                record=None;index=None
+                if a.long:
+                    try:
+                        record,index=publish_metrics(snapshot,latest,last_metrics,history,routes,metric_catalog)
+                        note=record['version_note']
+                    except Exception as exc:
+                        # Telemetry is auxiliary; the full pending history is already in the checkpoint.
+                        emit({'stage':'telemetry_write_warning','step':step,'error':str(exc),'retained_rows':len(history)})
+                        record=None;index=None
+                        for name in ('metrics.json','evaluation.json','expert_utilization.json',CSV,CATALOG):
+                            (snapshot/name).unlink(missing_ok=True)
+                else:
+                    publish_metrics(snapshot,latest,last_metrics,history,routes)
+                meta={'title':'Pixel 2 Session 1 Checkpoints','id':DATASET_SLUG,'licenses':[{'name':'other'}],'isPrivate':True}
+                (snapshot/'dataset-metadata.json').write_text(json.dumps(meta,indent=2))
+                cli=shutil.which('kaggle')
+                if not cli:raise RuntimeError('Kaggle CLI unavailable; refusing local-only checkpoint')
+                t0=time.monotonic()
+                run_bounded('checkpoint_upload',[cli,'datasets','version','-p',str(snapshot),'-m',note,'-r','zip'],out,timeout=120,isolated_group=False)
+                emit({'stage':'dataset_publish','step':step,'returncode':0,'duration_s':time.monotonic()-t0})
+                shutil.rmtree(snapshot,ignore_errors=True)
+                # Preproduction launcher independently verifies remote bytes. Production does so before pruning.
+                if a.long:
+                    remote_root,remote_manifest=retrieve(DATASET_SLUG,out/'remote-verify',latest['sha256'],identity,timeout=150)
+                    if record is not None:
                         try:
-                            record,index=publish_metrics(snapshot,latest,last_metrics,history,routes,metric_catalog)
-                            note=record['version_note']
+                            verified_catalog=verify_segment(remote_root,record,index)
+                            tmp=ckpt_root/(CSV+'.tmp');shutil.copyfile(remote_root/CSV,tmp);os.replace(tmp,ckpt_root/CSV)
+                            checkpoint._atomic_json(ckpt_root/CATALOG,index)
+                            metric_catalog=verified_catalog;acknowledged=True
+                            emit({'stage':'metric_segment_verified','step':step,'first_step':record['first_step'],'rows':record['rows'],'csv_sha256':record['csv_sha256']})
                         except Exception as exc:
-                            # Telemetry is auxiliary; the full pending history is already in the checkpoint.
-                            emit({'stage':'telemetry_write_warning','step':step,'error':str(exc),'retained_rows':len(history)})
-                            record=None;index=None
-                            for name in ('metrics.json','evaluation.json','expert_utilization.json',CSV,CATALOG):
-                                (snapshot/name).unlink(missing_ok=True)
-                    else:
-                        publish_metrics(snapshot,latest,last_metrics,history,routes)
-                    meta={'title':'Pixel 2 Session 1 Checkpoints','id':DATASET_SLUG,'licenses':[{'name':'other'}],'isPrivate':True}
-                    (snapshot/'dataset-metadata.json').write_text(json.dumps(meta,indent=2))
-                    cli=shutil.which('kaggle')
-                    if not cli:raise RuntimeError('Kaggle CLI unavailable; refusing local-only checkpoint')
-                    t0=time.monotonic()
-                    run_bounded('checkpoint_upload',[cli,'datasets','version','-p',str(snapshot),'-m',note,'-r','zip'],out,timeout=120,isolated_group=False)
-                    emit({'stage':'dataset_publish','step':step,'returncode':0,'duration_s':time.monotonic()-t0})
-                    shutil.rmtree(snapshot,ignore_errors=True)
-                    # Preproduction launcher independently verifies remote bytes. Production does so before pruning.
-                    if a.long:
-                        try:
-                            remote_root,remote_manifest=retrieve(DATASET_SLUG,out/'remote-verify',latest['sha256'],identity,timeout=240)
-                            unverified_publications=0
-                        except (RuntimeError,TimeoutError,OSError,ValueError) as exc:
-                            unverified_publications+=1
-                            emit({'stage':'remote_verification_deferred','step':step,'error':str(exc),'retained_rows':len(history),'consecutive':unverified_publications})
-                            if final or unverified_publications>=2:raise
-                            remote_root=None
-                        if remote_root is not None:
-                            if record is not None:
-                                try:
-                                    verified_catalog=verify_segment(remote_root,record,index)
-                                    tmp=ckpt_root/(CSV+'.tmp');shutil.copyfile(remote_root/CSV,tmp);os.replace(tmp,ckpt_root/CSV)
-                                    checkpoint._atomic_json(ckpt_root/CATALOG,index)
-                                    metric_catalog=verified_catalog;acknowledged=True
-                                    emit({'stage':'metric_segment_verified','step':step,'first_step':record['first_step'],'rows':record['rows'],'csv_sha256':record['csv_sha256']})
-                                except Exception as exc:
-                                    emit({'stage':'telemetry_verify_warning','step':step,'error':str(exc),'retained_rows':len(history)})
-                            shutil.rmtree(out/'remote-verify',ignore_errors=True)
-                            checkpoint.prune_local_generations(ckpt_root,keep=2)
-                            if acknowledged:history.clear()
-                            emit({'stage':'remote_verified','step':step,'sha256':latest['sha256'],'metric_buffer_rows':len(history),'telemetry_acknowledged':acknowledged})
-            except Exception as exc:
-                failure=f'{type(exc).__name__}: {exc}'
-                emit({'stage':'checkpoint_failure','step':step,'error':failure})
-            failures=[None]*2;dist.all_gather_object(failures,failure)
-            if any(failures):raise RuntimeError(f'Checkpoint failure across ranks: {failures}')
+                            emit({'stage':'telemetry_verify_warning','step':step,'error':str(exc),'retained_rows':len(history)})
+                    shutil.rmtree(out/'remote-verify',ignore_errors=True)
+                    checkpoint.prune_local_generations(ckpt_root,keep=2)
+                    if acknowledged:history.clear()
+                    emit({'stage':'remote_verified','step':step,'sha256':latest['sha256'],'metric_buffer_rows':len(history),'telemetry_acknowledged':acknowledged})
             dist.barrier()
             if a.long and publish:
                 # All ranks release only after rank zero completed durable verification.
@@ -239,7 +212,7 @@ def main():
                 if ack[0][0]:metric_catalog=ack[0][1];history.clear()
         begin=step;ts=time.monotonic();next_checkpoint=wall+CFG['checkpoint_seconds'];teacher_time=0.;student_time=0.;torch.cuda.reset_peak_memory_stats(d)
         while True:
-            stop=torch.tensor(int((a.steps and step-begin>=a.steps) or time.monotonic()-wall>=a.seconds-(480 if a.long else 20)),device=d);dist.all_reduce(stop,op=dist.ReduceOp.MAX)
+            stop=torch.tensor(int((a.steps and step-begin>=a.steps) or time.monotonic()-wall>=a.seconds-(360 if a.long else 20)),device=d);dist.all_reduce(stop,op=dist.ReduceOp.MAX)
             if stop.item():break
             tt=time.monotonic();rows=stream.take(32)[rank*16:(rank+1)*16];x=rows[:,:128].to(d);y=rows[:,1:].to(d);ps=[];ix=[];tails=[]
             with torch.no_grad():
@@ -282,7 +255,7 @@ def main():
                     while next_checkpoint<=time.monotonic():next_checkpoint+=CFG['checkpoint_seconds']
         if step==begin:raise RuntimeError('No optimizer progress')
         metrics={'validation':eval_model(dv),'test':eval_model(test_rows)};last_metrics={**row,**metrics}
-        if not a.control and (not a.long or history or unverified_publications):persist(publish=(a.long or a.publish_test),final=True)
+        if not a.control and (not a.long or history):persist(publish=(a.long or a.publish_test))
         latest=checkpoint._read_manifest(ckpt_root)['generations'][0] if not a.control else None
         emit({'stage':'complete','start_step':begin,'step':step,'identity':identity,'heldout':metrics,'checkpoint_sha':None if latest is None else latest['sha256'],'teacher_data_seconds':teacher_time,'student_seconds':student_time,'wall_seconds':time.monotonic()-wall,'tokens':(step-begin)*4096,'peak_alloc_gib':float(mem[0]),'peak_reserved_gib':float(mem[1])})
     finally:
