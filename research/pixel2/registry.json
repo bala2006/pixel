@@ -397,6 +397,14 @@
       "status": "COMPLETE / QUALITY PASS / EXACT REPLAY FAIL",
       "evidence": "research/pixel2/runs/qualification/v6/README.md",
       "notes": "Owner authorized retry after queued cancellation; same validated V4 notebook and pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37. Kernel 150752625 version 6; private T4 setting; 3300s cap; no measured results yet. B24 chunked 6088.945 supervised t/s, 5.111 GiB peak reserved, equal-data quality pass. Deterministic B24 4162.719 t/s quality pass. Four verified releases; candidate step11914 dataset v3 SHA 183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f. Replay pre optimizer mismatch, post model mismatch; all other fingerprint fields and loss/grad norm equal. No promotion."
+    },
+    {
+      "id": "qualification-v7",
+      "experiment": "Exact recovery and bounded live-source pilot",
+      "version": 7,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/qualification/v7/README.md",
+      "notes": "Pinned source 258e79c141028d5ae3242d348a1d4b6067e4b000; fix scheduler construction order, replay V6 exact historical next update, conditional two live-source segments with B24 deterministic original LR and full remote checkpoint verification. No promotion; no claim of 15–30 min uninterrupted training."
     }
   ]
 }
