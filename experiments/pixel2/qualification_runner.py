@@ -11,7 +11,13 @@ from pixel2.quality_guard import retention_failures
 
 DATA_SHA="710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379"
 MANIFEST_SHA="5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588"
-DATASET="sekhar826/pixel-2-qualification-v1-evidence"
+DATASET="sekhar826/pixel-2-qualification-v3-evidence"
+PRIOR=Path(__file__).resolve().parents[2]/"research/pixel2/runs/qualification/v2/observed-results.json"
+def prior_reports(path,inputs):
+    prior=json.loads(Path(path).read_text())
+    if prior["kernel_id"]!=150752625 or prior["version"]!=2 or prior["source"]!="cd0a0c0aa6ec07b1b997985dda674d5a2818763c" or len(prior["cases"])!=8:raise ValueError("Prior screening identity mismatch")
+    if any(prior["inputs"][k]!=inputs[k] for k in ("parent_sha256","data_sha256","manifest_sha256")):raise ValueError("Prior screening inputs differ")
+    return prior["cases"]
 def emit(stage,**kw):print(json.dumps(dict(stage=stage,**kw),allow_nan=False),flush=True)
 def matched_updates(batch):
     if 1344%(2*batch):raise ValueError("Incompatible matched-data batch")
@@ -97,21 +103,15 @@ def run():
     def summary(state,**kw):
         atomic_json(root/"summary.json",dict(state=state,source=source,attempts=len(attempts),receipts=receipts,production_authorized=False,streaming="NOT_RUN: finite prepared pool",sustained_15_30_min="NOT_RUN: finite prepared pool",**kw))
     try:
-        # First release is small (all evidence + already durable parent identity).
-        # Stop launching cases early enough to verify it by minute 15.
-        cutoff=next_deadline(start,last,end)-160
-        configs=[case("masked-b24","masked",24,measure=24),case("chunked-b24","masked",24,chunked=True,measure=24),case("masked-b32","masked",32,measure=24),case("chunked-b32","masked",32,chunked=True,measure=24),case("masked-b24-split","masked",24,measure=24,allocator="max_split_size_mb:128,garbage_collection_threshold:0.8"),case("masked-b32-split","masked",32,measure=24,allocator="max_split_size_mb:128,garbage_collection_threshold:0.8"),case("masked-b24-cache","masked",24,measure=24,empty_cache_every=4),case("masked-b16-fallback","masked",16,measure=24)]
-        for cfg in configs:
-            r,_=launch(cfg,"benchmark",cutoff,cap=75)
-            if r:reports.append(r);atomic_json(root/"screening-results.json",reports)
+        # Reuse actual archived screening, not another eight GPU processes.
+        reports=prior_reports(PRIOR,inp)
+        atomic_json(root/"prior-screening-results.json",dict(source=str(PRIOR.name),cases=reports,scope="historical measurements, not repeated in this session"))
         safe=sorted((r for r in reports if safe_result(r)),key=lambda r:r["supervised_tps"],reverse=True)
-        summary("SCREENING_COMPLETE",safe_candidates=[r["case"] for r in safe])
-        release()
+        summary("SCREENING_REUSED",safe_candidates=[r["case"] for r in safe])
+        release()  # Validate corrected publication before any GPU benchmark.
         if not safe:
             summary("NO_SAFE_CANDIDATE");release();return
-        # Second interval: intended-batch parity and repeated timing; select a
-        # candidate that actually meets both gates. Leave time for full upload/download.
-        due=next_deadline(start,last,end);cutoff=due-365
+        cutoff=next_deadline(start,last,end)-180
         selected=None
         for r in safe:
             cfg=r["case"]
@@ -122,14 +122,17 @@ def run():
         if selected is None:
             summary("NO_REPEAT_PARITY_SAFE_CANDIDATE");release();return
         summary("CANDIDATE_SCREENED",selected=selected)
-        # Release between stages, referencing the unchanged parent. This resets
-        # maximum elapsed time to the next full candidate publication.
         release()
-        due=next_deadline(start,last,end);cutoff=due-365
+        cutoff=next_deadline(start,last,end)-180
         ctrl=case("quality-control","baseline",16,updates=matched_updates(16))
         cand=changed(selected,"quality-candidate",updates=matched_updates(selected["batch"]),save=True)
-        control,cd=launch(ctrl,"quality",cutoff,cap=200)
-        candidate,qd=launch(cand,"quality",cutoff,cap=200)
+        control,cd=launch(ctrl,"quality",cutoff,cap=240)
+        if not control:
+            summary("CONTROL_INCONCLUSIVE",selected=selected);release();return
+        summary("CONTROL_EVALUATED",selected=selected,control=control)
+        release()
+        cutoff=next_deadline(start,last,end)-520
+        candidate,qd=launch(cand,"quality",cutoff,cap=300)
         if candidate and candidate.get("checkpoint"):
             checkpoint=qd/"checkpoints"/candidate["checkpoint"]["file"]
         if not control or not candidate:
@@ -146,7 +149,7 @@ def run():
         remote=release()
         # Independent new DDP process loads a full-byte-verified remote candidate,
         # then checks the next update against uninterrupted execution.
-        cutoff=next_deadline(start,last,end)-365
+        cutoff=next_deadline(start,last,end)-180
         replay,rd=launch(cand,"replay",cutoff,cap=105,resume=remote)
         expected=json.loads((qd/"expected-replay.json").read_text())
         replay_pass=bool(replay and replay==expected)
@@ -154,6 +157,10 @@ def run():
         # Profiling is not used in throughput rankings.
         launch(changed(selected,"candidate-profile",warm=2,measure=3),"profile",cutoff,cap=80)
         summary("BOUNDED_QUALIFICATION_COMPLETE" if quality_pass and replay_pass else "QUALIFICATION_INCONCLUSIVE",selected=selected,quality=comparison,exact_replay_pass=replay_pass)
+        # Final evidence-only version references the exact independently restored
+        # candidate in its earlier immutable version; replay/profile are isolated.
+        parent=dict(kind="verified_candidate",sha256=receipts[-1]["checkpoint_sha256"],dataset=DATASET+"/"+str(receipts[-1]["dataset_version"]),step=candidate["step"],original_parent=parent)
+        checkpoint=None
         release()
         emit("qualification_complete",quality_pass=quality_pass,exact_replay_pass=replay_pass,production_authorized=False)
     except BaseException as e:

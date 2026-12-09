@@ -37,7 +37,7 @@ def snapshot(root,stage,seq,parent,checkpoint=None):
             for p in (checkpoint,checkpoint.with_name(checkpoint.name+".sha256"),checkpoint.parent/"manifest.json"):
                 if not p.is_file():raise ValueError("Incomplete candidate checkpoint")
                 rel="checkpoint/"+p.name;names[rel]=digest(p);tf.add(p,arcname=rel,recursive=False)
-        manifest=dict(schema_version=1,sequence=seq,checkpoint_kind="candidate" if checkpoint else "durable_parent_reference",parent=parent,checkpoint_sha256=digest(checkpoint) if checkpoint else parent["sha256"],files=names,production_authorized=False)
+        manifest=dict(schema_version=1,sequence=seq,checkpoint_kind="candidate" if checkpoint else ("durable_candidate_reference" if parent.get("kind")=="verified_candidate" else "durable_parent_reference"),parent=parent,checkpoint_sha256=digest(checkpoint) if checkpoint else parent["sha256"],files=names,production_authorized=False)
         data=json.dumps(manifest,sort_keys=True,allow_nan=False).encode()
         import io
         info=tarfile.TarInfo("release-manifest.json");info.size=len(data);tf.addfile(info,io.BytesIO(data))
@@ -67,39 +67,75 @@ def verify_bundle(bundle,expected,extract=None):
             if h.hexdigest()!=want:raise ValueError("Member hash mismatch")
     return manifest
 
+def verify_expanded(root,expected,extract=None):
+    """Kaggle expands uploaded tar files into a directory. Verify each original member."""
+    root=Path(root)
+    mf=root/"release-manifest.json"
+    if mf.is_symlink() or not mf.is_file():raise ValueError("Expanded manifest missing")
+    manifest=json.loads(mf.read_text())
+    if manifest!=expected:raise ValueError("Expanded manifest mismatch")
+    names=set(manifest["files"])
+    if any(not isinstance(n,str) or Path(n).is_absolute() or ".." in Path(n).parts or n=="release-manifest.json" for n in names):raise ValueError("Unsafe manifest path")
+    actual={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    if actual!=names|{"release-manifest.json"}:raise ValueError("Expanded inventory mismatch")
+    if any(p.is_symlink() for p in root.rglob("*")):raise ValueError("Symlink in expanded release")
+    for name,want in manifest["files"].items():
+        p=root/name
+        if digest(p)!=want:raise ValueError("Expanded member SHA mismatch: "+name)
+        if extract is not None and name.startswith("checkpoint/"):
+            out=Path(extract)/Path(name).name;out.parent.mkdir(parents=True,exist_ok=True)
+            try:os.link(p,out)
+            except OSError:shutil.copyfile(p,out)
+    return manifest
+
+def verify_download(remote,meta,manifest,extract=None):
+    remote=Path(remote)
+    if json.loads((remote/"release-metadata.json").read_text())!=meta:raise ValueError("Stale release")
+    archive=remote/"release.tar"
+    if archive.is_file():
+        got=verify_bundle(archive,meta["sha256"],extract)
+        representation="original_tar"
+    else:
+        got=verify_expanded(remote/"release",manifest,extract)
+        representation="expanded_members"
+    if got!=manifest:raise ValueError("Manifest mismatch")
+    return representation
+
 def publish(root,work,dataset,seq,parent,deadline,checkpoint=None):
     work=Path(work);stage=work/("stage-"+str(seq));remote=work/("remote-"+str(seq));remote.mkdir(parents=True,exist_ok=False)
     m=snapshot(root,stage,seq,parent,checkpoint)
     meta=json.loads((stage/"release-metadata.json").read_text())
-    atomic_json(stage/"dataset-metadata.json",dict(id=dataset,title="Pixel 2 Qualification V1 Evidence",licenses=[{"name":"other"}],isPrivate=True))
+    atomic_json(stage/"dataset-metadata.json",dict(id=dataset,title="Pixel 2 Qualification V3 Evidence",licenses=[{"name":"other"}],isPrivate=True))
     # Each release is a new dataset version; no --public flag.
     action=["datasets","create","-p",str(stage),"-r","zip"] if seq==1 else ["datasets","version","-p",str(stage),"-m","qualification release "+str(seq)+" "+meta["sha256"][:12],"-r","zip"]
     upload_error=None
     try:cli(action,deadline,230)
     except (OSError,subprocess.SubprocessError,TimeoutError) as e:upload_error=type(e).__name__
-    # Ambiguous upload may have succeeded. Verify exact contents, never accept stale latest.
+    print(json.dumps(dict(stage="release_upload_attempt",sequence=seq,upload_error=upload_error)),flush=True)
+    # Kaggle expands release.tar on ingestion. Retrieve the exact version as a
+    # whole dataset, then validate all expanded bytes (or original tar if retained).
+    # Sequence numbers are dataset versions in this fresh, single-writer dataset.
+    versioned=dataset+"/"+str(seq)
     while time.monotonic()+15<deadline:
         try:
             for p in remote.glob("*"):
                 if p.is_dir():shutil.rmtree(p)
                 else:p.unlink()
-            cli(["datasets","download","-d",dataset,"-f","release-metadata.json","-p",str(remote),"--unzip","-o"],deadline,35)
-            if json.loads((remote/"release-metadata.json").read_text())!=meta:raise ValueError("Stale release")
-            cli(["datasets","download","-d",dataset,"-f","release.tar","-p",str(remote),"--unzip","-o"],deadline,160)
-            got=remote/"release.tar"
-            verified=verify_bundle(got,meta["sha256"],remote/"checkpoint")
-            if verified!=m or time.monotonic()>deadline:raise TimeoutError("Release failed or late")
+            cli(["datasets","download","-d",versioned,"-p",str(remote),"--unzip","-o"],deadline,240)
+            restored=work/("restored-"+str(seq))
+            shutil.rmtree(restored,ignore_errors=True)
+            representation=verify_download(remote,meta,m,restored)
             if checkpoint:
                 from pixel2.persistent_checkpoint import load_latest
-                state,entry=load_latest(remote/"checkpoint")
+                state,entry=load_latest(restored)
                 if entry["sha256"]!=m["checkpoint_sha256"]:raise ValueError("Wrong restored candidate")
                 del state
-            receipt=dict(sequence=seq,dataset=dataset,verification="FULL_BYTES_VERIFIED",bundle_sha256=meta["sha256"],checkpoint_sha256=m["checkpoint_sha256"],checkpoint_kind=m["checkpoint_kind"],upload_error=upload_error,verified_monotonic=time.monotonic())
+            if time.monotonic()>deadline:raise TimeoutError("Release verified too late")
+            receipt=dict(sequence=seq,dataset=dataset,dataset_version=seq,verification="FULL_BYTES_VERIFIED",representation=representation,local_bundle_sha256=meta["sha256"],checkpoint_sha256=m["checkpoint_sha256"],checkpoint_kind=m["checkpoint_kind"],upload_error=upload_error,verified_monotonic=time.monotonic())
             atomic_json(Path(root)/("release-"+str(seq)+".json"),receipt)
-            # Keep independent verified checkpoint, not the downloaded tar or staging copy.
-            got.unlink();shutil.rmtree(stage)
-            return receipt,remote/"checkpoint"
+            shutil.rmtree(remote);shutil.rmtree(stage)
+            return receipt,restored
         except (OSError,ValueError,KeyError,RuntimeError,TimeoutError,subprocess.SubprocessError) as e:
-            print(json.dumps(dict(stage="release_verify_retry",sequence=seq,error_type=type(e).__name__)),flush=True)
+            print(json.dumps(dict(stage="release_verify_retry",sequence=seq,error_type=type(e).__name__,returncode=getattr(e,"returncode",None),representation="full_dataset_version")),flush=True)
             time.sleep(min(3,max(0,deadline-time.monotonic())))
     raise RuntimeError("Remote release not verified before deadline; local evidence retained")
