@@ -507,9 +507,9 @@
       "id": "guarded-foundation-v2",
       "experiment": "Guarded eight-hour foundation with expanded QA retention",
       "version": 2,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
       "evidence": "research/pixel2/runs/guarded-foundation/v2/README.md",
-      "notes": "Owner authorized new larger QA retention gate. V6 step11914 parent; 256 unique held validation contexts, paired baseline, EM/F1/PPL, legacy four QA diagnostic only. Same seven equal domain loss and checkpoint/replay safeguards. Source c17f5739150c3169363b832690066179575bc155; Kaggle 28800s requested cap."
+      "notes": "Owner authorized new larger QA retention gate. V6 step11914 parent; 256 unique held validation contexts, paired baseline, EM/F1/PPL, legacy four QA diagnostic only. Same seven equal domain loss and checkpoint/replay safeguards. Source c17f5739150c3169363b832690066179575bc155; Kaggle 28800s requested cap. Kaggle kernel 150752625 version16, source cells match canonical notebook. CPU CI 48384676208 passed, PR24 merged. Private NvidiaTeslaT4 requested, 28800s requested timeout, 28560s internal budget. Actual allocation, expanded QA baseline and GPU timing not yet verified."
     }
   ]
 }
