@@ -1,0 +1,1016 @@
+{
+  "provider_status": "ERROR",
+  "qualification_state": "SCREENING_COMPLETE / REMOTE_VERIFICATION_FAILED",
+  "kernel_id": 150752625,
+  "version": 2,
+  "source": "cd0a0c0aa6ec07b1b997985dda674d5a2818763c",
+  "inputs": {
+    "stage": "inputs_verified",
+    "parent": "/tmp/pixel2-lab-inputs/dataset_v3/checkpoint-step-000000011886-2b25421bccdf.pt",
+    "parent_sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952",
+    "data": "/tmp/pixel2-lab-inputs/prepared/pixel2-balanced-ddp-smoke/prepared.json",
+    "data_sha256": "710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379",
+    "manifest_sha256": "5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588",
+    "source": "cd0a0c0aa6ec07b1b997985dda674d5a2818763c",
+    "pool_counts": {
+      "fineweb": 512,
+      "story": 512,
+      "qa": 3600,
+      "math": 512,
+      "science": 512,
+      "code": 512,
+      "reasoning": 512
+    },
+    "held": 272,
+    "scope": "Full parent SHA and prepared manifest row hashes; prepared whole-file SHA recorded, not independently pinned"
+  },
+  "environment": {
+    "stage": "environment",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "case": {
+      "id": "masked-b24",
+      "mode": "masked",
+      "batch": 24,
+      "warm": 3,
+      "measure": 24,
+      "bucket": 25
+    }
+  },
+  "cases": [
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "masked-b24",
+        "mode": "masked",
+        "batch": 24,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25
+      },
+      "updates": 24,
+      "supervised_tokens": 94265,
+      "supervised_tps": 6846.442974450034,
+      "padded_tps": 10709.691775743957,
+      "seconds": 13.768463471000018,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 13.768461170000023,
+          "step_seconds": [
+            0.5812751039999853,
+            0.5603671209999561,
+            0.5672328960000073,
+            0.560347054000033,
+            0.5598874549999664,
+            0.5513384900000347,
+            0.5486946280000211,
+            0.5496443399999862,
+            0.5551236819999872,
+            0.5763100899999927,
+            0.5579883209999821,
+            0.5483386829999972,
+            0.5550445409999725,
+            0.5579508510000437,
+            0.5702729659999477,
+            0.5539192680000156,
+            0.5547381040000232,
+            0.5950829569999883,
+            0.8424893279999992,
+            0.5579891129999623,
+            0.550772324000036,
+            0.5500946399999975,
+            0.55694949399998,
+            0.5465281040000036
+          ],
+          "peak_allocated_gib": 6.92551851272583,
+          "peak_reserved_gib": 13.283203125,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 13.768463471000018,
+          "step_seconds": [
+            0.5809014470000307,
+            0.5611841969999887,
+            0.5684310309999887,
+            0.5613531640000247,
+            0.5603519080000297,
+            0.5522578299999736,
+            0.5493076259999725,
+            0.5504062990000307,
+            0.5558732110000051,
+            0.5771270820000041,
+            0.5588752940000177,
+            0.5489684399999533,
+            0.5557023520000257,
+            0.5591730149999989,
+            0.5709315799999786,
+            0.554562696000005,
+            0.5561783939999714,
+            0.5956966759999887,
+            0.8430252809999956,
+            0.5589776830000233,
+            0.5516175520000388,
+            0.5505773560000193,
+            0.5576780800000165,
+            0.5474042899999745
+          ],
+          "peak_allocated_gib": 6.8847975730896,
+          "peak_reserved_gib": 13.79296875,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": false,
+      "max_reserved_gib": 13.79296875
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "chunked-b24",
+        "mode": "masked",
+        "batch": 24,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25,
+        "chunked": true
+      },
+      "updates": 24,
+      "supervised_tokens": 94265,
+      "supervised_tps": 6454.586309263495,
+      "padded_tps": 10096.72178240872,
+      "seconds": 14.604344179999998,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 14.604334698999992,
+          "step_seconds": [
+            0.6087214240000094,
+            0.6150434059999839,
+            0.60380587100002,
+            0.6082393240000101,
+            0.6134120969999799,
+            0.5972434649999627,
+            0.5971263499999964,
+            0.6009862480000265,
+            0.5975756029999957,
+            0.5944309749999661,
+            0.6022964329999922,
+            0.6278548760000149,
+            0.604619907999961,
+            0.6037272380000331,
+            0.6113578690000168,
+            0.6163751599999614,
+            0.5994923970000059,
+            0.6025319780000018,
+            0.6104658099999938,
+            0.6080486679999808,
+            0.6014965409999604,
+            0.6052821860000108,
+            0.6105037890000062,
+            0.6026135569999838
+          ],
+          "peak_allocated_gib": 4.8694586753845215,
+          "peak_reserved_gib": 5.111328125,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 14.604344179999998,
+          "step_seconds": [
+            0.6087223860000108,
+            0.6158963190000009,
+            0.6044065479999858,
+            0.6089721779999877,
+            0.6146643540000127,
+            0.5981960029999982,
+            0.5976019549999592,
+            0.601684296999963,
+            0.5980949229999624,
+            0.5947055020000107,
+            0.6030604840000251,
+            0.6286893070000019,
+            0.6049206359999744,
+            0.6046709909999777,
+            0.6120966459999977,
+            0.618450963999976,
+            0.6000508300000433,
+            0.6033778030000008,
+            0.6115247339999996,
+            0.6083299029999694,
+            0.6018403479999961,
+            0.6055173749999767,
+            0.6111179650000054,
+            0.6033798630000433
+          ],
+          "peak_allocated_gib": 4.8645853996276855,
+          "peak_reserved_gib": 5.029296875,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": true,
+      "max_reserved_gib": 5.111328125
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "masked-b32",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25
+      },
+      "updates": 24,
+      "supervised_tokens": 126125,
+      "supervised_tps": 8114.126561364958,
+      "padded_tps": 12648.58033678368,
+      "seconds": 15.543878819999975,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 15.54387029999998,
+          "step_seconds": [
+            0.6189777589999608,
+            0.9221718900000155,
+            0.6258365280000362,
+            0.6147751000000312,
+            0.6117145489999984,
+            0.6083937500000047,
+            0.6051618029999872,
+            0.6234714139999937,
+            0.6205766209999979,
+            0.6180977570000437,
+            0.6149711369999977,
+            0.6146661370000288,
+            0.625470512999982,
+            0.6377655530000084,
+            0.6161826420000125,
+            0.621969522000029,
+            0.6254586109999991,
+            0.6152202289999877,
+            0.6206804370000327,
+            0.6124406330000056,
+            0.619698910000011,
+            0.6408399210000084,
+            0.6145452320000118,
+            0.9280712259999859
+          ],
+          "peak_allocated_gib": 8.131410121917725,
+          "peak_reserved_gib": 13.77734375,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 15.543878819999975,
+          "step_seconds": [
+            0.6183234290000428,
+            0.9231336729999953,
+            0.6267933629999902,
+            0.6150803110000425,
+            0.6125151200000118,
+            0.6092653069999869,
+            0.6064743800000088,
+            0.6247099450000064,
+            0.6215309340000204,
+            0.6188642310000319,
+            0.6161040700000058,
+            0.615722102999996,
+            0.6259978369999999,
+            0.6381843180000146,
+            0.6172868969999854,
+            0.6229990740000062,
+            0.6263682990000348,
+            0.6165896100000055,
+            0.6217274910000015,
+            0.6127499190000094,
+            0.6201750660000016,
+            0.6213387810000199,
+            0.6179647069999987,
+            0.9289504490000127
+          ],
+          "peak_allocated_gib": 8.106296062469482,
+          "peak_reserved_gib": 13.873046875,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": false,
+      "max_reserved_gib": 13.873046875
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "chunked-b32",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25,
+        "chunked": true
+      },
+      "updates": 24,
+      "supervised_tokens": 126125,
+      "supervised_tps": 7547.658472222629,
+      "padded_tps": 11765.550342174403,
+      "seconds": 16.71048053700008,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 16.71048053700008,
+          "step_seconds": [
+            0.6934328520000008,
+            0.6974698679999847,
+            0.6973340990000452,
+            0.6846025569999483,
+            0.6842692289999377,
+            0.6856458329999668,
+            0.6903267339999957,
+            0.6966373679999833,
+            0.6920636360000572,
+            0.6955425229999719,
+            0.6895461300000534,
+            0.6898547900000267,
+            0.6954210149999653,
+            0.7224342140000317,
+            0.6883767289999696,
+            0.7014092059999939,
+            0.6966326960000515,
+            0.6910507530000132,
+            0.6994006810000428,
+            0.6961415750000697,
+            0.69045952700003,
+            0.687163815999952,
+            0.6834437229999821,
+            0.6961716239999305
+          ],
+          "peak_allocated_gib": 5.539750576019287,
+          "peak_reserved_gib": 5.8984375,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 16.71047862899991,
+          "step_seconds": [
+            0.6935433319999902,
+            0.6982298169999694,
+            0.6985781980000638,
+            0.6850244749999774,
+            0.6850535370000443,
+            0.6866343640000423,
+            0.6914852769999698,
+            0.6978568340000493,
+            0.6931379949999155,
+            0.696593825999912,
+            0.6905161910000288,
+            0.690474537,
+            0.6963210379999509,
+            0.7231886349999286,
+            0.6896648350000305,
+            0.7025157949999539,
+            0.6977134619999106,
+            0.6923039099999642,
+            0.6999144650000062,
+            0.6979867999999669,
+            0.6913670440000033,
+            0.6874300560000393,
+            0.6845253430000184,
+            0.6974201760000369
+          ],
+          "peak_allocated_gib": 5.5383124351501465,
+          "peak_reserved_gib": 5.857421875,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": true,
+      "max_reserved_gib": 5.8984375
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "masked-b24-split",
+        "mode": "masked",
+        "batch": 24,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25,
+        "allocator": "max_split_size_mb:128,garbage_collection_threshold:0.8"
+      },
+      "updates": 24,
+      "supervised_tokens": 94265,
+      "supervised_tps": 6558.947977769769,
+      "padded_tps": 10259.971707526855,
+      "seconds": 14.371969455999988,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 14.371962941999982,
+          "step_seconds": [
+            0.5536105190000171,
+            0.5546166389999598,
+            0.610223354000027,
+            0.5523037140000042,
+            0.6011647279999579,
+            0.6145580049999353,
+            0.584392159999993,
+            0.6063433760000407,
+            0.6411329950000209,
+            0.6227250350000304,
+            0.5967989920000036,
+            0.5455593970000336,
+            0.5966999409999971,
+            0.6211993800000073,
+            0.6521495540000615,
+            0.5481122039999491,
+            0.5975145159999329,
+            0.5494109670000853,
+            0.6190569639999239,
+            0.6135009980000632,
+            0.5414951870000095,
+            0.6286747829999513,
+            0.6280425420000029,
+            0.6336782089999815
+          ],
+          "peak_allocated_gib": 6.944023609161377,
+          "peak_reserved_gib": 14.32421875,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 14.371969455999988,
+          "step_seconds": [
+            0.5533875360000593,
+            0.5557772470000373,
+            0.6110867209999924,
+            0.5528710739999951,
+            0.6021255439999322,
+            0.6147667910000791,
+            0.5853362730000526,
+            0.6066680270000688,
+            0.6416010110000343,
+            0.6228844429999754,
+            0.5974748159999308,
+            0.5460041420000152,
+            0.5971388189999516,
+            0.6214856329999066,
+            0.6524109429999498,
+            0.5492052650000687,
+            0.5980990790000078,
+            0.5494031330000553,
+            0.6196445350000204,
+            0.6152236559998983,
+            0.5424092780000365,
+            0.6291473999999653,
+            0.6285480169999573,
+            0.6340609349999795
+          ],
+          "peak_allocated_gib": 6.897889614105225,
+          "peak_reserved_gib": 14.32421875,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": false,
+      "max_reserved_gib": 14.32421875
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "masked-b32-split",
+        "mode": "masked",
+        "batch": 32,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25,
+        "allocator": "max_split_size_mb:128,garbage_collection_threshold:0.8"
+      },
+      "updates": 24,
+      "supervised_tokens": 126125,
+      "supervised_tps": 7482.251705635472,
+      "padded_tps": 11663.592018565541,
+      "seconds": 16.856556683999997,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 16.8565546640001,
+          "step_seconds": [
+            0.704582463999941,
+            0.7162865029999921,
+            0.7014117749999969,
+            0.672268995999957,
+            0.6490074580000282,
+            0.615233834000037,
+            0.6982522950000885,
+            0.721852881000018,
+            0.6918439439999702,
+            0.7318778049999537,
+            0.6206473089999918,
+            0.6851448030000711,
+            0.7268240600000127,
+            0.7648444710000604,
+            0.6944556380000222,
+            0.7242715690000523,
+            0.7178648889999977,
+            0.7295128240000395,
+            0.7226441709999563,
+            0.6704334359999393,
+            0.7035196189999624,
+            0.6670901600000434,
+            0.7411994660000119,
+            0.72273025100003
+          ],
+          "peak_allocated_gib": 8.153976917266846,
+          "peak_reserved_gib": 14.267578125,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 16.856556683999997,
+          "step_seconds": [
+            0.7044771460000447,
+            0.7171191029999591,
+            0.7021978110000191,
+            0.6732475490000525,
+            0.650065462999919,
+            0.6159651230000236,
+            0.6990993970000545,
+            0.7230695900000228,
+            0.6930464980000579,
+            0.7327632159999666,
+            0.6218672089999018,
+            0.6856615220000322,
+            0.7276903729999731,
+            0.7662656780000816,
+            0.6952744969999003,
+            0.7250746679999338,
+            0.7159862830000066,
+            0.7292836819999593,
+            0.7233481660000507,
+            0.6717032990000007,
+            0.7040899529999933,
+            0.6678489319999699,
+            0.7415854990000526,
+            0.7234747459999653
+          ],
+          "peak_allocated_gib": 8.12003469467163,
+          "peak_reserved_gib": 14.3125,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": false,
+      "max_reserved_gib": 14.3125
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "masked-b24-cache",
+        "mode": "masked",
+        "batch": 24,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25,
+        "empty_cache_every": 4
+      },
+      "updates": 24,
+      "supervised_tokens": 94265,
+      "supervised_tps": 6106.6213634848355,
+      "padded_tps": 9552.410330175779,
+      "seconds": 15.43652281499999,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 15.43651945199997,
+          "step_seconds": [
+            0.7326927249999926,
+            0.6819060639999179,
+            0.575346728999989,
+            0.5542966190000698,
+            0.7020724910000808,
+            0.6750591909999457,
+            0.5444412709999824,
+            0.5769073520000347,
+            0.7724954379999645,
+            0.6704637359999879,
+            0.5535913139999593,
+            0.542852143999994,
+            0.8137148350000416,
+            0.6790475070000639,
+            0.5593417679999675,
+            0.5538123460000861,
+            0.7338024539999424,
+            0.6941653530000167,
+            0.5885673880000013,
+            0.5470104659999606,
+            0.7308493939999607,
+            0.6852913789999775,
+            0.5643354619999172,
+            0.5477278229999456
+          ],
+          "peak_allocated_gib": 6.924414157867432,
+          "peak_reserved_gib": 12.52734375,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 15.43652281499999,
+          "step_seconds": [
+            0.6801963299999443,
+            0.682792500000005,
+            0.5758772970000336,
+            0.5551131309999846,
+            0.7712152689999812,
+            0.6760103340000114,
+            0.545681725999998,
+            0.577819120000072,
+            0.7973681839999927,
+            0.6710654629999908,
+            0.5541684129999567,
+            0.5440643070000988,
+            0.7245617319999837,
+            0.6797601860000668,
+            0.5548571229999197,
+            0.5548923500000456,
+            0.7206187640000508,
+            0.6950877180000816,
+            0.5892065530000536,
+            0.5477112759999727,
+            0.7294017660000236,
+            0.6860733899999332,
+            0.5646209159999671,
+            0.5481866100000161
+          ],
+          "peak_allocated_gib": 6.872029781341553,
+          "peak_reserved_gib": 12.416015625,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": true,
+      "max_reserved_gib": 12.52734375
+    },
+    {
+      "stage": "case_complete",
+      "case": {
+        "id": "masked-b16-fallback",
+        "mode": "masked",
+        "batch": 16,
+        "warm": 3,
+        "measure": 24,
+        "bucket": 25
+      },
+      "updates": 24,
+      "supervised_tokens": 62484,
+      "supervised_tps": 4902.571251498754,
+      "padded_tps": 7713.052370324138,
+      "seconds": 12.745148779000033,
+      "ranks": [
+        {
+          "rank": 0,
+          "seconds": 12.745145138999987,
+          "step_seconds": [
+            0.5405468980000023,
+            0.5316038009999602,
+            0.5331493339999724,
+            0.5326705830000265,
+            0.528039261999993,
+            0.5318416699999489,
+            0.5748264420000169,
+            0.5256213949999164,
+            0.5272569249999606,
+            0.5254028780000226,
+            0.5264877099999694,
+            0.5297980139999936,
+            0.5263319050000064,
+            0.5334850509999569,
+            0.5321643220000851,
+            0.5188230050000584,
+            0.5167077870000867,
+            0.5234377030000132,
+            0.5291264519999004,
+            0.5184888289999208,
+            0.5170911260000821,
+            0.5241230550000182,
+            0.5183333850000054,
+            0.5245390519999091
+          ],
+          "peak_allocated_gib": 5.488002300262451,
+          "peak_reserved_gib": 9.787109375,
+          "retries": 0
+        },
+        {
+          "rank": 1,
+          "seconds": 12.745148779000033,
+          "step_seconds": [
+            0.5402234040000167,
+            0.5325650810000297,
+            0.5336006200000156,
+            0.5332932119999896,
+            0.5288044970000101,
+            0.5323145620000105,
+            0.5755008920000364,
+            0.5266648079999641,
+            0.5278796220000004,
+            0.525883967000027,
+            0.526931396000009,
+            0.5302544889999581,
+            0.526760457000023,
+            0.5341740540000046,
+            0.5328191109999807,
+            0.5194758279999405,
+            0.5168973759999744,
+            0.52379798700008,
+            0.5300353689999611,
+            0.518530821000013,
+            0.5177043970001023,
+            0.5242852459999767,
+            0.5188172220000524,
+            0.5255509859999847
+          ],
+          "peak_allocated_gib": 5.522032260894775,
+          "peak_reserved_gib": 9.779296875,
+          "retries": 0
+        }
+      ],
+      "profile": false,
+      "checkpoint_io": false,
+      "production_authorized": false,
+      "safe": true,
+      "max_reserved_gib": 9.787109375
+    }
+  ],
+  "quota_used_seconds": 55219.6733705,
+  "quota_delta_seconds": 905.3269999999975,
+  "quota_remaining_seconds": 52780.3266295,
+  "remote": {
+    "dataset": "sekhar826/pixel-2-qualification-v1-evidence",
+    "id": 14200982,
+    "version": 1,
+    "status": "READY",
+    "inventory": [
+      {
+        "name": "release-metadata.json",
+        "creation_date": "2026-12-09T12:06:33.427Z",
+        "total_bytes": "211"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "creation_date": "2026-12-09T12:06:33.551Z",
+        "total_bytes": "2945"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.540Z",
+        "total_bytes": "5280"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.534Z",
+        "total_bytes": "1374"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.646Z",
+        "total_bytes": "2158"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.551Z",
+        "total_bytes": "179719"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.551Z",
+        "total_bytes": "5273"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.540Z",
+        "total_bytes": "1375"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.534Z",
+        "total_bytes": "2148"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.551Z",
+        "total_bytes": "232308"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "creation_date": "2026-12-09T12:06:33.546Z",
+        "total_bytes": "790"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.540Z",
+        "total_bytes": "5482"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.646Z",
+        "total_bytes": "1366"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.557Z",
+        "total_bytes": "2141"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.579Z",
+        "total_bytes": "126943"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.551Z",
+        "total_bytes": "5493"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.546Z",
+        "total_bytes": "2559"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.646Z",
+        "total_bytes": "2133"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.646Z",
+        "total_bytes": "179501"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.551Z",
+        "total_bytes": "5441"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.557Z",
+        "total_bytes": "1372"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.646Z",
+        "total_bytes": "2167"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.562Z",
+        "total_bytes": "179620"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.563Z",
+        "total_bytes": "5528"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.568Z",
+        "total_bytes": "1379"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.562Z",
+        "total_bytes": "2219"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.568Z",
+        "total_bytes": "179702"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.568Z",
+        "total_bytes": "5220"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.563Z",
+        "total_bytes": "1376"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.562Z",
+        "total_bytes": "2136"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.579Z",
+        "total_bytes": "232384"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/execution.log.txt",
+        "creation_date": "2026-12-09T12:06:33.546Z",
+        "total_bytes": "5524"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T12:06:33.568Z",
+        "total_bytes": "1382"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/result.json",
+        "creation_date": "2026-12-09T12:06:33.646Z",
+        "total_bytes": "2209"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T12:06:33.573Z",
+        "total_bytes": "232418"
+      },
+      {
+        "name": "release/evidence/screening-results.json",
+        "creation_date": "2026-12-09T12:06:33.557Z",
+        "total_bytes": "18708"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "creation_date": "2026-12-09T12:06:33.551Z",
+        "total_bytes": "943"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "creation_date": "2026-12-09T12:06:33.568Z",
+        "total_bytes": "4732"
+      }
+    ],
+    "full_bytes_verified": false,
+    "diagnosis": "Kaggle expanded release.tar to release/evidence/* and release/release-manifest.json; the literal release.tar file requested by verifier does not exist in remote inventory. Exact CLI stderr was suppressed. No full byte verification."
+  },
+  "artifact_inventory": [
+    "pixel2-qualification/attempts.json",
+    "pixel2-qualification/chunked-b24-benchmark/execution.log.txt",
+    "pixel2-qualification/chunked-b24-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b24-benchmark/result.json",
+    "pixel2-qualification/chunked-b24-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/chunked-b32-benchmark/execution.log.txt",
+    "pixel2-qualification/chunked-b32-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/chunked-b32-benchmark/result.json",
+    "pixel2-qualification/chunked-b32-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/failure.json",
+    "pixel2-qualification/inputs.json",
+    "pixel2-qualification/masked-b16-fallback-benchmark/execution.log.txt",
+    "pixel2-qualification/masked-b16-fallback-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/masked-b16-fallback-benchmark/result.json",
+    "pixel2-qualification/masked-b16-fallback-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/masked-b24-benchmark/execution.log.txt",
+    "pixel2-qualification/masked-b24-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/masked-b24-benchmark/result.json",
+    "pixel2-qualification/masked-b24-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/masked-b24-cache-benchmark/execution.log.txt",
+    "pixel2-qualification/masked-b24-cache-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/masked-b24-cache-benchmark/result.json",
+    "pixel2-qualification/masked-b24-cache-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/masked-b24-split-benchmark/execution.log.txt",
+    "pixel2-qualification/masked-b24-split-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/masked-b24-split-benchmark/result.json",
+    "pixel2-qualification/masked-b24-split-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/masked-b32-benchmark/execution.log.txt",
+    "pixel2-qualification/masked-b32-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/masked-b32-benchmark/result.json",
+    "pixel2-qualification/masked-b32-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/masked-b32-split-benchmark/execution.log.txt",
+    "pixel2-qualification/masked-b32-split-benchmark/gpu-telemetry.jsonl",
+    "pixel2-qualification/masked-b32-split-benchmark/result.json",
+    "pixel2-qualification/masked-b32-split-benchmark/sample-ledger.jsonl",
+    "pixel2-qualification/screening-results.json",
+    "pixel2-qualification/summary.json"
+  ],
+  "not_run": [
+    "intended-batch parity",
+    "repeat confirmation",
+    "matched-data quality",
+    "candidate checkpoint",
+    "independent replay",
+    "profile",
+    "production streaming",
+    "sustained training"
+  ],
+  "production_authorized": false
+}

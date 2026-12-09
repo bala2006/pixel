@@ -362,9 +362,9 @@
       "id": "qualification-v2",
       "experiment": "Consolidated qualification",
       "version": 2,
-      "status": "RUNNING AT STATUS CHECK",
+      "status": "ERROR / SCREENING COMPLETE / REMOTE VERIFY FAILED",
       "evidence": "research/pixel2/runs/qualification/v2/README.md",
-      "notes": "Same validated notebook and source cd0a0c0aa6ec07b1b997985dda674d5a2818763c; kernel 150752625 version 2. Owner authorized retry after queued cancellation. 3300s cap, private T4 setting. No measured GPU results or verified remote release yet."
+      "notes": "Same validated notebook and source cd0a0c0aa6ec07b1b997985dda674d5a2818763c; kernel 150752625 version 2. Owner authorized retry after queued cancellation. 3300s cap, private T4 setting. No measured GPU results or verified remote release yet. Eight timed cases completed; chunked B32 7547.658 supervised t/s and peak reserved 5.898 GiB, no retries. Private evidence dataset v1 READY, tar auto-expanded; literal archive unavailable, full-byte verification failed. No quality or replay, no new checkpoint promoted."
     }
   ]
 }
