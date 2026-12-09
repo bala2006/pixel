@@ -1,0 +1,264 @@
+{
+  "step": 11927,
+  "rows": [
+    [
+      {
+        "domain": "math",
+        "sha": "91cfcac0e7ad57bf5186c652eeb0ea9c60ae00e664c0215e11c5912fe024a8cb",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "5fc0ac37f639470d01efdc132cdf070fde3bdcba818e10540ce67033a38be6ae",
+        "start": 89
+      },
+      {
+        "domain": "code",
+        "sha": "2a0f4f2479b76bbff011748e93db9a24d6d86d22f1794386fd9f1274b0f031e0",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "fce6391b319b811d704c3cfd4051dd48a6baac99975ca23dcb4ee6cd0faca5f3",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "927797fe49f32d1b85bce008a16549c8ff55e11f7317d895940bd6d3562ae032",
+        "start": 81
+      },
+      {
+        "domain": "code",
+        "sha": "a8c61467d552268a8a4695957b4da9664472dd6bc526b0568cfea84aed3470a6",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "069f919dd23cff251ee58276ccf17e2de6c5735a717a307db0ccf15f3c72ba07",
+        "start": 92
+      },
+      {
+        "domain": "science",
+        "sha": "b2de0855acfa798675d0819a4eaf45e2d6553ccb2347f4838127f65dd1a3270b",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "65d0b5f440f23828b4dec4ca3e3e34fe12842a6692457cca7edc92f595396825",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "83bfa50d14ba3102fcd4b1fc68095bf033b1047cc54910553cafde9c554244b3",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "c7b269a22a4d7667139795a444de30c6c5dd437533d0e90de92f9575630b707f",
+        "start": 52
+      },
+      {
+        "domain": "fineweb",
+        "sha": "b71c3fede38a5e6ad556e978f4aa4635f9cd41f1d53050e2b522525af200605b",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "f1eed004e582a984e0c98f960ed2b509d3f2bde12208207d71835bf317678859",
+        "start": 53
+      },
+      {
+        "domain": "math",
+        "sha": "270c7af4f54cc4dd7d7915f28ebaa6afc53247db3ae27cc825e072d0c9026a65",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "eab98e0473c3dba67e63f88b6aae498c6d44db2b28101520e16a2ff3c2860542",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "cd8270fc10026ec14550f8113dcafdd6534a2bc7d789f56f9e5668e63b6505ab",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "406b0504a060d357acaad7e8c326f756ffa586d7717f3ebf42af6618336dee3d",
+        "start": 52
+      },
+      {
+        "domain": "science",
+        "sha": "3f7c25086bfc9d9f39b551015b7caa64d5d41de95553f32d1021839ae5ca503d",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "d0f6f4fa5535c1cf0c55ef8711898bc6015ba7727de0cf819ad8863e5ac72f4b",
+        "start": 53
+      },
+      {
+        "domain": "code",
+        "sha": "fd80b749bcc3e58053e8cbfe7b0dba74e466f47dbf89d45f30e2ffffabad73ef",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "8fe91508fedcb9b958522e067e4fca12927ba7f8f514ea289cec0780e53df860",
+        "start": 98
+      },
+      {
+        "domain": "qa",
+        "sha": "452653ad9d77db261f9a49b68e913f4936c0d65a110073ab8731d40b3229e8b4",
+        "start": 92
+      },
+      {
+        "domain": "science",
+        "sha": "98e5c33390081846542013d630c5ed59412420c0e7de562758b9d85bcf499c18",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "7bca913b2d3de6a263a09125be9283998b6d5c812c877b62904d235c868bea9c",
+        "start": 0
+      }
+    ],
+    [
+      {
+        "domain": "science",
+        "sha": "d5982ba117407ed199ecad5559ee48ea9a81babffa7ee2d2903f225a3fd3c013",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "94cfcd3dcec6b2cc63cf98559e497b1e1204f8ac82488ecb1ad8d66ebe2f1f51",
+        "start": 32
+      },
+      {
+        "domain": "reasoning",
+        "sha": "5c8f61cc198d6d8ed711117be82e18c211487943ba83eacacecc41ef0f0fd168",
+        "start": 31
+      },
+      {
+        "domain": "reasoning",
+        "sha": "1a8011902ee659cc1008a628520afab9fdfdbf05726d97a25bb6fbed918d9c0d",
+        "start": 54
+      },
+      {
+        "domain": "qa",
+        "sha": "92d9e54b6973dcd52d380826ab194422154cab4ecc3dc2231d94bdccd3e48d7a",
+        "start": 101
+      },
+      {
+        "domain": "qa",
+        "sha": "abf9aaa6f1f8e0d83334012633f05c92d12e436ee644eb798a46bee38e65e6af",
+        "start": 101
+      },
+      {
+        "domain": "story",
+        "sha": "3aa729fa3086864034cd54457225a07ecc055fdc9227553672f305e4b3dba6f0",
+        "start": 0
+      },
+      {
+        "domain": "science",
+        "sha": "4688a75da931225559eeec1f9f29aef86c44160434750ae84432596043e2444f",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "606f6fdf8278213b1bd3d3ffb863a2407ff47f588532878cb82676bec1de88f7",
+        "start": 53
+      },
+      {
+        "domain": "qa",
+        "sha": "f6649c6c9a1a0bb00d444607c197dac4d2cc965653c3cd325c32a6917bfbab93",
+        "start": 105
+      },
+      {
+        "domain": "fineweb",
+        "sha": "fc796f6b3dfb4b759943e28f42a8213c91de393b4eb625164ee6ad32ce8adf64",
+        "start": 0
+      },
+      {
+        "domain": "code",
+        "sha": "ab9e9786021ebda37681dcf858357216070bca1ff519c5bb083ddead18c94d2d",
+        "start": 0
+      },
+      {
+        "domain": "code",
+        "sha": "3aefc83b5aef97b4f7221459aafb1fc1686ee3ae570364691ce0f92b966dd3c0",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "c8e272d1186efd74033656ccfe56082893eb5a997040cd37ce7896f2db2ad97e",
+        "start": 110
+      },
+      {
+        "domain": "math",
+        "sha": "7948def4a93943c02297fb040e271c5089d7b786c6e2da5f60b7fe3678543868",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "03479528d51ff148cadfed217dada753ec17dc09068637a7516c5dce542c9a70",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "e352f0358e16209be2dd9ef7bb8eb25418e247c57d99d444a97847296b499c74",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "9933bf59c72ef515679c20eac7ee00f3d5f8790fe4e7f5347330736aa963959d",
+        "start": 0
+      },
+      {
+        "domain": "code",
+        "sha": "efc987cc566f4c6c4b72a5a05f8f7a589de13cb608580351f9f62b068ae4fcb9",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "3d6dee9005b2dbfd06405dffd5c3305dbce598e943a39d0ed38158f9c83d675d",
+        "start": 108
+      },
+      {
+        "domain": "story",
+        "sha": "bb40851e63c35db42122ef5f25159be0c239dc4351d0977f9ea2e6dbe59915d4",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "90a5006132a44360bb905d606e1b89cf1cc208b3a1bf05d027e4973e74aa9938",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "4c5275d31f0d8fff60b3878151c8ad57abe0f01af3d209063ea285b4eff0f400",
+        "start": 0
+      },
+      {
+        "domain": "science",
+        "sha": "7d90dfd7281d2e4a34f67c5e14ab264320ebe069ad13eb452c40b8e44bd0668f",
+        "start": 0
+      }
+    ]
+  ],
+  "loss": 2.970452308654785,
+  "grad_norm": 2.3942770957946777,
+  "model_sha256": "f7489ecc06e9c88dbc53dc6b6426a0d5a792b93842dc3c56a84b0e51d6ad3fa3",
+  "optimizer": [
+    "98dd70597aeaaae295a40ec028c544594f84be1d6d1e31a9b9a86a33676f470b",
+    "98dd70597aeaaae295a40ec028c544594f84be1d6d1e31a9b9a86a33676f470b"
+  ],
+  "scheduler": "d4e573fee640885cc75a5cc3303755432b2e8e34f8e5b4546ffd3e68bb82d4eb",
+  "scaler": "ecdfb0736fca9bca0f680603cf158f8cde2cb78f0d170a06936a6775c5af5f28",
+  "rng": [
+    "de5c979dee786f21a2343f4e4477219ac2923f9e5bf0256181db08b184ed7281",
+    "d5a9cfa35e7391e2b03381c1df2430fb91a0343d723d2ec0ff6dff60146c27d9"
+  ],
+  "cursor_sha256": "f6c0724647daa377dbc32e5e8ffb9463af4c10b2d01eb4758cdfc97c1edd3b5f",
+  "lr": 0.0001
+}
