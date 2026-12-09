@@ -1,0 +1,15 @@
+{
+  "kernel_id": 150752625,
+  "version": 13,
+  "provider_status": "RUNNING",
+  "source_commit": "a5fc7ea05288b7c0e25b72bc225a5b087f8ea49a",
+  "merge_commit": "2871489ed01a5d172ae1637e9fbe227b86ee4b12",
+  "ci_workflow": 48370682280,
+  "source_roundtrip_match": true,
+  "session_timeout_seconds": 3300,
+  "release_interval_seconds": 900,
+  "requested_machine_shape": "NvidiaTeslaT4",
+  "actual_gpu_count": null,
+  "private": true,
+  "production_authorized": false
+}
