@@ -87,3 +87,8 @@ def test_continuation_notebook_compiles():
     n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v3.ipynb").read_text())
     for cell in n["cells"]:
         if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v3","exec")
+
+def test_convergence_entrypoints_compile():
+    path=Path(__file__).resolve().parents[2]/"experiments/pixel2"
+    for name in ("convergence_worker.py","convergence_runner.py"):
+        compile((path/name).read_text(),name,"exec")
