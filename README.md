@@ -9,7 +9,7 @@ Research toward a compact nested multimodal language model for Android and local
 
 ## Integration branch
 
-**`pixel-2-research-plan` is the canonical integration branch for all Pixel 2 models.** Create feature branches from it and open PRs back into it. Do not merge Pixel 2 work into `master`. See [contribution policy](docs/pixel2/CONTRIBUTING.md) and [research handoff](docs/pixel2/HANDOFF.md).
+**`master` is the canonical integration branch for Pixel 1 and all Pixel 2 models.** Create short-lived feature branches from it only when necessary, merge reviewed changes into `master`, and remove redundant merged branches. Historical experiment revisions remain pinned by commit SHA. See [contribution policy](docs/pixel2/CONTRIBUTING.md) and [research handoff](docs/pixel2/HANDOFF.md).
 
 ## Repository
 
