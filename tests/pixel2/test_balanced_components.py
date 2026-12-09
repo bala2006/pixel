@@ -37,7 +37,7 @@ class BalancedTests(unittest.TestCase):
     def test_cursor_counts_match_all_batch_sizes(self):
         for batch in range(7,49):
             for world in (1,2,3):
-                p=pools(160)
+                p={k:[dict(kind=k,ids=[1,3+1000*j+i,2],start=i%2) for i in range(160)] for j,k in enumerate(DOMAINS)}
                 c=BalancedCursor(p,batch_per_rank=batch,world_size=world)
                 for _ in range(5):
                     c.commit(c.plan())
