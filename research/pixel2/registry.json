@@ -486,6 +486,14 @@
       "status": "COMPLETE / MODEL UPDATE EXACT EXCEPT CURSOR / PROCESS EXIT PASS / QA RETENTION FAIL / CHECKPOINT VERIFIED",
       "evidence": "research/pixel2/runs/qualification/v13/README.md",
       "notes": "Owner authorized next run. Source a5fc7ea05288b7c0e25b72bc225a5b087f8ea49a; restore V12 step11926, verify archived step11927 reference, direct rank launcher requiring actual OS exit codes; independent V6 half-LR QA arm. Nonproduction. Kaggle kernel 150752625 version 13; code matches canonical notebook. CPU CI 48370682280 passed; PR22 merged. Private T4 setting, 3300s cap; actual allocation/results unverified. Restored V12 exact next update matches every field except cursor_sha256; nonzero exit on mismatch. Quality arm 28/28 steps at 5e-5, 102427 supervised tokens, 1835.129 t/s including 29.566s source wait, zero retries, 5.246 GiB reserved. Actual rank OS return codes [0,0]. Flash and Pro QA PPL retention failed, Flash QA exact 2/4→1/4, Pro1/4 unchanged. Four FULL_BYTES_VERIFIED releases; private dataset14211160 v4 Ready, step11942 SHA57a1fdae8e717cdef5ac86420537701b7bc996e4955a8221225a78ca741ce4ae. No promotion."
+    },
+    {
+      "id": "guarded-foundation-v1",
+      "experiment": "Guarded eight-hour seven-domain foundation training",
+      "version": 1,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/guarded-foundation/v1/README.md",
+      "notes": "Owner explicitly authorized eight-hour training budget. Pinned source a19480d402be5adbc2044ead6240aad4074abe45; V6 step11914 quality-passing candidate; raw-offset cursor, QA rehearsal, equal domain loss, 8-update initial gate followed by three exact next-update replays. Fail closed on any error, quality regression, exhausted source or missed remote verification. 28800s notebook cap, 28560s internal budget, <=900s independently verified checkpoint intervals. No unconditional promotion."
     }
   ]
 }
