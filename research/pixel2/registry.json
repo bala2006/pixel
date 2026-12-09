@@ -523,9 +523,9 @@
       "id": "guarded-foundation-v3",
       "experiment": "Guarded eight-hour foundation with durable buffered stream recovery",
       "version": 3,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
       "evidence": "research/pixel2/runs/guarded-foundation/v3/README.md",
-      "notes": "Owner authorized immediate retry. Reuse verified V17 step11922 and existing QA panel/baseline. Migrate without training; freeze three future batches and complete cursor states; verify independent full replay. Same loss/QA gates and <=900s remote releases. Source 83aeda040943fdb3e47528c14579233966a20c9b; 28800s cap."
+      "notes": "Owner authorized immediate retry. Reuse verified V17 step11922 and existing QA panel/baseline. Migrate without training; freeze three future batches and complete cursor states; verify independent full replay. Same loss/QA gates and <=900s remote releases. Source 83aeda040943fdb3e47528c14579233966a20c9b; 28800s cap. Kaggle kernel150752625 version18; source cells match canonical notebook. CPU CI48391551059 passed, PR25 merged. Private NvidiaTeslaT4 requested, 28800s requested timeout, 28560s internal budget. GPU migration/recovery and actual runtime unverified."
     }
   ]
 }
