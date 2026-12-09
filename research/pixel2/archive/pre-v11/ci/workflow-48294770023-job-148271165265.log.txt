@@ -1,0 +1,308 @@
+﻿2026-12-09T11:46:26.3166786Z Current runner version: '2.338.2'
+2026-12-09T11:46:26.3193414Z ##[group]Runner Image Provisioner
+2026-12-09T11:46:26.3194176Z Hosted Compute Agent
+2026-12-09T11:46:26.3194731Z Version: 20261111.635
+2026-12-09T11:46:26.3195256Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T11:46:26.3195856Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T11:46:26.3196536Z Worker ID: {67afaaf2-cb00-495a-9175-6b6908674dd7}
+2026-12-09T11:46:26.3197120Z Region: westus2
+2026-12-09T11:46:26.3197627Z Cloud: Azure
+2026-12-09T11:46:26.3198088Z ##[endgroup]
+2026-12-09T11:46:26.3199409Z ##[group]Operating System
+2026-12-09T11:46:26.3200082Z Ubuntu
+2026-12-09T11:46:26.3200506Z 26.04.1
+2026-12-09T11:46:26.3200961Z LTS
+2026-12-09T11:46:26.3201390Z ##[endgroup]
+2026-12-09T11:46:26.3202085Z ##[group]Runner Image
+2026-12-09T11:46:26.3202687Z Image: ubuntu-26.04
+2026-12-09T11:46:26.3203159Z Version: 20261129.15.1
+2026-12-09T11:46:26.3204343Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T11:46:26.3205715Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T11:46:26.3206599Z ##[endgroup]
+2026-12-09T11:46:26.3207543Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T11:46:26.3209336Z Contents: read
+2026-12-09T11:46:26.3209820Z Metadata: read
+2026-12-09T11:46:26.3210310Z ##[endgroup]
+2026-12-09T11:46:26.3212597Z Secret source: Actions
+2026-12-09T11:46:26.3213913Z Cache mode: write
+2026-12-09T11:46:26.3214647Z Prepare workflow directory
+2026-12-09T11:46:26.3491202Z Prepare all required actions
+2026-12-09T11:46:26.3522700Z Getting action download info
+2026-12-09T11:46:26.7680264Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T11:46:26.8500964Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T11:46:26.9987411Z Complete job name: cpu-tests
+2026-12-09T11:46:27.0540478Z ##[group]Run actions/checkout@v4
+2026-12-09T11:46:27.0540948Z with:
+2026-12-09T11:46:27.0541204Z   repository: bala2006/pixel
+2026-12-09T11:46:27.0543399Z   token: ***
+2026-12-09T11:46:27.0543646Z   ssh-strict: true
+2026-12-09T11:46:27.0543905Z   ssh-user: git
+2026-12-09T11:46:27.0544163Z   persist-credentials: true
+2026-12-09T11:46:27.0544440Z   clean: true
+2026-12-09T11:46:27.0544698Z   sparse-checkout-cone-mode: true
+2026-12-09T11:46:27.0544997Z   fetch-depth: 1
+2026-12-09T11:46:27.0545254Z   fetch-tags: false
+2026-12-09T11:46:27.0545518Z   show-progress: true
+2026-12-09T11:46:27.0545788Z   lfs: false
+2026-12-09T11:46:27.0546025Z   submodules: false
+2026-12-09T11:46:27.0546294Z   set-safe-directory: true
+2026-12-09T11:46:27.0546596Z   allow-unsafe-pr-checkout: false
+2026-12-09T11:46:27.0546986Z ##[endgroup]
+2026-12-09T11:46:27.2738098Z Syncing repository: bala2006/pixel
+2026-12-09T11:46:27.2739351Z ##[group]Getting Git version info
+2026-12-09T11:46:27.2740211Z Working directory is '/home/runner/work/pixel/pixel'
+2026-12-09T11:46:27.2741099Z [command]/usr/bin/git version
+2026-12-09T11:46:27.2762527Z git version 2.56.1
+2026-12-09T11:46:27.2775353Z ##[endgroup]
+2026-12-09T11:46:27.2785725Z Temporarily overriding HOME='/home/runner/work/_temp/36485cf1-003d-42b9-a409-9d68b680e05c' before making global git config changes
+2026-12-09T11:46:27.2787109Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T11:46:27.2789485Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pixel/pixel
+2026-12-09T11:46:27.2850716Z Deleting the contents of '/home/runner/work/pixel/pixel'
+2026-12-09T11:46:27.2854089Z ##[group]Initializing the repository
+2026-12-09T11:46:27.2857612Z [command]/usr/bin/git init /home/runner/work/pixel/pixel
+2026-12-09T11:46:27.2961076Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T11:46:27.2962371Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T11:46:27.2963332Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T11:46:27.2964050Z hint: call:
+2026-12-09T11:46:27.2964360Z hint:
+2026-12-09T11:46:27.2964774Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T11:46:27.2965230Z hint:
+2026-12-09T11:46:27.2965655Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T11:46:27.2966609Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T11:46:27.2967402Z hint:
+2026-12-09T11:46:27.2967821Z hint: 	git branch -m <name>
+2026-12-09T11:46:27.2968167Z hint:
+2026-12-09T11:46:27.2968705Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T11:46:27.2973464Z Initialized empty Git repository in /home/runner/work/pixel/pixel/.git/
+2026-12-09T11:46:27.2984976Z [command]/usr/bin/git remote add origin https://github.com/bala2006/pixel
+2026-12-09T11:46:27.3041271Z ##[endgroup]
+2026-12-09T11:46:27.3042040Z ##[group]Disabling automatic garbage collection
+2026-12-09T11:46:27.3045486Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T11:46:27.3081421Z ##[endgroup]
+2026-12-09T11:46:27.3082461Z ##[group]Setting up auth
+2026-12-09T11:46:27.3087932Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T11:46:27.3127149Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T11:46:27.3534800Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T11:46:27.3562196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T11:46:27.3783097Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T11:46:27.3812650Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T11:46:27.4053071Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T11:46:27.4089273Z ##[endgroup]
+2026-12-09T11:46:27.4090041Z ##[group]Fetching the repository
+2026-12-09T11:46:27.4097069Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7e2cc74ff268b3905d980caf2b180409ac248137:refs/remotes/pull/15/merge
+2026-12-09T11:46:27.8804767Z From https://github.com/bala2006/pixel
+2026-12-09T11:46:27.8806506Z  * [new ref]         7e2cc74ff268b3905d980caf2b180409ac248137 -> pull/15/merge
+2026-12-09T11:46:27.8810191Z ##[endgroup]
+2026-12-09T11:46:27.8811430Z ##[group]Determining the checkout info
+2026-12-09T11:46:27.8812939Z ##[endgroup]
+2026-12-09T11:46:27.8814664Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T11:46:27.8865637Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T11:46:27.8896906Z ##[group]Checking out the ref
+2026-12-09T11:46:27.8899294Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/15/merge
+2026-12-09T11:46:27.9217004Z Note: switching to 'refs/remotes/pull/15/merge'.
+2026-12-09T11:46:27.9217646Z 
+2026-12-09T11:46:27.9218106Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T11:46:27.9219247Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T11:46:27.9220338Z state without impacting any branches by switching back to a branch.
+2026-12-09T11:46:27.9220984Z 
+2026-12-09T11:46:27.9221422Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T11:46:27.9222630Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T11:46:27.9223214Z 
+2026-12-09T11:46:27.9223510Z   git switch -c <new-branch-name>
+2026-12-09T11:46:27.9224010Z 
+2026-12-09T11:46:27.9224393Z Or undo this operation with:
+2026-12-09T11:46:27.9225049Z 
+2026-12-09T11:46:27.9225359Z   git switch -
+2026-12-09T11:46:27.9225752Z 
+2026-12-09T11:46:27.9226523Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T11:46:27.9227730Z 
+2026-12-09T11:46:27.9229092Z HEAD is now at 7e2cc74 Merge efba33140ca1584a5daf788336adfc856e6147e4 into a736e57841bb2fc66575382e47936ba430183bef
+2026-12-09T11:46:27.9232477Z ##[endgroup]
+2026-12-09T11:46:27.9270050Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T11:46:27.9290109Z 7e2cc74ff268b3905d980caf2b180409ac248137
+2026-12-09T11:46:27.9635178Z ##[group]Run actions/setup-python@v5
+2026-12-09T11:46:27.9635842Z with:
+2026-12-09T11:46:27.9636320Z   python-version: 3.11
+2026-12-09T11:46:27.9636861Z   check-latest: false
+2026-12-09T11:46:27.9641871Z   token: ***
+2026-12-09T11:46:27.9642380Z   update-environment: true
+2026-12-09T11:46:27.9642974Z   allow-prereleases: false
+2026-12-09T11:46:27.9643555Z   freethreaded: false
+2026-12-09T11:46:27.9644072Z ##[endgroup]
+2026-12-09T11:46:28.0593360Z ##[group]Installed versions
+2026-12-09T11:46:28.0685286Z (node:2174) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T11:46:28.0687770Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T11:46:28.0689305Z Successfully set up CPython (3.11.18)
+2026-12-09T11:46:28.0690912Z ##[endgroup]
+2026-12-09T11:46:28.0850475Z ##[group]Run python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+2026-12-09T11:46:28.0852820Z [36;1mpython -m pip install torch --index-url https://download.pytorch.org/whl/cpu[0m
+2026-12-09T11:46:28.0905524Z shell: /usr/bin/bash -e {0}
+2026-12-09T11:46:28.0906376Z env:
+2026-12-09T11:46:28.0907345Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:28.0908894Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T11:46:28.0910416Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:28.0911954Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:28.0913314Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:28.0914388Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T11:46:28.0915238Z ##[endgroup]
+2026-12-09T11:46:31.1392557Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-12-09T11:46:31.2499137Z Collecting torch
+2026-12-09T11:46:31.3019663Z   Downloading torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (35 kB)
+2026-12-09T11:46:31.3391254Z Collecting filelock (from torch)
+2026-12-09T11:46:31.3897259Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-12-09T11:46:31.4149328Z Collecting typing-extensions>=4.13.0 (from torch)
+2026-12-09T11:46:31.4223390Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T11:46:31.4248166Z Requirement already satisfied: setuptools>=77.0.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch) (79.0.1)
+2026-12-09T11:46:31.4412503Z Collecting sympy>=1.13.3 (from torch)
+2026-12-09T11:46:31.4484338Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-09T11:46:31.4715535Z Collecting networkx>=2.5.1 (from torch)
+2026-12-09T11:46:31.4785065Z   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+2026-12-09T11:46:31.4960956Z Collecting jinja2 (from torch)
+2026-12-09T11:46:31.5065274Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-09T11:46:31.5299677Z Collecting fsspec>=0.8.5 (from torch)
+2026-12-09T11:46:31.5369564Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-12-09T11:46:31.5736479Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+2026-12-09T11:46:31.5804615Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-09T11:46:31.6060195Z Collecting MarkupSafe>=2.0 (from jinja2->torch)
+2026-12-09T11:46:31.6170731Z   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-09T11:46:31.6366447Z Downloading torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl (209.5 MB)
+2026-12-09T11:46:33.6563676Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 104.8 MB/s  0:00:02
+2026-12-09T11:46:33.6637253Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-12-09T11:46:33.8530754Z Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+2026-12-09T11:46:34.0870757Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 7.9 MB/s  0:00:00
+2026-12-09T11:46:34.0946353Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-09T11:46:34.1378893Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 146.2 MB/s  0:00:00
+2026-12-09T11:46:34.1453209Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-09T11:46:34.1490538Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 118.2 MB/s  0:00:00
+2026-12-09T11:46:34.1559817Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T11:46:34.1650773Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-12-09T11:46:34.1789232Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-09T11:46:34.1925871Z Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-09T11:46:34.5980421Z Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-12-09T11:46:46.9851475Z 
+2026-12-09T11:46:46.9860388Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 sympy-1.14.0 torch-2.15.0+cpu typing-extensions-4.16.0
+2026-12-09T11:46:47.0649343Z ##[group]Run python -m pip install -e ".[dev]"
+2026-12-09T11:46:47.0649587Z [36;1mpython -m pip install -e ".[dev]"[0m
+2026-12-09T11:46:47.0678484Z shell: /usr/bin/bash -e {0}
+2026-12-09T11:46:47.0678632Z env:
+2026-12-09T11:46:47.0678798Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:47.0679061Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T11:46:47.0679305Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:47.0679526Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:47.0679750Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:47.0679973Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T11:46:47.0680165Z ##[endgroup]
+2026-12-09T11:46:47.8088642Z Obtaining file:///home/runner/work/pixel/pixel
+2026-12-09T11:46:47.8097943Z   Installing build dependencies: started
+2026-12-09T11:46:48.5680782Z   Installing build dependencies: finished with status 'done'
+2026-12-09T11:46:48.5685228Z   Checking if build backend supports build_editable: started
+2026-12-09T11:46:48.8295787Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-09T11:46:48.8301348Z   Getting requirements to build editable: started
+2026-12-09T11:46:49.0620501Z   Getting requirements to build editable: finished with status 'done'
+2026-12-09T11:46:49.0629771Z   Preparing editable metadata (pyproject.toml): started
+2026-12-09T11:46:49.1790671Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-09T11:46:49.1814642Z Requirement already satisfied: torch>=2.4 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pixel==2.0.0.dev0) (2.15.0+cpu)
+2026-12-09T11:46:49.3317968Z Collecting numpy>=1.24 (from pixel==2.0.0.dev0)
+2026-12-09T11:46:49.3605365Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T11:46:49.3801712Z Collecting pytest>=7 (from pixel==2.0.0.dev0)
+2026-12-09T11:46:49.3868464Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-09T11:46:49.3994920Z Collecting iniconfig>=2 (from pytest>=7->pixel==2.0.0.dev0)
+2026-12-09T11:46:49.4060759Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-09T11:46:49.4222715Z Collecting packaging>=24 (from pytest>=7->pixel==2.0.0.dev0)
+2026-12-09T11:46:49.4288431Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-09T11:46:49.4406169Z Collecting pluggy<2,>=1.6 (from pytest>=7->pixel==2.0.0.dev0)
+2026-12-09T11:46:49.4507842Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-09T11:46:49.4705019Z Collecting pygments>=2.15 (from pytest>=7->pixel==2.0.0.dev0)
+2026-12-09T11:46:49.4774004Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T11:46:49.4808211Z Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.4->pixel==2.0.0.dev0) (4.2.4)
+2026-12-09T11:46:49.4811294Z Requirement already satisfied: typing-extensions>=4.13.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.4->pixel==2.0.0.dev0) (4.16.0)
+2026-12-09T11:46:49.4813453Z Requirement already satisfied: setuptools>=77.0.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.4->pixel==2.0.0.dev0) (79.0.1)
+2026-12-09T11:46:49.4815247Z Requirement already satisfied: sympy>=1.13.3 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.4->pixel==2.0.0.dev0) (1.14.0)
+2026-12-09T11:46:49.4817035Z Requirement already satisfied: networkx>=2.5.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.4->pixel==2.0.0.dev0) (3.6.1)
+2026-12-09T11:46:49.4818607Z Requirement already satisfied: jinja2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.4->pixel==2.0.0.dev0) (3.1.6)
+2026-12-09T11:46:49.4820609Z Requirement already satisfied: fsspec>=0.8.5 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch>=2.4->pixel==2.0.0.dev0) (2026.9.0)
+2026-12-09T11:46:49.4879967Z Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from sympy>=1.13.3->torch>=2.4->pixel==2.0.0.dev0) (1.3.0)
+2026-12-09T11:46:49.4893238Z Requirement already satisfied: MarkupSafe>=2.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from jinja2->torch>=2.4->pixel==2.0.0.dev0) (3.0.3)
+2026-12-09T11:46:49.4968066Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T11:46:49.6481418Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 123.8 MB/s  0:00:00
+2026-12-09T11:46:49.6550795Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-09T11:46:49.6694546Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-09T11:46:49.6838119Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-09T11:46:49.7003379Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-09T11:46:49.7308665Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-09T11:46:49.7651192Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 30.5 MB/s  0:00:00
+2026-12-09T11:46:49.7876262Z Building wheels for collected packages: pixel
+2026-12-09T11:46:49.7882105Z   Building editable for pixel (pyproject.toml): started
+2026-12-09T11:46:49.9375284Z   Building editable for pixel (pyproject.toml): finished with status 'done'
+2026-12-09T11:46:49.9378762Z   Created wheel for pixel: filename=pixel-2.0.0.dev0-0.editable-py3-none-any.whl size=2163 sha256=267704c3c0c48038e3d6bf32454406c98109b968fc626e6c695f18e703e8c076
+2026-12-09T11:46:49.9379484Z   Stored in directory: /tmp/pip-ephem-wheel-cache-6vbzxyc3/wheels/33/64/b4/21fb684a739118337b741a1c9d6dc07b617fe223f790b40955
+2026-12-09T11:46:49.9389838Z Successfully built pixel
+2026-12-09T11:46:49.9586948Z Installing collected packages: pygments, pluggy, packaging, numpy, iniconfig, pytest, pixel
+2026-12-09T11:46:52.6427328Z 
+2026-12-09T11:46:52.6442945Z Successfully installed iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pixel-2.0.0.dev0 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+2026-12-09T11:46:52.7120408Z ##[group]Run python -m compileall -q src tests scripts
+2026-12-09T11:46:52.7120787Z [36;1mpython -m compileall -q src tests scripts[0m
+2026-12-09T11:46:52.7148544Z shell: /usr/bin/bash -e {0}
+2026-12-09T11:46:52.7148692Z env:
+2026-12-09T11:46:52.7148854Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7149098Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T11:46:52.7149336Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7149560Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7149779Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7150001Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T11:46:52.7150189Z ##[endgroup]
+2026-12-09T11:46:52.7923658Z ##[group]Run python -m pytest tests/pixel2 -q
+2026-12-09T11:46:52.7923992Z [36;1mpython -m pytest tests/pixel2 -q[0m
+2026-12-09T11:46:52.7952172Z shell: /usr/bin/bash -e {0}
+2026-12-09T11:46:52.7952324Z env:
+2026-12-09T11:46:52.7952479Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7952734Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T11:46:52.7952972Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7953183Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7953396Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:52.7953607Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T11:46:52.7953789Z ##[endgroup]
+2026-12-09T11:46:58.8676282Z .....................................                               [100%]
+2026-12-09T11:46:59.5487255Z ##[group]Run python -m pytest tests/test_model.py tests/test_data.py tests/test_smoke.py -q
+2026-12-09T11:46:59.5487640Z [36;1mpython -m pytest tests/test_model.py tests/test_data.py tests/test_smoke.py -q[0m
+2026-12-09T11:46:59.5516366Z shell: /usr/bin/bash -e {0}
+2026-12-09T11:46:59.5516523Z env:
+2026-12-09T11:46:59.5516685Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:59.5516952Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T11:46:59.5517205Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:59.5517430Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:59.5517656Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:46:59.5517881Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T11:46:59.5518070Z ##[endgroup]
+2026-12-09T11:47:02.3962136Z ...........................................................              [100%]
+2026-12-09T11:47:03.0398244Z ##[group]Run python scripts/research/validate_registry.py
+2026-12-09T11:47:03.0398518Z [36;1mpython scripts/research/validate_registry.py[0m
+2026-12-09T11:47:03.0427409Z shell: /usr/bin/bash -e {0}
+2026-12-09T11:47:03.0427561Z env:
+2026-12-09T11:47:03.0427735Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:47:03.0427997Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T11:47:03.0428249Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:47:03.0428467Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:47:03.0428686Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T11:47:03.0428908Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T11:47:03.0429099Z ##[endgroup]
+2026-12-09T11:47:03.0622753Z research registry and claim references valid
+2026-12-09T11:47:03.0722925Z Post job cleanup.
+2026-12-09T11:47:03.1553796Z (node:2313) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T11:47:03.1554481Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T11:47:03.1728446Z Post job cleanup.
+2026-12-09T11:47:03.2647211Z [command]/usr/bin/git version
+2026-12-09T11:47:03.2701352Z git version 2.56.1
+2026-12-09T11:47:03.2733291Z Temporarily overriding HOME='/home/runner/work/_temp/c0167e98-b0ea-409c-865a-1904c1737c14' before making global git config changes
+2026-12-09T11:47:03.2734013Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T11:47:03.2737823Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pixel/pixel
+2026-12-09T11:47:03.2780328Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T11:47:03.2816146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T11:47:03.3147412Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T11:47:03.3169293Z http.https://github.com/.extraheader
+2026-12-09T11:47:03.3179337Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T11:47:03.3218967Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T11:47:03.3486664Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T11:47:03.3517785Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T11:47:03.3864763Z Cleaning up orphan processes
+2026-12-09T11:47:03.4147823Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
