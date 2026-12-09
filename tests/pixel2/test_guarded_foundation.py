@@ -39,3 +39,9 @@ def test_guarded_entrypoints_compile():
     root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
     for n in ("guarded_foundation_worker.py","guarded_rank_entry.py","guarded_rank_launcher.py","guarded_foundation_runner.py"):
         compile((root/n).read_text(),n,"exec")
+
+def test_guarded_notebook_compiles():
+    root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
+    n=json.loads((root/"guarded-foundation-v1.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"guarded-foundation-v1","exec")

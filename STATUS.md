@@ -15,7 +15,7 @@ Snapshot: 2026-12-09 IST. Canonical branch `master`. **Kaggle throughput benchma
 | Consolidated lab | V2 COMPLETE, 18 cases, all 5 parity trials pass; B24 repeat 7965.945 vs baseline 3956.840 supervised t/s, but peak reserved 14.285 GiB exceeds gate. B32 8740.687 unsafe; qualification INCONCLUSIVE; no candidate checkpoint. [V2 evidence](research/pixel2/runs/optimization-lab/v2/README.md) |
 | Qualification | V13 COMPLETE; next-update model/optimizer/etc exact except cursor digest; actual rank exit codes [0,0] on quality arm. Half-LR QA retention FAIL, step11942 verified diagnostic checkpoint. Sustained training NOT_RUN. [V13](research/pixel2/runs/qualification/v13/README.md) |
 | 15-minute durability | V13 four FULL_BYTES_VERIFIED releases at 113.304, 207.098, 258.592 and 932.263s; max interval 673.671s; new diagnostic step11942 private dataset v4. Exact cursor replay and sustained cadence pending. |
-| Production readiness | BLOCKED; no long-run authorization |
+| Production readiness | Owner authorized guarded eight-hour foundation session; initial live recovery and QA gates mandatory, fail closed. [Guarded foundation V1](research/pixel2/runs/guarded-foundation/v1/README.md) |
 | Repository migration | shared bounded prepared-data candidate implemented; CPU CI and GPU parity status tracked separately; full streaming integration pending |
 
 [Balanced results](docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json) · [Throughput attempts](docs/pixel2/runs/throughput-benchmark/README.md) · [Historical handoff](docs/pixel2/HANDOFF.md) · [Research register](research/pixel2/registry.json).
@@ -23,3 +23,5 @@ Snapshot: 2026-12-09 IST. Canonical branch `master`. **Kaggle throughput benchma
 This file is the current status index. Older snapshots are historical, not live state. Recheck provider status/quota before any authorized launch.
 
 Pre-V11 archive audit: [evidence inventory and explicit gaps](research/pixel2/archive/pre-v11/README.md). Active V11 excluded from the completed-run audit.
+
+Guarded foundation V1 preregistered. Source: a19480d402be5adbc2044ead6240aad4074abe45. Rejected V11–V13 lineages remain diagnostic only. Eight-hour wall-clock budget includes initialization, evaluation, checkpoint publication and verification; not eight uninterrupted optimizer hours.
