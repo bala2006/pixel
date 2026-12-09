@@ -1,0 +1,49 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+{"stage": "fatal", "error": "injected"}
+{"stage": "watchdog_fatal_test_pass", "seconds": 0.2560977219999927}
+{"stage": "fatal", "error": "AssertionError(('checkpoint-step-000000011886-2b25421bccdf.pt', []))", "trace": "Traceback (most recent call last):\n  File \"/kaggle/working/pixel2-throughput-v1/worker.py\", line 166, in <module>\n    if sys.argv[1]=='--prepare':prepare()\n                                ~~~~~~~^^\n  File \"/kaggle/working/pixel2-throughput-v1/worker.py\", line 28, in prepare\n    parent=locate('checkpoint-step-000000011886-2b25421bccdf.pt')\n  File \"/kaggle/working/pixel2-throughput-v1/worker.py\", line 22, in locate\n    assert len(paths)==1,(name,[str(p) for p in paths])\n           ^^^^^^^^^^^^^\nAssertionError: ('checkpoint-step-000000011886-2b25421bccdf.pt', [])\n"}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=600)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_23/2544473585.py in <cell line: 0>()
+    235 else:raise AssertionError('fatal detector failed')
+    236 emit('watchdog_fatal_test_pass',seconds=time.monotonic()-t)
+--> 237 run_phase('prepare',[sys.executable,'-u',str(worker),'--prepare'],min(deadline-240,time.monotonic()+110),90)
+    238 run_phase('ddp',[sys.executable,'-u','-m','torch.distributed.run','--standalone','--nproc_per_node=2',str(worker),'--ddp'],deadline,120)
+    239 assert (root/'results.json').is_file()
+
+/tmp/ipykernel_23/2544473585.py in run_phase(name, cmd, phase_deadline, stall)
+    217                     except ValueError:continue
+    218                     if isinstance(e,dict) and e.get('stage')=='fatal':
+--> 219                         raise RuntimeError(name+' emitted fatal: '+str(e.get('error')))
+    220             rc=p.poll()
+    221             if rc is not None and not chunk:
+
+RuntimeError: prepare emitted fatal: AssertionError(('checkpoint-step-000000011886-2b25421bccdf.pt', []))
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 26441 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 325027 bytes to __results__.html
