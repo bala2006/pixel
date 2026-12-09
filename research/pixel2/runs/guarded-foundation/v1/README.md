@@ -7,3 +7,7 @@ Eight-hour wall-clock cap, including bounded training segments, recovery, evalua
 ## CPU validation attempt 1
 
 Workflow 48377104862 failed the new equal-weight assertion because the test selected flattened supervised-token weights by row index. The production pack_rows implementation returns flattened weights and token indices. Corrected test maps indices to row IDs before summing each domain. Training source unchanged; no GPU launch occurred. Repeat CPU validation required.
+
+## Submission
+
+Kaggle accepted version14 of kernel150752625; status not yet reported. Source cells match canonical notebook. Corrected CPU validation workflow 48377336316 passed; PR23 merged. Eight-hour timeout requested (provider metadata does not independently echo it). Actual GPU allocation and initial gate results pending. No unconditional promotion.

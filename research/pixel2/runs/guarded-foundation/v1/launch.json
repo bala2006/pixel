@@ -1,0 +1,20 @@
+{
+  "kernel_id": 150752625,
+  "version": 14,
+  "provider_status": null,
+  "source_commit": "a19480d402be5adbc2044ead6240aad4074abe45",
+  "merge_commit": "57593cad2fd72e39be4b62b5e5993ebd31dd6cee",
+  "ci_workflow_failed": 48377104862,
+  "ci_workflow_passed": 48377336316,
+  "source_roundtrip_match": true,
+  "requested_session_timeout_seconds": 28800,
+  "reported_session_timeout_seconds": null,
+  "internal_budget_seconds": 28560,
+  "release_interval_seconds": 900,
+  "requested_machine_shape": "NvidiaTeslaT4",
+  "actual_gpu_count": null,
+  "private": true,
+  "production_authorized": true,
+  "initial_quality_and_recovery_gates": "NOT_RUN_OR_NOT_VERIFIED",
+  "quota_before_seconds": 48077.5966295
+}
