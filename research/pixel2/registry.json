@@ -373,6 +373,14 @@
       "status": "COMPLETE / QUALITY AND EXACT REPLAY GATES FAILED",
       "evidence": "research/pixel2/runs/qualification/v3/README.md",
       "notes": "Reuse measured v2 screening, verify expanded remote files before GPU tests. Source 537eab49c6b290350a14a04a45c1023d45d25d67; new private release dataset, B32 chunked first, repeat and parity, matched 1344-row quality, replay, <=900s release cadence. No production authorization. Kaggle kernel 150752625 version 3, private NvidiaTeslaT4, source roundtrip verified, 3300s cap. CI 48302526465 succeeded; PR 16 merged. Actual GPU allocation, release and measurements pending. Chunked B32 actual-batch parity passed; repeated 7417.634 supervised t/s, 5.898 GiB reserved. Matched 110088 tokens: candidate 6959.904 vs control 3627.771 t/s; parent retention passed, relative code quality failed. Five FULL_BYTES_VERIFIED releases; candidate step11907 dataset v4 SHA 515a7935da16d6a441c55a9a59ac1950c78c7ad02cf4214831d10bd9c548b8e5. New process update11908 completed but exact equality failed. No promotion."
+    },
+    {
+      "id": "qualification-v4",
+      "experiment": "Convergence and recovery qualification",
+      "version": 4,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/qualification/v4/README.md",
+      "notes": "Reuse V2/V3 evidence; correct optimizer/scheduler restore order; matched-token B16/B24/B32 LR controls, conditional matched-update diagnostic, strict state replay, private <=900s verified publication, source c1a978986f91b23aa4740e41e406e93d680effa3; finite prepared pool; nonproduction."
     }
   ]
 }

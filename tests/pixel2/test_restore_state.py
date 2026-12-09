@@ -38,3 +38,9 @@ def test_replay_diff_reports_fields(monkeypatch):
     b={"pre":[{"lr":[.2],"optimizer_sha256":"a"}],"post":[{"model_sha256":"y"}],"loss":1.}
     assert replay_differences(a,b)==["post.rank0.model_sha256","pre.rank0.lr"]
     assert replay_differences(a,a)==[]
+
+def test_v4_notebook_compiles():
+    import json
+    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v4.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v4","exec")
