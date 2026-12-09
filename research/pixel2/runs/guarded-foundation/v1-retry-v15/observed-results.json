@@ -1,0 +1,1129 @@
+{
+  "provider_status": "ERROR",
+  "session_status": "INTENTIONAL_FAIL_CLOSED / INITIAL QA EXACT RETENTION FAILED / CHECKPOINT VERIFIED",
+  "kernel_id": 150752625,
+  "version": 15,
+  "source": "a19480d402be5adbc2044ead6240aad4074abe45",
+  "observed_last_log_seconds": 633.421086539,
+  "requested_timeout_seconds": 28800,
+  "inputs": {
+    "stage": "inputs_verified",
+    "parent": "/tmp/pixel2-lab-inputs/dataset_v3/checkpoint-step-000000011886-2b25421bccdf.pt",
+    "parent_sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952",
+    "data": "/tmp/pixel2-lab-inputs/prepared/pixel2-balanced-ddp-smoke/prepared.json",
+    "data_sha256": "710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379",
+    "manifest_sha256": "5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588",
+    "source": "a19480d402be5adbc2044ead6240aad4074abe45",
+    "pool_counts": {
+      "fineweb": 512,
+      "story": 512,
+      "qa": 3600,
+      "math": 512,
+      "science": 512,
+      "code": 512,
+      "reasoning": 512
+    },
+    "held": 272,
+    "scope": "Full parent SHA and prepared manifest row hashes; prepared whole-file SHA recorded, not independently pinned"
+  },
+  "live_sources": [
+    {
+      "stage": "live_sources",
+      "sources": {
+        "fineweb": {
+          "repo": "HuggingFaceFW/fineweb-edu",
+          "config": "sample-10BT",
+          "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+          "license": "odc-by",
+          "split": "train"
+        },
+        "story": {
+          "repo": "roneneldan/TinyStories",
+          "config": null,
+          "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+          "license": "cdla-sharing-1.0",
+          "split": "train"
+        },
+        "math": {
+          "repo": "HuggingFaceTB/finemath",
+          "config": "finemath-3plus",
+          "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+          "license": "odc-by",
+          "split": "train"
+        },
+        "science": {
+          "repo": "allenai/peS2o",
+          "config": "v2",
+          "revision": "214d71ee91966ed493468c6a2d4fa3dbc8d63d8b",
+          "license": "['odc-by']",
+          "split": "train",
+          "shards": [
+            "data/v2/train-00000-of-00020.json.gz",
+            "data/v2/train-00001-of-00020.json.gz",
+            "data/v2/train-00002-of-00020.json.gz",
+            "data/v2/train-00003-of-00020.json.gz",
+            "data/v2/train-00004-of-00020.json.gz",
+            "data/v2/train-00005-of-00020.json.gz",
+            "data/v2/train-00006-of-00020.json.gz",
+            "data/v2/train-00007-of-00020.json.gz",
+            "data/v2/train-00008-of-00020.json.gz",
+            "data/v2/train-00009-of-00020.json.gz",
+            "data/v2/train-00010-of-00020.json.gz",
+            "data/v2/train-00011-of-00020.json.gz",
+            "data/v2/train-00012-of-00020.json.gz",
+            "data/v2/train-00013-of-00020.json.gz",
+            "data/v2/train-00014-of-00020.json.gz",
+            "data/v2/train-00015-of-00020.json.gz",
+            "data/v2/train-00016-of-00020.json.gz",
+            "data/v2/train-00017-of-00020.json.gz",
+            "data/v2/train-00018-of-00020.json.gz",
+            "data/v2/train-00019-of-00020.json.gz"
+          ]
+        },
+        "code": {
+          "repo": "codeparrot/codeparrot-clean-train",
+          "config": null,
+          "revision": "3e6ab65f2864931e041f6a82db9b5a6ec2b71ab4",
+          "license": "unspecified",
+          "split": "train"
+        },
+        "reasoning": {
+          "repo": "tasksource/ruletaker",
+          "config": null,
+          "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f",
+          "license": "apache-2.0",
+          "split": "train"
+        },
+        "qa": {
+          "repo": "rajpurkar/squad",
+          "config": null,
+          "revision": "7b6d24c440a36b6815f21b70d25016731768db1f",
+          "license": "cc-by-sa-4.0",
+          "split": "train"
+        }
+      },
+      "resumed": false,
+      "step": 11914
+    }
+  ],
+  "lr_records": [
+    {
+      "stage": "live_restored_lr",
+      "purpose": "guarded",
+      "lr": 0.00005,
+      "scheduler_lr": [
+        0.00005
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "stage": "live_update",
+      "step": 11915,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3777,
+      "total_tokens": 46468673,
+      "domain_tokens": {
+        "fineweb": 768,
+        "story": 709,
+        "qa": 62,
+        "math": 768,
+        "science": 659,
+        "code": 768,
+        "reasoning": 43
+      },
+      "source_wait_s": 16.97521567399997,
+      "elapsed_s": 24.353458526999987,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.2421875
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.234375
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.2323155403137207,
+      "grad_norm": 2.494227170944214,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    },
+    {
+      "stage": "live_update",
+      "step": 11916,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3595,
+      "total_tokens": 46472268,
+      "domain_tokens": {
+        "fineweb": 680,
+        "story": 757,
+        "qa": 78,
+        "math": 681,
+        "science": 587,
+        "code": 768,
+        "reasoning": 44
+      },
+      "source_wait_s": 0.13421948699999575,
+      "elapsed_s": 25.661510635000013,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.25
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.234375
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.1145718097686768,
+      "grad_norm": 3.141404628753662,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    },
+    {
+      "stage": "live_update",
+      "step": 11917,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3700,
+      "total_tokens": 46475968,
+      "domain_tokens": {
+        "fineweb": 768,
+        "story": 764,
+        "qa": 49,
+        "math": 768,
+        "science": 645,
+        "code": 663,
+        "reasoning": 43
+      },
+      "source_wait_s": 0.12180567299998302,
+      "elapsed_s": 26.85725710700001,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.25
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.234375
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.189140796661377,
+      "grad_norm": 2.366544008255005,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    },
+    {
+      "stage": "live_update",
+      "step": 11918,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3633,
+      "total_tokens": 46479601,
+      "domain_tokens": {
+        "fineweb": 768,
+        "story": 766,
+        "qa": 68,
+        "math": 679,
+        "science": 551,
+        "code": 757,
+        "reasoning": 44
+      },
+      "source_wait_s": 0.11827066500001138,
+      "elapsed_s": 27.922516965,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.25
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.234375
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.07265567779541,
+      "grad_norm": 2.2231600284576416,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    },
+    {
+      "stage": "live_update",
+      "step": 11919,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3756,
+      "total_tokens": 46483357,
+      "domain_tokens": {
+        "fineweb": 768,
+        "story": 729,
+        "qa": 71,
+        "math": 768,
+        "science": 632,
+        "code": 743,
+        "reasoning": 45
+      },
+      "source_wait_s": 0.15211240700000417,
+      "elapsed_s": 29.00701036700002,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.25390625
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.240234375
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.0812206268310547,
+      "grad_norm": 2.584632635116577,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    },
+    {
+      "stage": "live_update",
+      "step": 11920,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3689,
+      "total_tokens": 46487046,
+      "domain_tokens": {
+        "fineweb": 768,
+        "story": 732,
+        "qa": 55,
+        "math": 701,
+        "science": 620,
+        "code": 768,
+        "reasoning": 45
+      },
+      "source_wait_s": 0.1859986670000353,
+      "elapsed_s": 30.111067805000005,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.25390625
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.240234375
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.079798936843872,
+      "grad_norm": 2.1558542251586914,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    },
+    {
+      "stage": "live_update",
+      "step": 11921,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3714,
+      "total_tokens": 46490760,
+      "domain_tokens": {
+        "fineweb": 768,
+        "story": 700,
+        "qa": 70,
+        "math": 768,
+        "science": 596,
+        "code": 768,
+        "reasoning": 44
+      },
+      "source_wait_s": 0.09536165499997651,
+      "elapsed_s": 31.13077586700001,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.25390625
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.240234375
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.2426555156707764,
+      "grad_norm": 2.255953073501587,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    },
+    {
+      "stage": "live_update",
+      "step": 11922,
+      "qa_rehearsal_rows": 6,
+      "supervised_tokens": 3637,
+      "total_tokens": 46494397,
+      "domain_tokens": {
+        "fineweb": 725,
+        "story": 712,
+        "qa": 61,
+        "math": 684,
+        "science": 643,
+        "code": 768,
+        "reasoning": 44
+      },
+      "source_wait_s": 0.07526099500000782,
+      "elapsed_s": 32.124395994999986,
+      "rank_memory": [
+        {
+          "rank": 0,
+          "allocated_gib": 5.065487384796143,
+          "reserved_gib": 5.25390625
+        },
+        {
+          "rank": 1,
+          "allocated_gib": 5.063574314117432,
+          "reserved_gib": 5.259765625
+        }
+      ],
+      "lr": 0.00005,
+      "loss": 3.1888575553894043,
+      "grad_norm": 2.2878806591033936,
+      "scale": 256,
+      "natural_retries": 0,
+      "injected_retries": 0
+    }
+  ],
+  "local_checkpoint": {
+    "stage": "live_checkpoint_local",
+    "step": 11922,
+    "updates": 8,
+    "supervised_tokens": 29501,
+    "training_seconds": 32.12579505299999,
+    "supervised_tps": 918.296339478301,
+    "domain_tokens": {
+      "fineweb": 6013,
+      "story": 5869,
+      "qa": 514,
+      "math": 5817,
+      "science": 4933,
+      "code": 6003,
+      "reasoning": 352
+    },
+    "peak_memory": [
+      {
+        "rank": 0,
+        "allocated_gib": 5.065487384796143,
+        "reserved_gib": 5.25390625
+      },
+      {
+        "rank": 1,
+        "allocated_gib": 5.063574314117432,
+        "reserved_gib": 5.259765625
+      }
+    ],
+    "retention_pass": null,
+    "natural_retries": 0,
+    "model_sha256": "edc079aa47a93886bbd3c457fba654fcbc675a27367ed529ef0b1a42c81bc129",
+    "live_exact_replay_pass": null,
+    "external_parent_sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f",
+    "production_authorized": true,
+    "source_offsets": {
+      "fineweb": 8,
+      "story": 418,
+      "qa": 42,
+      "math": 68,
+      "science": 244,
+      "code": 67,
+      "reasoning": 1193
+    },
+    "checkpoint": {
+      "file": "checkpoint-step-000000011922-87d27f2db360.pt",
+      "sha256": "87d27f2db360ba88afad0f90ff375780ba42f5394a1b1e80c6b079253c4580ad",
+      "step": 11922,
+      "total_tokens": 46494397,
+      "bytes": 1943050123,
+      "parent_sha256": null,
+      "identity_sha256": "7a3336b4828a4080c2fad435fac7dbd07c7475f503b902fe4ff32cd177b4db00"
+    }
+  },
+  "live_summary": {
+    "stage": "live_segment_complete",
+    "step": 11922,
+    "updates": 8,
+    "supervised_tokens": 29501,
+    "training_seconds": 32.12579505299999,
+    "supervised_tps": 918.296339478301,
+    "domain_tokens": {
+      "fineweb": 6013,
+      "story": 5869,
+      "qa": 514,
+      "math": 5817,
+      "science": 4933,
+      "code": 6003,
+      "reasoning": 352
+    },
+    "peak_memory": [
+      {
+        "rank": 0,
+        "allocated_gib": 5.065487384796143,
+        "reserved_gib": 5.25390625
+      },
+      {
+        "rank": 1,
+        "allocated_gib": 5.063574314117432,
+        "reserved_gib": 5.259765625
+      }
+    ],
+    "retention_pass": false,
+    "natural_retries": 0,
+    "model_sha256": "edc079aa47a93886bbd3c457fba654fcbc675a27367ed529ef0b1a42c81bc129",
+    "live_exact_replay_pass": null,
+    "external_parent_sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f",
+    "production_authorized": true,
+    "source_offsets": {
+      "fineweb": 8,
+      "story": 418,
+      "qa": 42,
+      "math": 68,
+      "science": 244,
+      "code": 67,
+      "reasoning": 1193
+    },
+    "checkpoint": {
+      "file": "checkpoint-step-000000011922-87d27f2db360.pt",
+      "sha256": "87d27f2db360ba88afad0f90ff375780ba42f5394a1b1e80c6b079253c4580ad",
+      "step": 11922,
+      "total_tokens": 46494397,
+      "bytes": 1943050123,
+      "parent_sha256": null,
+      "identity_sha256": "7a3336b4828a4080c2fad435fac7dbd07c7475f503b902fe4ff32cd177b4db00"
+    },
+    "purpose": "guarded",
+    "retention_failures": [
+      {
+        "mode": "flash",
+        "reason": "qa_exact_retention",
+        "before": 2,
+        "after": 1
+      }
+    ],
+    "reference_updates": 0,
+    "qa_rehearsal_rows": 48
+  },
+  "source_wait_seconds": 17.858245222999983,
+  "quality": {
+    "stage": "live_quality",
+    "tag": "after",
+    "scores": {
+      "flash": {
+        "scores": {
+          "story": {
+            "ce": 2.7707627714858223,
+            "accuracy": 0.48789525691699603,
+            "tokens": 4048,
+            "perplexity": 15.970811444478924
+          },
+          "raw": {
+            "ce": 5.237996834934515,
+            "accuracy": 0.2192159028161237,
+            "tokens": 1811,
+            "perplexity": 188.29254333045196
+          },
+          "qa": {
+            "ce": 2.6675043081243834,
+            "accuracy": 0.6145833333333334,
+            "tokens": 96,
+            "perplexity": 14.403976411132334
+          },
+          "instruction": {
+            "ce": 3.649204899595622,
+            "accuracy": 0.3333333333333333,
+            "tokens": 987,
+            "perplexity": 38.44408698482236
+          },
+          "fineweb": {
+            "ce": 4.6627936735749245,
+            "accuracy": 0.246826171875,
+            "tokens": 4096,
+            "perplexity": 105.93160749640026
+          },
+          "story_fresh": {
+            "ce": 3.3468035998097454,
+            "accuracy": 0.36294820717131476,
+            "tokens": 2510,
+            "perplexity": 28.411772951358067
+          },
+          "math": {
+            "ce": 4.803836147255503,
+            "accuracy": 0.2839917906618779,
+            "tokens": 3898,
+            "perplexity": 121.9774445929973
+          },
+          "science": {
+            "ce": 5.0001578891449645,
+            "accuracy": 0.24764299182903834,
+            "tokens": 3182,
+            "perplexity": 148.43659377936063
+          },
+          "code": {
+            "ce": 5.855229601264,
+            "accuracy": 0.179443359375,
+            "tokens": 4096,
+            "perplexity": 349.05503433125574
+          },
+          "reasoning": {
+            "ce": 0.14666888337921014,
+            "accuracy": 0.8977272727272727,
+            "tokens": 176,
+            "perplexity": 1.1579704762728615
+          }
+        },
+        "qa_exact": 1,
+        "qa_n": 4,
+        "nonempty": 14,
+        "n": 14,
+        "repetitive": 0
+      },
+      "pro": {
+        "scores": {
+          "story": {
+            "ce": 2.8505402742167236,
+            "accuracy": 0.48863636363636365,
+            "tokens": 4048,
+            "perplexity": 17.29712450693406
+          },
+          "raw": {
+            "ce": 5.219903374034223,
+            "accuracy": 0.2203202650469354,
+            "tokens": 1811,
+            "perplexity": 184.9163154898407
+          },
+          "qa": {
+            "ce": 2.657300050059954,
+            "accuracy": 0.6354166666666666,
+            "tokens": 96,
+            "perplexity": 14.257741894959487
+          },
+          "instruction": {
+            "ce": 3.6145714177186727,
+            "accuracy": 0.3252279635258359,
+            "tokens": 987,
+            "perplexity": 37.13542692859904
+          },
+          "fineweb": {
+            "ce": 4.6346620842814445,
+            "accuracy": 0.248046875,
+            "tokens": 4096,
+            "perplexity": 102.99310912385228
+          },
+          "story_fresh": {
+            "ce": 3.3259278985133682,
+            "accuracy": 0.35737051792828683,
+            "tokens": 2510,
+            "perplexity": 27.824805263294163
+          },
+          "math": {
+            "ce": 4.788785085976582,
+            "accuracy": 0.28116983068240126,
+            "tokens": 3898,
+            "perplexity": 120.15530159082391
+          },
+          "science": {
+            "ce": 4.974834559624634,
+            "accuracy": 0.2501571338780641,
+            "tokens": 3182,
+            "perplexity": 144.72487982903056
+          },
+          "code": {
+            "ce": 5.812506020069122,
+            "accuracy": 0.18212890625,
+            "tokens": 4096,
+            "perplexity": 334.4562303614297
+          },
+          "reasoning": {
+            "ce": 0.1472317505289208,
+            "accuracy": 0.8977272727272727,
+            "tokens": 176,
+            "perplexity": 1.1586224432824836
+          }
+        },
+        "qa_exact": 1,
+        "qa_n": 4,
+        "nonempty": 14,
+        "n": 14,
+        "repetitive": 1
+      }
+    }
+  },
+  "quality_comparison": {
+    "flash": {
+      "ppl": {
+        "story": {
+          "before": 16.55393415398775,
+          "after": 15.970811444478924,
+          "relative_change": -0.035225626976917446
+        },
+        "raw": {
+          "before": 188.96845201127286,
+          "after": 188.29254333045196,
+          "relative_change": -0.0035768334535575264
+        },
+        "qa": {
+          "before": 13.65283809175591,
+          "after": 14.403976411132334,
+          "relative_change": 0.05501700923487762
+        },
+        "instruction": {
+          "before": 38.29088172454882,
+          "after": 38.44408698482236,
+          "relative_change": 0.004001089903743926
+        },
+        "fineweb": {
+          "before": 106.31698743382915,
+          "after": 105.93160749640026,
+          "relative_change": -0.0036248199533376324
+        },
+        "story_fresh": {
+          "before": 27.987984368404806,
+          "after": 28.411772951358067,
+          "relative_change": 0.015141804331992859
+        },
+        "math": {
+          "before": 124.31685615815684,
+          "after": 121.9774445929973,
+          "relative_change": -0.018818136473651825
+        },
+        "science": {
+          "before": 151.04560631862455,
+          "after": 148.43659377936063,
+          "relative_change": -0.017273011793274562
+        },
+        "code": {
+          "before": 382.9708766564736,
+          "after": 349.05503433125574,
+          "relative_change": -0.08855984721689558
+        },
+        "reasoning": {
+          "before": 1.2065536658909564,
+          "after": 1.1579704762728615,
+          "relative_change": -0.04026608263812248
+        }
+      },
+      "qa_exact_before": 2,
+      "qa_exact_after": 1,
+      "qa_n": 4
+    },
+    "pro": {
+      "ppl": {
+        "story": {
+          "before": 17.823876128952108,
+          "after": 17.29712450693406,
+          "relative_change": -0.02955314647650753
+        },
+        "raw": {
+          "before": 185.48624196907772,
+          "after": 184.9163154898407,
+          "relative_change": -0.00307260782895169
+        },
+        "qa": {
+          "before": 14.168831217666296,
+          "after": 14.257741894959487,
+          "relative_change": 0.006275089026562375
+        },
+        "instruction": {
+          "before": 36.91183281760934,
+          "after": 37.13542692859904,
+          "relative_change": 0.00605751852243519
+        },
+        "fineweb": {
+          "before": 103.46668712064843,
+          "after": 102.99310912385228,
+          "relative_change": -0.004577106022965016
+        },
+        "story_fresh": {
+          "before": 27.320446128366758,
+          "after": 27.824805263294163,
+          "relative_change": 0.018460867460130093
+        },
+        "math": {
+          "before": 122.07699643853705,
+          "after": 120.15530159082391,
+          "relative_change": -0.015741662260511657
+        },
+        "science": {
+          "before": 147.09408333913365,
+          "after": 144.72487982903056,
+          "relative_change": -0.01610672201301777
+        },
+        "code": {
+          "before": 366.32027623422044,
+          "after": 334.4562303614297,
+          "relative_change": -0.0869841172876199
+        },
+        "reasoning": {
+          "before": 1.2010295868565037,
+          "after": 1.1586224432824836,
+          "relative_change": -0.03530899158364098
+        }
+      },
+      "qa_exact_before": 1,
+      "qa_exact_after": 1,
+      "qa_n": 4
+    }
+  },
+  "stage_diagnostics": [
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "rng_gather_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "rng_gather_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "rng_gather_done"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "model_hash_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "rng_gather_done"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "model_hash_done"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "model_hash_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "model_hash_done"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "checkpoint_barrier_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "cursor_snapshot_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "cursor_snapshot_done",
+      "offsets": {
+        "fineweb": 8,
+        "story": 418,
+        "qa": 42,
+        "math": 68,
+        "science": 244,
+        "code": 67,
+        "reasoning": 1193
+      },
+      "seen": 336
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "checkpoint_write_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "checkpoint_write_done",
+      "sha256": "87d27f2db360ba88afad0f90ff375780ba42f5394a1b1e80c6b079253c4580ad",
+      "bytes": 1943050123
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "checkpoint_barrier_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "checkpoint_barrier_done"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "evaluation_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "checkpoint_barrier_done"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "evaluation_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "quality_summary_write_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "quality_summary_write_done"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 0,
+      "operation": "final_barrier_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "final_barrier_start"
+    },
+    {
+      "stage": "live_save_stage",
+      "rank": 1,
+      "operation": "final_barrier_done"
+    },
+    {
+      "stage": "shutdown_stage",
+      "rank": 1,
+      "operation": "cursor_close_done"
+    },
+    {
+      "stage": "shutdown_stage",
+      "rank": 0,
+      "operation": "cursor_close_done"
+    },
+    {
+      "stage": "shutdown_stage",
+      "rank": 0,
+      "operation": "destroy_process_group_start"
+    },
+    {
+      "stage": "shutdown_stage",
+      "rank": 1,
+      "operation": "destroy_process_group_done"
+    },
+    {
+      "stage": "rank_clean_exit",
+      "rank": 1
+    },
+    {
+      "stage": "shutdown_stage",
+      "rank": 0,
+      "operation": "destroy_process_group_done"
+    },
+    {
+      "stage": "rank_clean_exit",
+      "rank": 0
+    },
+    {
+      "stage": "rank_exit_ready",
+      "rank": 1
+    },
+    {
+      "stage": "rank_exit_ready",
+      "rank": 0
+    },
+    {
+      "stage": "rank_processes_exited",
+      "returncodes": [
+        0,
+        0
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "stage": "release_verified",
+      "sequence": 1,
+      "elapsed_s": 84.34569682699998,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_candidate_reference",
+      "sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 2,
+      "elapsed_s": 612.6666633479999,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "candidate",
+      "sha256": "87d27f2db360ba88afad0f90ff375780ba42f5394a1b1e80c6b079253c4580ad"
+    }
+  ],
+  "release_max_interval_seconds": 528.320966521,
+  "remote": {
+    "id": 14212018,
+    "private": true,
+    "dataset": "sekhar826/pixel-2-guarded-foundation-v1-evidence",
+    "latest_version": 2,
+    "versions": [
+      {
+        "version": 2,
+        "status": "Ready"
+      },
+      {
+        "version": 1,
+        "status": "Ready"
+      }
+    ],
+    "candidate_version": 2,
+    "inventory": [
+      {
+        "name": "release-metadata.json",
+        "creation_date": "2026-12-09T18:51:45.293Z",
+        "total_bytes": "214"
+      },
+      {
+        "name": "release/checkpoint/checkpoint-step-000000011922-87d27f2db360.pt",
+        "creation_date": "2026-12-09T18:52:49.335Z",
+        "total_bytes": "1943050123"
+      },
+      {
+        "name": "release/checkpoint/checkpoint-step-000000011922-87d27f2db360.pt.sha256",
+        "creation_date": "2026-12-09T18:52:01.055Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/checkpoint/manifest.json",
+        "creation_date": "2026-12-09T18:52:00.943Z",
+        "total_bytes": "2710"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "creation_date": "2026-12-09T18:51:59.205Z",
+        "total_bytes": "570"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "creation_date": "2026-12-09T18:51:59.211Z",
+        "total_bytes": "790"
+      },
+      {
+        "name": "release/evidence/release-1.json",
+        "creation_date": "2026-12-09T18:51:59.190Z",
+        "total_bytes": "489"
+      },
+      {
+        "name": "release/evidence/segment-001-live/after-evaluation.json",
+        "creation_date": "2026-12-09T18:51:59.203Z",
+        "total_bytes": "23261"
+      },
+      {
+        "name": "release/evidence/segment-001-live/checkpoint-ready.json",
+        "creation_date": "2026-12-09T18:51:59.269Z",
+        "total_bytes": "1344"
+      },
+      {
+        "name": "release/evidence/segment-001-live/checkpoints/checkpoint-step-000000011922-87d27f2db360.pt.sha256",
+        "creation_date": "2026-12-09T18:51:59.202Z",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/evidence/segment-001-live/checkpoints/manifest.json",
+        "creation_date": "2026-12-09T18:51:59.214Z",
+        "total_bytes": "2710"
+      },
+      {
+        "name": "release/evidence/segment-001-live/execution.log.txt",
+        "creation_date": "2026-12-09T18:51:59.208Z",
+        "total_bytes": "17962"
+      },
+      {
+        "name": "release/evidence/segment-001-live/gpu-telemetry.jsonl",
+        "creation_date": "2026-12-09T18:51:59.217Z",
+        "total_bytes": "4784"
+      },
+      {
+        "name": "release/evidence/segment-001-live/metrics.jsonl",
+        "creation_date": "2026-12-09T18:51:59.279Z",
+        "total_bytes": "4660"
+      },
+      {
+        "name": "release/evidence/segment-001-live/quality-summary.json",
+        "creation_date": "2026-12-09T18:51:59.278Z",
+        "total_bytes": "1562"
+      },
+      {
+        "name": "release/evidence/segment-001-live/sample-ledger.jsonl",
+        "creation_date": "2026-12-09T18:51:59.269Z",
+        "total_bytes": "42005"
+      },
+      {
+        "name": "release/evidence/segment-001-live/source-manifest.json",
+        "creation_date": "2026-12-09T18:51:59.278Z",
+        "total_bytes": "2268"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "creation_date": "2026-12-09T18:51:59.278Z",
+        "total_bytes": "2503"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "creation_date": "2026-12-09T18:52:00.967Z",
+        "total_bytes": "2585"
+      }
+    ]
+  },
+  "fatal": {
+    "stage": "fatal",
+    "error_type": "RuntimeError",
+    "reason": "Guarded gate failed; no continuation"
+  },
+  "quota_used_seconds": 60556.5453705,
+  "quota_delta_seconds": 634.1420000000071,
+  "quota_remaining_seconds": 47443.4546295,
+  "artifact_inventory": [
+    "pixel2-qualification/attempts.json",
+    "pixel2-qualification/failure.json",
+    "pixel2-qualification/inputs.json",
+    "pixel2-qualification/release-1.json",
+    "pixel2-qualification/release-2.json",
+    "pixel2-qualification/segment-001-live/after-evaluation.json",
+    "pixel2-qualification/segment-001-live/checkpoint-ready.json",
+    "pixel2-qualification/segment-001-live/checkpoints/checkpoint-step-000000011922-87d27f2db360.pt",
+    "pixel2-qualification/segment-001-live/checkpoints/checkpoint-step-000000011922-87d27f2db360.pt.sha256",
+    "pixel2-qualification/segment-001-live/checkpoints/manifest.json",
+    "pixel2-qualification/segment-001-live/execution.log.txt",
+    "pixel2-qualification/segment-001-live/gpu-telemetry.jsonl",
+    "pixel2-qualification/segment-001-live/metrics.jsonl",
+    "pixel2-qualification/segment-001-live/quality-summary.json",
+    "pixel2-qualification/segment-001-live/sample-ledger.jsonl",
+    "pixel2-qualification/segment-001-live/source-manifest.json",
+    "pixel2-qualification/summary.json"
+  ],
+  "limitations": [
+    "All eight initial updates finished, both rank OS exit codes zero. Deliberate RuntimeError after quality gate failed and candidate was published; no evidence of worker crash or numerical overflow. No production continuation, reference updates or new cursor recovery verification.",
+    "Single Flash exact-answer change on four reused dev prompts (2/4 to 1/4) triggered stop. All perplexity gates pass; QA perplexity Flash +5.50%, Pro +0.63%. Four-question generation probe is too small for reliable population inference. Need inspect per-answer outputs and evaluate larger disjoint paired QA set, pre-register statistically justified retention criteria without silently weakening prior rules. Rehearsal strategy changes QA distribution and reduced fresh QA count; no matched causal claim.",
+    "Private dataset v2 retains rejected diagnostic state, not accepted production parent. Separate output bytes inventoried but not mirrored, terminal logs and measured events retained. Sustained training not run."
+  ]
+}
