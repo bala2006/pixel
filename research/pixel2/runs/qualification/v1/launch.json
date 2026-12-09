@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "experiment_id": "qualification",
+  "attempt_id": "v1",
+  "provider": "Kaggle",
+  "kernel_id": 150752625,
+  "version": 1,
+  "url": "https://www.kaggle.com/code/sekhar826/pixel-2-qualification-v1",
+  "source_commit": "cd0a0c0aa6ec07b1b997985dda674d5a2818763c",
+  "merge_commit": "6376f44d4e33d76984aeb445731e5c6398ea9dcf",
+  "ci_workflow": 48294770023,
+  "source_roundtrip_match": true,
+  "requested_session_seconds": 3300,
+  "requested_machine_shape": "NvidiaTeslaT4",
+  "actual_gpu_count": null,
+  "provider_status": null,
+  "release_policy_seconds": 900,
+  "actual_release_verified": false,
+  "production_authorized": false
+}
