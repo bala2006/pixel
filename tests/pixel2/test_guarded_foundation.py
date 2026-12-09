@@ -1,6 +1,7 @@
 import copy,hashlib,json,sys,types
 from pathlib import Path
 import pytest
+import torch
 from pixel2.datasets.guarded import GuardedCursor
 from pixel2.datasets.balanced import DOMAINS,pack_rows
 def fixture_cursor(monkeypatch,state=None):
@@ -31,7 +32,8 @@ def test_guarded_cursor_reopen_exact_three_batches(monkeypatch):
         for rows in x:
             batch=pack_rows(rows,0)
             for group in batch["groups"]:
-                assert abs(float(batch["weights"].index_select(0,group).sum())-1/7)<1e-6
+                token_rows=batch["index"]//batch["x"].shape[1]
+                assert abs(float(batch["weights"][torch.isin(token_rows,group)].sum())-1/7)<1e-6
         a.commit();b.commit();assert a.state_dict()==b.state_dict()
     bad=copy.deepcopy(state);bad["rehearsal_pos"]+=1
     with pytest.raises(ValueError):fixture_cursor(monkeypatch,bad)
