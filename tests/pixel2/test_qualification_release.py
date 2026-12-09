@@ -42,3 +42,48 @@ def test_qualification_notebook_compiles():
     n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v1.ipynb").read_text())
     for cell in n["cells"]:
         if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v1","exec")
+
+def test_verify_download_expanded_kaggle_layout(tmp_path):
+    from pixel2.research.qualification_release import verify_download
+    root=tmp_path/"run";root.mkdir();(root/"metrics.jsonl").write_text('{"loss":2}\n')
+    cp=root/"checkpoints";cp.mkdir();f=cp/"candidate.pt";f.write_bytes(b"weights")
+    (cp/"candidate.pt.sha256").write_text(digest(f)+"\n");(cp/"manifest.json").write_text("{}")
+    stage=tmp_path/"stage";manifest=snapshot(root,stage,1,{"sha256":"parent","step":11886},f)
+    remote=tmp_path/"remote";remote.mkdir()
+    import shutil
+    shutil.copyfile(stage/"release-metadata.json",remote/"release-metadata.json")
+    meta=json.loads((remote/"release-metadata.json").read_text())
+    with tarfile.open(stage/"release.tar") as tf:tf.extractall(remote/"release",filter="data")
+    assert not (remote/"release.tar").exists()
+    assert verify_download(remote,meta,manifest,tmp_path/"restored")=="expanded_members"
+    assert (tmp_path/"restored/candidate.pt").read_bytes()==b"weights"
+    (remote/"release/evidence/metrics.jsonl").write_text("tampered")
+    with pytest.raises(ValueError,match="member SHA mismatch"):verify_download(remote,meta,manifest)
+
+def test_expanded_missing_member_and_stale_metadata(tmp_path):
+    from pixel2.research.qualification_release import verify_download
+    root=tmp_path/"run";root.mkdir();(root/"metrics.json").write_text("{}")
+    stage=tmp_path/"stage";manifest=snapshot(root,stage,1,{"sha256":"parent","step":11886})
+    remote=tmp_path/"remote";remote.mkdir()
+    meta=json.loads((stage/"release-metadata.json").read_text())
+    (remote/"release-metadata.json").write_text(json.dumps(meta))
+    with tarfile.open(stage/"release.tar") as tf:tf.extractall(remote/"release",filter="data")
+    (remote/"release/evidence/metrics.json").unlink()
+    with pytest.raises(ValueError,match="inventory mismatch"):verify_download(remote,meta,manifest)
+    (remote/"release-metadata.json").write_text("{}")
+    with pytest.raises(ValueError,match="Stale release"):verify_download(remote,meta,manifest)
+
+def test_reuse_screening_same_inputs(monkeypatch):
+    path=Path(__file__).resolve().parents[2]/"experiments/pixel2"
+    monkeypatch.syspath_prepend(str(path))
+    import qualification_runner as q
+    previous=json.loads(q.PRIOR.read_text())
+    cases=q.prior_reports(q.PRIOR,previous["inputs"])
+    assert len(cases)==8
+    assert max((r for r in cases if q.safe_result(r)),key=lambda r:r["supervised_tps"])["case"]["id"]=="chunked-b32"
+    with pytest.raises(ValueError,match="inputs differ"):q.prior_reports(q.PRIOR,dict(previous["inputs"],data_sha256="wrong"))
+
+def test_continuation_notebook_compiles():
+    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v3.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v3","exec")
