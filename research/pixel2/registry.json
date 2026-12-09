@@ -467,9 +467,9 @@
       "id": "qualification-v11",
       "experiment": "Live checkpoint durability and QA retention (retry)",
       "version": 11,
-      "status": "RUNNING AT STATUS CHECK",
+      "status": "COMPLETE / LIVE CHECKPOINT VERIFIED / QA GATE FAILED / WORKER EXIT INCONCLUSIVE",
       "evidence": "research/pixel2/runs/qualification/v11/README.md",
-      "notes": "Owner authorized retry following queued cancellation. Same validated V8 notebook, pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82, CI 48338880968. Kernel 150752625 v11, private T4 setting, 3300s cap. Actual results pending."
+      "notes": "Owner authorized retry following queued cancellation. Same validated V8 notebook, pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82, CI 48338880968. Kernel 150752625 v11, private T4 setting, 3300s cap. Actual results pending. 11 updates, 40620 supervised tokens, 902.536 t/s incl 27.687s source wait, zero retries, peak reserved 5.246 GiB. Checkpoint step11925 SHA a4e003a7108fa82c6fafa2750637f40cc7d5a19e42c83f6a71901b4b0c027126 verified private dataset 14209693 version2. Flash QA 2/4→1/4, Pro 1/4→1/4; all PPL gates pass. Worker heartbeat after quality summary, no clean exit; candidate salvaged and remotely verified. No live next-update replay or promotion."
     }
   ]
 }
