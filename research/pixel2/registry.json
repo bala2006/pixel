@@ -378,9 +378,9 @@
       "id": "qualification-v4",
       "experiment": "Convergence and replay diagnostics",
       "version": 4,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
       "evidence": "research/pixel2/runs/qualification/v4/README.md",
-      "notes": "Pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37; reuse V3 control, compare chunked B16/B24/B32 LR variants, matched-update arm, deterministic replay fingerprints, verified remote releases <=900s. Finite pool; nonproduction."
+      "notes": "Pinned source a99d2d90d8a97ff174e5e8d2048554bffea4dc37; reuse V3 control, compare chunked B16/B24/B32 LR variants, matched-update arm, deterministic replay fingerprints, verified remote releases <=900s. Finite pool; nonproduction. Kaggle kernel 150752625 version 4, private NvidiaTeslaT4, source roundtrip verified, 3300s cap. CI 48316782762 succeeded; PR 18 merged. Actual GPU allocation, release and measurements pending."
     }
   ]
 }
