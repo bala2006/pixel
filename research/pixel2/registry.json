@@ -402,9 +402,9 @@
       "id": "qualification-v7",
       "experiment": "Exact recovery and bounded live-source pilot",
       "version": 7,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "RUNNING AT STATUS CHECK",
       "evidence": "research/pixel2/runs/qualification/v7/README.md",
-      "notes": "Pinned source 258e79c141028d5ae3242d348a1d4b6067e4b000; fix scheduler construction order, replay V6 exact historical next update, conditional two live-source segments with B24 deterministic original LR and full remote checkpoint verification. No promotion; no claim of 15–30 min uninterrupted training."
+      "notes": "Pinned source 258e79c141028d5ae3242d348a1d4b6067e4b000; fix scheduler construction order, replay V6 exact historical next update, conditional two live-source segments with B24 deterministic original LR and full remote checkpoint verification. No promotion; no claim of 15–30 min uninterrupted training. Kaggle kernel 150752625 version 7, private NvidiaTeslaT4, code roundtrip matches master, 3300s cap. CI 48334528159 passed; PR19 merged. Remote replay, actual GPU allocation, streaming and release measurements pending."
     }
   ]
 }
