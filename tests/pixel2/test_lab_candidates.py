@@ -41,9 +41,10 @@ def test_lab_entrypoints_compile_and_schedule():
 def test_pinned_notebook_compiles():
     import json
     from pathlib import Path
-    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/optimization-lab-v1.ipynb").read_text())
-    for cell in n["cells"]:
-        if cell["cell_type"]=="code":compile("".join(cell["source"]),"optimization-lab-v1","exec")
+    for name in ("optimization-lab-v1.ipynb","optimization-lab-v2.ipynb"):
+        n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2"/name).read_text())
+        for cell in n["cells"]:
+            if cell["cell_type"]=="code":compile("".join(cell["source"]),name,"exec")
 
 def test_parent_retrieval_fallback_and_timeout(tmp_path,monkeypatch):
     import importlib.util,time,subprocess,hashlib

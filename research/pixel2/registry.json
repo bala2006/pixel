@@ -341,6 +341,14 @@
       "status": "ERROR / INPUT RETRIEVAL TIMEOUT",
       "evidence": "research/pixel2/runs/optimization-lab/v1/README.md",
       "notes": "Kaggle kernel 150728251 version 1; exact code cell roundtrip matched, private NvidiaTeslaT4 setting, 2700s requested cap. GPU count, progress and performance not yet verified. Initial bare slug submission was rejected without a kernel ID; corrected owner-qualified slug accepted. Terminal logs: checkpoint download exceeded 110s; no benchmark cases started."
+    },
+    {
+      "id": "optimization-lab-v2",
+      "experiment": "Consolidated optimization laboratory",
+      "version": 2,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/optimization-lab/v2/README.md",
+      "notes": "Retry following v1 parent retrieval timeout; source pin b88568d4dffd652655ec707edbf1d27e08242c3c; same bounded optimization scope and same exact parent."
     }
   ]
 }
