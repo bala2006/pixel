@@ -323,6 +323,14 @@
       "status": "CANCELLED",
       "evidence": "docs/pixel2/runs/throughput-benchmark/README.md",
       "notes": "Cancellation acknowledged; do not restart."
+    },
+    {
+      "id": "prepared-cursor-cpu-v1",
+      "experiment": "Unified prepared trainer cursor correctness",
+      "version": 1,
+      "status": "PENDING CPU VALIDATION",
+      "evidence": "research/pixel2/runs/prepared-cursor/cpu-v1/README.md",
+      "notes": "No Kaggle run; test exact domain restore and mutation isolation. GPU parity and streaming remain unvalidated."
     }
   ]
 }
