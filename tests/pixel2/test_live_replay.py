@@ -19,3 +19,10 @@ def test_v12_entrypoints_compile():
     root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
     for name in ("live_replay_worker.py","live_replay_runner.py"):
         compile((root/name).read_text(),name,"exec")
+
+def test_v12_notebook_compiles():
+    import json
+    root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
+    n=json.loads((root/"qualification-v12.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v12","exec")
