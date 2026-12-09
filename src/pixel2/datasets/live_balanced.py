@@ -11,7 +11,7 @@ SOURCES={
  "science":("allenai/peS2o","v2","214d71ee91966ed493468c6a2d4fa3dbc8d63d8b"),
  "code":("codeparrot/codeparrot-clean-train",None,"3e6ab65f2864931e041f6a82db9b5a6ec2b71ab4"),
  "reasoning":("tasksource/ruletaker",None,"a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f"),
- "qa":("rajpurkar/squad",None,None),
+ "qa":("rajpurkar/squad",None,"7b6d24c440a36b6815f21b70d25016731768db1f"),
 }
 CODE_LICENSES={"mit","apache-2.0","bsd-2-clause","bsd-3-clause","isc","0bsd","unlicense","cc0-1.0","mit-0"}
 def resolve_sources():
@@ -33,14 +33,20 @@ def split_counts(step,batch=24,world=2):
     base,extra=divmod(batch,len(DOMAINS))
     return [{k:base+int(j in {(step*world*extra+rank*extra+i)%len(DOMAINS) for i in range(extra)}) for j,k in enumerate(DOMAINS)} for rank in range(world)]
 
+def qa_counts():
+    # 24 rows/rank, all seven domains present. Increase answer-only coverage.
+    return [{k:5 if k=="qa" else 4 if k=="reasoning" else 3 for k in DOMAINS} for _ in range(2)]
+
 class LiveCursor:
-    def __init__(self,tok,sources,prepared,state=None):
+    def __init__(self,tok,sources,prepared,state=None,mixture="rotating"):
+        self.mixture=mixture
+        if mixture not in ("rotating","qa_enriched"):raise ValueError("Unknown live mixture")
         self.tok=tok;self.sources=copy.deepcopy(sources);self.step=0;self.opened={};self.iterators={}
         self.blocked={row_hash(r) for rows in prepared["train"].values() for r in rows}|{row_hash(r) for r in prepared["held"]}
         self.blocked_docs={r["document_sha256"] for rows in [*prepared["train"].values(),prepared["held"]] for r in rows if r.get("document_sha256")}
         self.seen=set();self.docs=set();self.pending={k:[] for k in DOMAINS};self.offsets={k:0 for k in DOMAINS};self.source_state={};self.issued=None
         if state:
-            if state["sources"]!=self.sources:raise ValueError("Live source identity mismatch")
+            if state["sources"]!=self.sources or state.get("mixture","rotating")!=self.mixture:raise ValueError("Live source identity mismatch")
             self.step=state["step"];self.seen=set(state["seen"]);self.docs=set(state["docs"]);self.pending=copy.deepcopy(state["pending"]);self.offsets=dict(state["offsets"]);self.source_state=copy.deepcopy(state["source_state"])
             if self.seen&self.blocked:raise ValueError("Restored cursor overlaps blocked rows")
     def _open(self,k):
@@ -105,7 +111,7 @@ class LiveCursor:
     def plan(self):
         if self.issued is not None:raise ValueError("Uncommitted live batch")
         batches=[]
-        for rank,counts in enumerate(split_counts(self.step)):
+        for rank,counts in enumerate(qa_counts() if self.mixture=="qa_enriched" else split_counts(self.step)):
             rows=[]
             for k,n in counts.items():rows.extend(self.take(k,n))
             random.Random(731827+2*self.step+rank).shuffle(rows);batches.append(rows)
@@ -118,4 +124,4 @@ class LiveCursor:
         if self.issued is not None:raise ValueError("Cannot checkpoint uncommitted batch")
         states=dict(self.source_state)
         for k,ds in self.opened.items():states[k]=copy.deepcopy(ds.state_dict())
-        return dict(sources=self.sources,step=self.step,seen=sorted(self.seen),docs=sorted(self.docs),pending=copy.deepcopy(self.pending),offsets=dict(self.offsets),source_state=states)
+        return dict(sources=self.sources,mixture=self.mixture,step=self.step,seen=sorted(self.seen),docs=sorted(self.docs),pending=copy.deepcopy(self.pending),offsets=dict(self.offsets),source_state=states)
