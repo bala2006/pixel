@@ -37,3 +37,10 @@ def test_lab_entrypoints_compile_and_schedule():
     r=dict(supervised_tps=5,ranks=[dict(peak_reserved_gib=7,peak_allocated_gib=6,retries=0)])
     bad=dict(supervised_tps=9,ranks=[dict(peak_reserved_gib=14,peak_allocated_gib=6,retries=0)])
     assert m.choose([r,bad])==r
+
+def test_pinned_notebook_compiles():
+    import json
+    from pathlib import Path
+    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/optimization-lab-v1.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"optimization-lab-v1","exec")

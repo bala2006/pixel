@@ -333,6 +333,14 @@
       "notes": "No Kaggle run. Tested candidate e6a1ea22b8f124187db8a1292f63c67cf9e582a1; GPU parity and streaming remain unvalidated.",
       "metrics": "27 Pixel 2 and 59 legacy CPU test progress marks, successful workflow and registry validation",
       "result": "research/pixel2/runs/prepared-cursor/cpu-v1/decision.md"
+    },
+    {
+      "id": "optimization-lab-v1",
+      "experiment": "Consolidated optimization laboratory",
+      "version": 1,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/optimization-lab-plan.md",
+      "notes": "Source pin 2a6c0a9777a17f631035aa7d391712705ec2f69e; proposed private Kaggle notebook, 2700s session cap; no production promotion. Actual provider attempt metadata and results appended after submission."
     }
   ]
 }

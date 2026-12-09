@@ -1,0 +1,5 @@
+2026-12-09T09:39:14.9516323Z Requirement already satisfied: torch>=2.4 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pixel==2.0.0.dev0) (2.15.0+cpu)
+2026-12-09T09:39:17.4104299Z Successfully installed iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pixel-2.0.0.dev0 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+2026-12-09T09:39:23.9482486Z ..............................                                      [100%]
+2026-12-09T09:39:27.3668633Z ...........................................................              [100%]
+2026-12-09T09:39:27.9492348Z research registry and claim references valid
