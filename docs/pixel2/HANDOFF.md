@@ -1,6 +1,6 @@
 # Pixel 2 — research handoff
 
-> **Current snapshot (2026-12-09 IST):** [Session 1 CE production V3 handoff](runs/session1-ce-production-2026-12-09/README.md) supersedes the historical Dec 7 snapshot below. Latest durable checkpoint 10532, 41.145M accounted tokens. V2 cancelled after remote verification failure; V3 version 2 submitted and reported RUNNING; restoration/updates not yet confirmed. Preserve Pixel 2 branch only. User chose to finish Session 1 before broader math/science/code mixture in Session 2.
+> **Current snapshot (2026-12-09 IST):** The owner authorized consolidation of all Pixel branches into `master`. This supersedes earlier branch-isolation instructions below, which describe historical policy. V3 production failed; last remotely verified parent step 11886 (dataset v3). [Balanced DDP V2](runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json) completed 100 updates and passed retention; step 11986 is a smoke-only locally verified checkpoint. [Throughput benchmark V2](runs/throughput-benchmark/README.md) is cancelled at the owner's request; do not restart until authorized. No eight-hour launch. See [optimization plan](throughput-optimization.md).
 
 ## Research-paper scope (approved December 9)
 
@@ -58,7 +58,7 @@ Unfinished (do not infer completion from code presence):
 
 ## Next action
 
-Test8 V7 terminal results archived. Complete the shared gate and production data/initialization path. Use separate feature branches and PRs into `pixel-2-research-plan`. Do not merge into `master`.
+Test8 V7 terminal results archived. Complete the shared gate and production data/initialization path. Historical instruction (superseded by 2026-12-09 consolidation): use separate feature branches and PRs into `pixel-2-research-plan`, not `master`.
 
 ## Fused Tests 9–14 V1 — terminal results
 
