@@ -38,7 +38,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--inputs",required=True);p.add_argument("--case",required=True);p.add_argument("--output",required=True);p.add_argument("--parity",action="store_true");p.add_argument("--save",action="store_true");p.add_argument("--profile",action="store_true");a=p.parse_args()
     c=json.loads(a.case);inputs=json.loads(Path(a.inputs).read_text());root=Path(a.output);root.mkdir(parents=True,exist_ok=True)
     rank=int(os.environ["LOCAL_RANK"]);d=torch.device("cuda",rank);torch.cuda.set_device(d);torch.set_num_threads(1)
-    dist.init_process_group("nccl",timeout=__import__("datetime").timedelta(seconds=90))
+    dist.init_process_group("nccl",timeout=__import__("datetime").timedelta(seconds=180 if a.save else 90))
     if dist.get_world_size()!=2 or not all("T4" in torch.cuda.get_device_name(i) for i in range(2)):raise RuntimeError("Expected two T4 GPUs")
     def gather(v):
         out=[None,None];dist.all_gather_object(out,v);return out
@@ -87,7 +87,7 @@ def main():
         log("parity_complete",ranks=reports)
     else:
         model,ddp,opt,scheduler,scaler=reset(c);cur=cursor(c["batch"]);issuer=cursor(c["batch"]) if c.get("prefetch") else None
-        warm=c.get("warm",3);measure=c.get("measure",12);times=[];count=0;retries=0;ledger=[];total=int(original["total_tokens"]);parent=None
+        warm=c.get("warm",3);measure=c.get("measure",12);times=[];count=0;retries=0;total=int(original["total_tokens"]);parent=None
         pool=ThreadPoolExecutor(max_workers=1) if issuer is not None else None
         def issue():
             plan=issuer.plan();issuer.commit(plan)
@@ -118,7 +118,8 @@ def main():
             if i>=warm:
                 count+=n;times.append(elapsed);retries+=stats["natural_retries"]
             if rank==0:
-                ledger.append(dict(update=i+1,warmup=i<warm,global_supervised_tokens=n,raw_positions=c["batch"]*2*128,lr=opt.param_groups[0]["lr"],rank_rows=[[dict(domain=r["kind"],row_sha256=row_hash(r),label_start=r["start"]) for r in rows] for rows in plan.rank_rows],**stats))
+                row=dict(update=i+1,warmup=i<warm,global_supervised_tokens=n,raw_input_tokens=sum(len(r["ids"])-1 for rows in plan.rank_rows for r in rows),padded_positions=c["batch"]*2*128,domain_supervised_tokens={k:sum(len(r["ids"])-1-r["start"] for rows in plan.rank_rows for r in rows if r["kind"]==k) for k in DOMAINS},lr=opt.param_groups[0]["lr"],rank_rows=[[dict(domain=r["kind"],row_sha256=row_hash(r),label_start=r["start"]) for r in rows] for rows in plan.rank_rows],**stats)
+                with (root/"sample-ledger.jsonl").open("a") as f:f.write(json.dumps(row,allow_nan=False)+"\n")
                 log("update",case=c["id"],update=i+1,loss=stats["loss"],seconds=elapsed)
             if a.save and i+1 in (warm+measure//2,warm+measure):
                 rank_states=gather(dict(cpu=torch.get_rng_state(),cuda=torch.cuda.get_rng_state(d),python=random.getstate()))
@@ -137,8 +138,6 @@ def main():
         if pool:pool.shutdown()
         ranks=gather(dict(rank=rank,seconds=elapsed,step_seconds=times,peak_allocated_gib=torch.cuda.max_memory_allocated(d)/2**30,peak_reserved_gib=torch.cuda.max_memory_reserved(d)/2**30,retries=retries))
         if rank==0:
-            with (root/"sample-ledger.jsonl").open("w") as f:
-                for row in ledger:f.write(json.dumps(row,allow_nan=False)+"\n")
             report=dict(case=c,updates=measure,supervised_tokens=count,supervised_tps=count/max(r["seconds"] for r in ranks),padded_tps=c["batch"]*2*128*measure/max(r["seconds"] for r in ranks),seconds=max(r["seconds"] for r in ranks),ranks=ranks,profile=a.profile,checkpoint_io=a.save,production_authorized=False)
             atomic_json(root/"result.json",report);log("case_complete",**report)
     dist.barrier();dist.destroy_process_group();emit("rank_clean_exit",rank=rank)

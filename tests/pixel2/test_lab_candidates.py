@@ -23,3 +23,17 @@ def test_chunked_ce_forward_and_gradient():
     torch.testing.assert_close(ref,candidate)
     a=torch.autograd.grad(ref,[h,up,emb]);b=torch.autograd.grad(candidate,[h,up,emb])
     for i,j in zip(a,b):torch.testing.assert_close(i,j,atol=1e-6,rtol=1e-5)
+
+def test_lab_entrypoints_compile_and_schedule():
+    import importlib.util
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[2]/"experiments/pixel2"
+    for name in ("lab_worker.py","lab_runner.py"):
+        compile((root/name).read_text(),name,"exec")
+    spec=importlib.util.spec_from_file_location("lab_runner",root/"lab_runner.py")
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    a=m.case("a");b=m.changed(a,"b",batch=32,bucket=50)
+    assert a["batch"]==16 and b["batch"]==32 and b["bucket"]==50
+    r=dict(supervised_tps=5,ranks=[dict(peak_reserved_gib=7,peak_allocated_gib=6,retries=0)])
+    bad=dict(supervised_tps=9,ranks=[dict(peak_reserved_gib=14,peak_allocated_gib=6,retries=0)])
+    assert m.choose([r,bad])==r
