@@ -12,7 +12,7 @@ Snapshot: 2026-12-09 IST. Canonical branch `master`. **Kaggle throughput benchma
 | Throughput V1 version 4 | ERROR, parent mount absent, no timed cases |
 | Throughput V2 version 1 | cancelled by user while queued; fallback code unvalidated |
 | Production readiness | BLOCKED; no long-run authorization |
-| Repository migration | shared component candidate; GPU parity and full streaming integration pending |
+| Repository migration | shared bounded prepared-data candidate implemented; CPU CI and GPU parity status tracked separately; full streaming integration pending |
 
 [Balanced results](docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json) · [Throughput attempts](docs/pixel2/runs/throughput-benchmark/README.md) · [Historical handoff](docs/pixel2/HANDOFF.md) · [Research register](research/pixel2/registry.json).
 

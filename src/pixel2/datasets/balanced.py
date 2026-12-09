@@ -46,7 +46,7 @@ class BalancedCursor:
                 if row["kind"]!=k:raise ValueError("Domain mismatch")
                 h=row_hash(row)
                 if h in seen:raise ValueError("Duplicate or held-out overlap")
-                seen.add(h);hashes.append(h)
+                seen.add(h);hashes.append([h,row["start"]])
             identities[k]=hashes
         import json
         self.identity=hashlib.sha256(json.dumps(dict(hashes=identities,batch=self.batch,world=self.world,seed=seed,base_index=base_index),sort_keys=True,separators=(",",":")).encode()).hexdigest()

@@ -4,7 +4,7 @@
 
 - Preserve `src/pixel` and all historical paths; original snapshot scripts can be invalid by design. `src/pixel2/model.py` keeps exact parameter names and nested Flash/Pro state-dict contract. Existing checkpoint files and identity hashes must not be rewritten.
 - New reusable code belongs under `src/pixel2/datasets`, `src/pixel2/training`, `src/pixel2/research` (recording). Existing checkpointing, distributed and model modules remain the compatibility implementation until their replacement has parity tests. Do not introduce empty future packages merely for appearance.
-- A single prepared-data balanced engine is a candidate for future smoke/benchmark/production unification. Production streaming, asynchronous checkpoint publication and fused kernels are NOT validated by the structure migration.
+- A bounded prepared-data balanced engine now exists for smoke/benchmark candidates; production unification remains gated on GPU parity and streaming. Production streaming, asynchronous checkpoint publication and fused kernels are NOT validated by the structure migration.
 - Historical experiment scripts and evidence retain their original locations because their pinned paths, links and file hashes are reproducibility evidence. Categorized indexes expose architecture, distillation, recovery, throughput, smoke, production and support. New runs use `research/pixel2/runs/<experiment>/<attempt>/`.
 - Legacy configuration and `start.bat` paths remain supported. New configurations live by purpose under `configs/pixel2/`. Future deployment packages are created only when real code exists.
 
