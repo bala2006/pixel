@@ -1,0 +1,302 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"stage": "worker_exit", "elapsed_s": 1.09, "arm": "injected", "returncode": 7}
+{"stage": "watchdog_selftest_pass", "elapsed_s": 1.09, "seconds": 0.2505188359999977}
+{"stage": "worker_exit", "elapsed_s": 1.09, "arm": "injected", "returncode": 7}
+{"stage": "watchdog_selftest_pass", "elapsed_s": 1.09, "seconds": 0.2505188359999977}
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/sekhar826/pixel-2-session1-ce-checkpoints/versions/3
+License(s): other
+Downloading manifest.json to /kaggle/working/pixel2-balanced-smoke/parent
+  0%|          | 0.00/1.60k [00:00<?, ?B/s]100%|██████████| 1.60k/1.60k [00:00<00:00, 5.00MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/sekhar826/pixel-2-session1-ce-checkpoints/versions/3
+License(s): other
+Downloading manifest.json to /kaggle/working/pixel2-balanced-smoke/parent
+
+  0%|          | 0.00/1.60k [00:00<?, ?B/s]100%|██████████| 1.60k/1.60k [00:00<00:00, 5.00MB/s]
+
+  0%|          | 0.00/1.60k [00:00<?, ?B/s]100%|██████████| 1.60k/1.60k [00:00<00:00, 5.00MB/s]
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/sekhar826/pixel-2-session1-ce-checkpoints/versions/3
+License(s): other
+Downloading checkpoint-step-000000011886-2b25421bccdf.pt to /kaggle/working/pixel2-balanced-smoke/parent
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/sekhar826/pixel-2-session1-ce-checkpoints/versions/3
+License(s): other
+Downloading checkpoint-step-000000011886-2b25421bccdf.pt to /kaggle/working/pixel2-balanced-smoke/parent
+  0%|          | 0.00/1.84G [00:00<?, ?B/s]  0%|          | 6.00M/1.84G [00:00<00:34, 57.5MB/s]  0%|          | 0.00/1.84G [00:00<?, ?B/s]  0%|          | 6.00M/1.84G [00:00<00:34, 57.5MB/s]
+  0%|          | 0.00/1.84G [00:00<?, ?B/s]  0%|          | 6.00M/1.84G [00:00<00:34, 57.5MB/s]  1%|          | 17.0M/1.84G [00:00<00:21, 90.2MB/s]  1%|▏         | 26.0M/1.84G [00:00<00:24, 80.9MB/s]  1%|          | 17.0M/1.84G [00:00<00:21, 90.2MB/s]  1%|▏         | 26.0M/1.84G [00:00<00:24, 80.9MB/s]
+  1%|          | 17.0M/1.84G [00:00<00:21, 90.2MB/s]  1%|▏         | 26.0M/1.84G [00:00<00:24, 80.9MB/s]  2%|▏         | 34.0M/1.84G [00:00<00:27, 69.7MB/s]  2%|▏         | 41.0M/1.84G [00:00<00:31, 61.8MB/s]  2%|▏         | 34.0M/1.84G [00:00<00:27, 69.7MB/s]  2%|▏         | 41.0M/1.84G [00:00<00:31, 61.8MB/s]
+  2%|▏         | 34.0M/1.84G [00:00<00:27, 69.7MB/s]  2%|▏         | 41.0M/1.84G [00:00<00:31, 61.8MB/s]  3%|▎         | 48.0M/1.84G [00:00<00:30, 62.4MB/s]  3%|▎         | 55.0M/1.84G [00:00<00:32, 59.4MB/s]  3%|▎         | 48.0M/1.84G [00:00<00:30, 62.4MB/s]  3%|▎         | 55.0M/1.84G [00:00<00:32, 59.4MB/s]
+  3%|▎         | 48.0M/1.84G [00:00<00:30, 62.4MB/s]  3%|▎         | 55.0M/1.84G [00:00<00:32, 59.4MB/s]  3%|▎         | 61.0M/1.84G [00:01<00:43, 44.1MB/s]  4%|▎         | 67.0M/1.84G [00:01<00:39, 48.0MB/s]  3%|▎         | 61.0M/1.84G [00:01<00:43, 44.1MB/s]  4%|▎         | 67.0M/1.84G [00:01<00:39, 48.0MB/s]
+  3%|▎         | 61.0M/1.84G [00:01<00:43, 44.1MB/s]  4%|▎         | 67.0M/1.84G [00:01<00:39, 48.0MB/s]  4%|▍         | 75.0M/1.84G [00:01<00:35, 53.6MB/s]  4%|▍         | 83.0M/1.84G [00:01<00:31, 60.2MB/s]  4%|▍         | 75.0M/1.84G [00:01<00:35, 53.6MB/s]  4%|▍         | 83.0M/1.84G [00:01<00:31, 60.2MB/s]
+  4%|▍         | 75.0M/1.84G [00:01<00:35, 53.6MB/s]  4%|▍         | 83.0M/1.84G [00:01<00:31, 60.2MB/s]  5%|▍         | 90.0M/1.84G [00:01<00:30, 62.5MB/s]  5%|▌         | 97.0M/1.84G [00:01<00:30, 61.4MB/s]  5%|▍         | 90.0M/1.84G [00:01<00:30, 62.5MB/s]  5%|▌         | 97.0M/1.84G [00:01<00:30, 61.4MB/s]
+  5%|▍         | 90.0M/1.84G [00:01<00:30, 62.5MB/s]  5%|▌         | 97.0M/1.84G [00:01<00:30, 61.4MB/s]  6%|▌         | 104M/1.84G [00:01<00:30, 60.6MB/s]   6%|▌         | 110M/1.84G [00:01<00:33, 55.1MB/s]  6%|▌         | 104M/1.84G [00:01<00:30, 60.6MB/s]   6%|▌         | 110M/1.84G [00:01<00:33, 55.1MB/s]
+  6%|▌         | 104M/1.84G [00:01<00:30, 60.6MB/s]   6%|▌         | 110M/1.84G [00:01<00:33, 55.1MB/s]  6%|▌         | 117M/1.84G [00:02<00:32, 57.2MB/s]  7%|▋         | 128M/1.84G [00:02<00:25, 70.7MB/s]  6%|▌         | 117M/1.84G [00:02<00:32, 57.2MB/s]  7%|▋         | 128M/1.84G [00:02<00:25, 70.7MB/s]
+  6%|▌         | 117M/1.84G [00:02<00:32, 57.2MB/s]  7%|▋         | 128M/1.84G [00:02<00:25, 70.7MB/s]  7%|▋         | 135M/1.84G [00:02<00:34, 53.1MB/s]  7%|▋         | 141M/1.84G [00:02<00:32, 55.3MB/s]  7%|▋         | 135M/1.84G [00:02<00:34, 53.1MB/s]  7%|▋         | 141M/1.84G [00:02<00:32, 55.3MB/s]
+  7%|▋         | 135M/1.84G [00:02<00:34, 53.1MB/s]  7%|▋         | 141M/1.84G [00:02<00:32, 55.3MB/s]  8%|▊         | 147M/1.84G [00:02<00:38, 46.8MB/s]  8%|▊         | 153M/1.84G [00:02<00:37, 48.6MB/s]  8%|▊         | 147M/1.84G [00:02<00:38, 46.8MB/s]  8%|▊         | 153M/1.84G [00:02<00:37, 48.6MB/s]
+  8%|▊         | 147M/1.84G [00:02<00:38, 46.8MB/s]  8%|▊         | 153M/1.84G [00:02<00:37, 48.6MB/s]  9%|▊         | 160M/1.84G [00:02<00:33, 54.1MB/s]  9%|▉         | 166M/1.84G [00:03<00:34, 52.3MB/s]  9%|▊         | 160M/1.84G [00:02<00:33, 54.1MB/s]  9%|▉         | 166M/1.84G [00:03<00:34, 52.3MB/s]
+  9%|▊         | 160M/1.84G [00:02<00:33, 54.1MB/s]  9%|▉         | 166M/1.84G [00:03<00:34, 52.3MB/s]  9%|▉         | 172M/1.84G [00:03<00:33, 53.6MB/s]  9%|▉         | 178M/1.84G [00:03<00:36, 49.5MB/s]  9%|▉         | 172M/1.84G [00:03<00:33, 53.6MB/s]  9%|▉         | 178M/1.84G [00:03<00:36, 49.5MB/s]
+  9%|▉         | 172M/1.84G [00:03<00:33, 53.6MB/s]  9%|▉         | 178M/1.84G [00:03<00:36, 49.5MB/s] 10%|▉         | 183M/1.84G [00:03<00:37, 46.9MB/s] 10%|▉         | 188M/1.84G [00:03<00:42, 41.6MB/s] 10%|▉         | 183M/1.84G [00:03<00:37, 46.9MB/s] 10%|▉         | 188M/1.84G [00:03<00:42, 41.6MB/s]
+ 10%|▉         | 183M/1.84G [00:03<00:37, 46.9MB/s] 10%|▉         | 188M/1.84G [00:03<00:42, 41.6MB/s] 10%|█         | 193M/1.84G [00:03<00:49, 36.1MB/s] 11%|█         | 201M/1.84G [00:03<00:38, 45.3MB/s] 10%|█         | 193M/1.84G [00:03<00:49, 36.1MB/s] 11%|█         | 201M/1.84G [00:03<00:38, 45.3MB/s]
+ 10%|█         | 193M/1.84G [00:03<00:49, 36.1MB/s] 11%|█         | 201M/1.84G [00:03<00:38, 45.3MB/s] 11%|█         | 211M/1.84G [00:04<00:33, 51.9MB/s] 12%|█▏        | 221M/1.84G [00:04<00:27, 63.0MB/s] 11%|█         | 211M/1.84G [00:04<00:33, 51.9MB/s] 12%|█▏        | 221M/1.84G [00:04<00:27, 63.0MB/s]
+ 11%|█         | 211M/1.84G [00:04<00:33, 51.9MB/s] 12%|█▏        | 221M/1.84G [00:04<00:27, 63.0MB/s] 13%|█▎        | 236M/1.84G [00:04<00:20, 84.8MB/s] 13%|█▎        | 246M/1.84G [00:04<00:20, 85.1MB/s] 13%|█▎        | 236M/1.84G [00:04<00:20, 84.8MB/s] 13%|█▎        | 246M/1.84G [00:04<00:20, 85.1MB/s]
+ 13%|█▎        | 236M/1.84G [00:04<00:20, 84.8MB/s] 13%|█▎        | 246M/1.84G [00:04<00:20, 85.1MB/s] 14%|█▎        | 255M/1.84G [00:04<00:19, 86.5MB/s] 14%|█▍        | 264M/1.84G [00:04<00:19, 84.7MB/s] 14%|█▎        | 255M/1.84G [00:04<00:19, 86.5MB/s] 14%|█▍        | 264M/1.84G [00:04<00:19, 84.7MB/s]
+ 14%|█▎        | 255M/1.84G [00:04<00:19, 86.5MB/s] 14%|█▍        | 264M/1.84G [00:04<00:19, 84.7MB/s] 15%|█▍        | 273M/1.84G [00:04<00:22, 73.6MB/s] 15%|█▍        | 281M/1.84G [00:04<00:23, 71.8MB/s] 15%|█▍        | 273M/1.84G [00:04<00:22, 73.6MB/s] 15%|█▍        | 281M/1.84G [00:04<00:23, 71.8MB/s]
+ 15%|█▍        | 273M/1.84G [00:04<00:22, 73.6MB/s] 15%|█▍        | 281M/1.84G [00:04<00:23, 71.8MB/s] 15%|█▌        | 289M/1.84G [00:05<00:34, 49.1MB/s] 16%|█▌        | 295M/1.84G [00:05<00:35, 47.3MB/s] 15%|█▌        | 289M/1.84G [00:05<00:34, 49.1MB/s] 16%|█▌        | 295M/1.84G [00:05<00:35, 47.3MB/s]
+ 15%|█▌        | 289M/1.84G [00:05<00:34, 49.1MB/s] 16%|█▌        | 295M/1.84G [00:05<00:35, 47.3MB/s] 17%|█▋        | 312M/1.84G [00:05<00:23, 71.1MB/s] 18%|█▊        | 332M/1.84G [00:05<00:16, 97.1MB/s] 17%|█▋        | 312M/1.84G [00:05<00:23, 71.1MB/s] 18%|█▊        | 332M/1.84G [00:05<00:16, 97.1MB/s]
+ 17%|█▋        | 312M/1.84G [00:05<00:23, 71.1MB/s] 18%|█▊        | 332M/1.84G [00:05<00:16, 97.1MB/s] 18%|█▊        | 343M/1.84G [00:05<00:18, 88.6MB/s] 19%|█▉        | 353M/1.84G [00:05<00:17, 89.4MB/s] 18%|█▊        | 343M/1.84G [00:05<00:18, 88.6MB/s] 19%|█▉        | 353M/1.84G [00:05<00:17, 89.4MB/s]
+ 18%|█▊        | 343M/1.84G [00:05<00:18, 88.6MB/s] 19%|█▉        | 353M/1.84G [00:05<00:17, 89.4MB/s] 20%|█▉        | 372M/1.84G [00:05<00:13, 114MB/s]  21%|██        | 386M/1.84G [00:06<00:13, 120MB/s] 20%|█▉        | 372M/1.84G [00:05<00:13, 114MB/s]  21%|██        | 386M/1.84G [00:06<00:13, 120MB/s]
+ 20%|█▉        | 372M/1.84G [00:05<00:13, 114MB/s]  21%|██        | 386M/1.84G [00:06<00:13, 120MB/s] 21%|██        | 399M/1.84G [00:06<00:13, 119MB/s] 22%|██▏       | 411M/1.84G [00:06<00:14, 108MB/s] 21%|██        | 399M/1.84G [00:06<00:13, 119MB/s] 22%|██▏       | 411M/1.84G [00:06<00:14, 108MB/s]
+ 21%|██        | 399M/1.84G [00:06<00:13, 119MB/s] 22%|██▏       | 411M/1.84G [00:06<00:14, 108MB/s] 22%|██▏       | 422M/1.84G [00:06<00:16, 95.0MB/s] 23%|██▎       | 438M/1.84G [00:06<00:15, 98.3MB/s] 22%|██▏       | 422M/1.84G [00:06<00:16, 95.0MB/s] 23%|██▎       | 438M/1.84G [00:06<00:15, 98.3MB/s]
+ 22%|██▏       | 422M/1.84G [00:06<00:16, 95.0MB/s] 23%|██▎       | 438M/1.84G [00:06<00:15, 98.3MB/s] 24%|██▍       | 454M/1.84G [00:06<00:14, 107MB/s]  25%|██▍       | 465M/1.84G [00:06<00:15, 95.9MB/s] 24%|██▍       | 454M/1.84G [00:06<00:14, 107MB/s]  25%|██▍       | 465M/1.84G [00:06<00:15, 95.9MB/s]
+ 24%|██▍       | 454M/1.84G [00:06<00:14, 107MB/s]  25%|██▍       | 465M/1.84G [00:06<00:15, 95.9MB/s] 25%|██▌       | 475M/1.84G [00:07<00:15, 92.4MB/s] 26%|██▌       | 488M/1.84G [00:07<00:14, 101MB/s]  25%|██▌       | 475M/1.84G [00:07<00:15, 92.4MB/s] 26%|██▌       | 488M/1.84G [00:07<00:14, 101MB/s] 
+ 25%|██▌       | 475M/1.84G [00:07<00:15, 92.4MB/s] 26%|██▌       | 488M/1.84G [00:07<00:14, 101MB/s]  26%|██▋       | 498M/1.84G [00:07<00:15, 91.1MB/s] 27%|██▋       | 507M/1.84G [00:07<00:15, 91.5MB/s] 26%|██▋       | 498M/1.84G [00:07<00:15, 91.1MB/s] 27%|██▋       | 507M/1.84G [00:07<00:15, 91.5MB/s]
+ 26%|██▋       | 498M/1.84G [00:07<00:15, 91.1MB/s] 27%|██▋       | 507M/1.84G [00:07<00:15, 91.5MB/s] 27%|██▋       | 516M/1.84G [00:07<00:16, 85.7MB/s] 29%|██▊       | 537M/1.84G [00:07<00:12, 116MB/s]  27%|██▋       | 516M/1.84G [00:07<00:16, 85.7MB/s] 29%|██▊       | 537M/1.84G [00:07<00:12, 116MB/s] 
+ 27%|██▋       | 516M/1.84G [00:07<00:16, 85.7MB/s] 29%|██▊       | 537M/1.84G [00:07<00:12, 116MB/s]  29%|██▉       | 553M/1.84G [00:07<00:10, 128MB/s] 30%|███       | 572M/1.84G [00:07<00:09, 146MB/s] 29%|██▉       | 553M/1.84G [00:07<00:10, 128MB/s] 30%|███       | 572M/1.84G [00:07<00:09, 146MB/s]
+ 29%|██▉       | 553M/1.84G [00:07<00:10, 128MB/s] 30%|███       | 572M/1.84G [00:07<00:09, 146MB/s] 31%|███▏      | 590M/1.84G [00:08<00:08, 155MB/s] 33%|███▎      | 612M/1.84G [00:08<00:07, 169MB/s] 31%|███▏      | 590M/1.84G [00:08<00:08, 155MB/s] 33%|███▎      | 612M/1.84G [00:08<00:07, 169MB/s]
+ 31%|███▏      | 590M/1.84G [00:08<00:08, 155MB/s] 33%|███▎      | 612M/1.84G [00:08<00:07, 169MB/s] 34%|███▎      | 632M/1.84G [00:08<00:07, 180MB/s] 35%|███▍      | 650M/1.84G [00:08<00:08, 150MB/s] 34%|███▎      | 632M/1.84G [00:08<00:07, 180MB/s] 35%|███▍      | 650M/1.84G [00:08<00:08, 150MB/s]
+ 34%|███▎      | 632M/1.84G [00:08<00:07, 180MB/s] 35%|███▍      | 650M/1.84G [00:08<00:08, 150MB/s] 35%|███▌      | 666M/1.84G [00:08<00:08, 149MB/s] 36%|███▋      | 685M/1.84G [00:08<00:07, 161MB/s] 35%|███▌      | 666M/1.84G [00:08<00:08, 149MB/s] 36%|███▋      | 685M/1.84G [00:08<00:07, 161MB/s]
+ 35%|███▌      | 666M/1.84G [00:08<00:08, 149MB/s] 36%|███▋      | 685M/1.84G [00:08<00:07, 161MB/s] 37%|███▋      | 702M/1.84G [00:08<00:07, 163MB/s] 38%|███▊      | 719M/1.84G [00:08<00:07, 167MB/s] 37%|███▋      | 702M/1.84G [00:08<00:07, 163MB/s] 38%|███▊      | 719M/1.84G [00:08<00:07, 167MB/s]
+ 37%|███▋      | 702M/1.84G [00:08<00:07, 163MB/s] 38%|███▊      | 719M/1.84G [00:08<00:07, 167MB/s] 39%|███▉      | 736M/1.84G [00:08<00:07, 162MB/s] 40%|███▉      | 752M/1.84G [00:09<00:07, 150MB/s] 39%|███▉      | 736M/1.84G [00:08<00:07, 162MB/s] 40%|███▉      | 752M/1.84G [00:09<00:07, 150MB/s]
+ 39%|███▉      | 736M/1.84G [00:08<00:07, 162MB/s] 40%|███▉      | 752M/1.84G [00:09<00:07, 150MB/s] 41%|████      | 768M/1.84G [00:09<00:07, 154MB/s] 42%|████▏     | 783M/1.84G [00:09<00:08, 143MB/s] 41%|████      | 768M/1.84G [00:09<00:07, 154MB/s] 42%|████▏     | 783M/1.84G [00:09<00:08, 143MB/s]
+ 41%|████      | 768M/1.84G [00:09<00:07, 154MB/s] 42%|████▏     | 783M/1.84G [00:09<00:08, 143MB/s] 42%|████▏     | 797M/1.84G [00:09<00:09, 125MB/s] 42%|████▏     | 797M/1.84G [00:09<00:09, 125MB/s]
+ 42%|████▏     | 797M/1.84G [00:09<00:09, 125MB/s] 43%|████▎     | 810M/1.84G [00:09<00:13, 82.4MB/s] 44%|████▍     | 831M/1.84G [00:09<00:11, 92.7MB/s] 43%|████▎     | 810M/1.84G [00:09<00:13, 82.4MB/s] 44%|████▍     | 831M/1.84G [00:09<00:11, 92.7MB/s]
+ 43%|████▎     | 810M/1.84G [00:09<00:13, 82.4MB/s] 44%|████▍     | 831M/1.84G [00:09<00:11, 92.7MB/s] 45%|████▌     | 851M/1.84G [00:10<00:09, 113MB/s]  45%|████▌     | 851M/1.84G [00:10<00:09, 113MB/s] 
+ 45%|████▌     | 851M/1.84G [00:10<00:09, 113MB/s]  46%|████▌     | 865M/1.84G [00:10<00:10, 97.5MB/s] 47%|████▋     | 876M/1.84G [00:10<00:11, 91.2MB/s] 46%|████▌     | 865M/1.84G [00:10<00:10, 97.5MB/s] 47%|████▋     | 876M/1.84G [00:10<00:11, 91.2MB/s]
+ 46%|████▌     | 865M/1.84G [00:10<00:10, 97.5MB/s] 47%|████▋     | 876M/1.84G [00:10<00:11, 91.2MB/s] 48%|████▊     | 899M/1.84G [00:10<00:08, 120MB/s]  49%|████▉     | 919M/1.84G [00:10<00:07, 139MB/s] 48%|████▊     | 899M/1.84G [00:10<00:08, 120MB/s]  49%|████▉     | 919M/1.84G [00:10<00:07, 139MB/s]
+ 48%|████▊     | 899M/1.84G [00:10<00:08, 120MB/s]  49%|████▉     | 919M/1.84G [00:10<00:07, 139MB/s] 50%|████▉     | 940M/1.84G [00:10<00:06, 157MB/s] 51%|█████     | 957M/1.84G [00:10<00:05, 162MB/s] 52%|█████▏    | 978M/1.84G [00:10<00:05, 177MB/s] 50%|████▉     | 940M/1.84G [00:10<00:06, 157MB/s] 51%|█████     | 957M/1.84G [00:10<00:05, 162MB/s]
+ 50%|████▉     | 940M/1.84G [00:10<00:06, 157MB/s] 51%|█████     | 957M/1.84G [00:10<00:05, 162MB/s] 53%|█████▎    | 997M/1.84G [00:11<00:05, 182MB/s] 52%|█████▏    | 978M/1.84G [00:10<00:05, 177MB/s] 53%|█████▎    | 997M/1.84G [00:11<00:05, 182MB/s]
+ 52%|█████▏    | 978M/1.84G [00:10<00:05, 177MB/s] 53%|█████▎    | 997M/1.84G [00:11<00:05, 182MB/s] 54%|█████▍    | 0.99G/1.84G [00:11<00:06, 149MB/s] 55%|█████▌    | 1.01G/1.84G [00:11<00:05, 163MB/s] 54%|█████▍    | 0.99G/1.84G [00:11<00:06, 149MB/s] 55%|█████▌    | 1.01G/1.84G [00:11<00:05, 163MB/s]
+ 54%|█████▍    | 0.99G/1.84G [00:11<00:06, 149MB/s] 55%|█████▌    | 1.01G/1.84G [00:11<00:05, 163MB/s] 56%|█████▌    | 1.03G/1.84G [00:11<00:07, 110MB/s] 56%|█████▌    | 1.03G/1.84G [00:11<00:07, 110MB/s]
+ 56%|█████▌    | 1.03G/1.84G [00:11<00:07, 110MB/s] 57%|█████▋    | 1.05G/1.84G [00:11<00:09, 86.6MB/s] 58%|█████▊    | 1.07G/1.84G [00:12<00:07, 108MB/s]  57%|█████▋    | 1.05G/1.84G [00:11<00:09, 86.6MB/s] 58%|█████▊    | 1.07G/1.84G [00:12<00:07, 108MB/s] 
+ 57%|█████▋    | 1.05G/1.84G [00:11<00:09, 86.6MB/s] 58%|█████▊    | 1.07G/1.84G [00:12<00:07, 108MB/s]  59%|█████▉    | 1.08G/1.84G [00:12<00:07, 108MB/s] 60%|██████    | 1.10G/1.84G [00:12<00:05, 134MB/s] 59%|█████▉    | 1.08G/1.84G [00:12<00:07, 108MB/s] 60%|██████    | 1.10G/1.84G [00:12<00:05, 134MB/s]
+ 59%|█████▉    | 1.08G/1.84G [00:12<00:07, 108MB/s] 60%|██████    | 1.10G/1.84G [00:12<00:05, 134MB/s] 61%|██████    | 1.12G/1.84G [00:12<00:05, 149MB/s] 62%|██████▏   | 1.14G/1.84G [00:12<00:04, 166MB/s] 61%|██████    | 1.12G/1.84G [00:12<00:05, 149MB/s] 62%|██████▏   | 1.14G/1.84G [00:12<00:04, 166MB/s]
+ 61%|██████    | 1.12G/1.84G [00:12<00:05, 149MB/s] 62%|██████▏   | 1.14G/1.84G [00:12<00:04, 166MB/s] 63%|██████▎   | 1.16G/1.84G [00:12<00:05, 133MB/s] 64%|██████▍   | 1.18G/1.84G [00:12<00:04, 150MB/s] 63%|██████▎   | 1.16G/1.84G [00:12<00:05, 133MB/s] 64%|██████▍   | 1.18G/1.84G [00:12<00:04, 150MB/s]
+ 63%|██████▎   | 1.16G/1.84G [00:12<00:05, 133MB/s] 64%|██████▍   | 1.18G/1.84G [00:12<00:04, 150MB/s] 65%|██████▌   | 1.20G/1.84G [00:13<00:04, 144MB/s] 66%|██████▌   | 1.21G/1.84G [00:13<00:05, 123MB/s] 65%|██████▌   | 1.20G/1.84G [00:13<00:04, 144MB/s] 66%|██████▌   | 1.21G/1.84G [00:13<00:05, 123MB/s]
+ 65%|██████▌   | 1.20G/1.84G [00:13<00:04, 144MB/s] 66%|██████▌   | 1.21G/1.84G [00:13<00:05, 123MB/s] 67%|██████▋   | 1.23G/1.84G [00:13<00:06, 103MB/s] 68%|██████▊   | 1.25G/1.84G [00:13<00:05, 123MB/s] 67%|██████▋   | 1.23G/1.84G [00:13<00:06, 103MB/s] 68%|██████▊   | 1.25G/1.84G [00:13<00:05, 123MB/s]
+ 67%|██████▋   | 1.23G/1.84G [00:13<00:06, 103MB/s] 68%|██████▊   | 1.25G/1.84G [00:13<00:05, 123MB/s] 69%|██████▉   | 1.27G/1.84G [00:13<00:05, 115MB/s] 70%|██████▉   | 1.28G/1.84G [00:13<00:04, 128MB/s] 71%|███████   | 1.30G/1.84G [00:13<00:03, 146MB/s] 69%|██████▉   | 1.27G/1.84G [00:13<00:05, 115MB/s] 70%|██████▉   | 1.28G/1.84G [00:13<00:04, 128MB/s]
+ 69%|██████▉   | 1.27G/1.84G [00:13<00:05, 115MB/s] 70%|██████▉   | 1.28G/1.84G [00:13<00:04, 128MB/s] 72%|███████▏  | 1.32G/1.84G [00:14<00:03, 164MB/s] 71%|███████   | 1.30G/1.84G [00:13<00:03, 146MB/s] 72%|███████▏  | 1.32G/1.84G [00:14<00:03, 164MB/s]
+ 71%|███████   | 1.30G/1.84G [00:13<00:03, 146MB/s] 72%|███████▏  | 1.32G/1.84G [00:14<00:03, 164MB/s] 73%|███████▎  | 1.34G/1.84G [00:14<00:03, 167MB/s] 74%|███████▍  | 1.36G/1.84G [00:14<00:02, 177MB/s] 73%|███████▎  | 1.34G/1.84G [00:14<00:03, 167MB/s] 74%|███████▍  | 1.36G/1.84G [00:14<00:02, 177MB/s]
+ 73%|███████▎  | 1.34G/1.84G [00:14<00:03, 167MB/s] 74%|███████▍  | 1.36G/1.84G [00:14<00:02, 177MB/s] 75%|███████▌  | 1.38G/1.84G [00:14<00:04, 111MB/s] 76%|███████▌  | 1.39G/1.84G [00:14<00:03, 120MB/s] 75%|███████▌  | 1.38G/1.84G [00:14<00:04, 111MB/s] 76%|███████▌  | 1.39G/1.84G [00:14<00:03, 120MB/s]
+ 75%|███████▌  | 1.38G/1.84G [00:14<00:04, 111MB/s] 76%|███████▌  | 1.39G/1.84G [00:14<00:03, 120MB/s] 77%|███████▋  | 1.41G/1.84G [00:14<00:03, 121MB/s] 78%|███████▊  | 1.42G/1.84G [00:14<00:03, 129MB/s] 77%|███████▋  | 1.41G/1.84G [00:14<00:03, 121MB/s] 78%|███████▊  | 1.42G/1.84G [00:14<00:03, 129MB/s]
+ 77%|███████▋  | 1.41G/1.84G [00:14<00:03, 121MB/s] 78%|███████▊  | 1.42G/1.84G [00:14<00:03, 129MB/s] 79%|███████▊  | 1.45G/1.84G [00:15<00:02, 150MB/s] 80%|███████▉  | 1.46G/1.84G [00:15<00:02, 155MB/s] 79%|███████▊  | 1.45G/1.84G [00:15<00:02, 150MB/s] 80%|███████▉  | 1.46G/1.84G [00:15<00:02, 155MB/s]
+ 79%|███████▊  | 1.45G/1.84G [00:15<00:02, 150MB/s] 80%|███████▉  | 1.46G/1.84G [00:15<00:02, 155MB/s] 80%|████████  | 1.48G/1.84G [00:15<00:02, 141MB/s] 81%|████████▏ | 1.49G/1.84G [00:15<00:02, 147MB/s] 80%|████████  | 1.48G/1.84G [00:15<00:02, 141MB/s] 81%|████████▏ | 1.49G/1.84G [00:15<00:02, 147MB/s]
+ 80%|████████  | 1.48G/1.84G [00:15<00:02, 141MB/s] 81%|████████▏ | 1.49G/1.84G [00:15<00:02, 147MB/s] 82%|████████▏ | 1.51G/1.84G [00:15<00:02, 150MB/s] 83%|████████▎ | 1.52G/1.84G [00:15<00:02, 154MB/s] 82%|████████▏ | 1.51G/1.84G [00:15<00:02, 150MB/s] 83%|████████▎ | 1.52G/1.84G [00:15<00:02, 154MB/s]
+ 82%|████████▏ | 1.51G/1.84G [00:15<00:02, 150MB/s] 83%|████████▎ | 1.52G/1.84G [00:15<00:02, 154MB/s] 84%|████████▍ | 1.54G/1.84G [00:15<00:02, 158MB/s] 84%|████████▍ | 1.54G/1.84G [00:15<00:02, 158MB/s]
+ 84%|████████▍ | 1.54G/1.84G [00:15<00:02, 158MB/s] 85%|████████▍ | 1.56G/1.84G [00:15<00:02, 113MB/s] 86%|████████▌ | 1.57G/1.84G [00:16<00:02, 127MB/s] 85%|████████▍ | 1.56G/1.84G [00:15<00:02, 113MB/s] 86%|████████▌ | 1.57G/1.84G [00:16<00:02, 127MB/s]
+ 85%|████████▍ | 1.56G/1.84G [00:15<00:02, 113MB/s] 86%|████████▌ | 1.57G/1.84G [00:16<00:02, 127MB/s] 87%|████████▋ | 1.59G/1.84G [00:16<00:02, 126MB/s] 88%|████████▊ | 1.61G/1.84G [00:16<00:01, 150MB/s] 87%|████████▋ | 1.59G/1.84G [00:16<00:02, 126MB/s] 88%|████████▊ | 1.61G/1.84G [00:16<00:01, 150MB/s]
+ 87%|████████▋ | 1.59G/1.84G [00:16<00:02, 126MB/s] 88%|████████▊ | 1.61G/1.84G [00:16<00:01, 150MB/s] 89%|████████▉ | 1.63G/1.84G [00:16<00:01, 158MB/s] 90%|████████▉ | 1.65G/1.84G [00:16<00:01, 168MB/s] 89%|████████▉ | 1.63G/1.84G [00:16<00:01, 158MB/s] 90%|████████▉ | 1.65G/1.84G [00:16<00:01, 168MB/s]
+ 89%|████████▉ | 1.63G/1.84G [00:16<00:01, 158MB/s] 90%|████████▉ | 1.65G/1.84G [00:16<00:01, 168MB/s] 91%|█████████ | 1.67G/1.84G [00:16<00:01, 150MB/s] 92%|█████████▏| 1.69G/1.84G [00:16<00:00, 167MB/s] 91%|█████████ | 1.67G/1.84G [00:16<00:01, 150MB/s] 92%|█████████▏| 1.69G/1.84G [00:16<00:00, 167MB/s]
+ 91%|█████████ | 1.67G/1.84G [00:16<00:01, 150MB/s] 92%|█████████▏| 1.69G/1.84G [00:16<00:00, 167MB/s] 93%|█████████▎| 1.71G/1.84G [00:16<00:00, 153MB/s] 94%|█████████▍| 1.72G/1.84G [00:17<00:00, 153MB/s] 93%|█████████▎| 1.71G/1.84G [00:16<00:00, 153MB/s] 94%|█████████▍| 1.72G/1.84G [00:17<00:00, 153MB/s]
+ 93%|█████████▎| 1.71G/1.84G [00:16<00:00, 153MB/s] 94%|█████████▍| 1.72G/1.84G [00:17<00:00, 153MB/s] 95%|█████████▌| 1.75G/1.84G [00:17<00:00, 175MB/s] 96%|█████████▌| 1.76G/1.84G [00:17<00:00, 140MB/s] 95%|█████████▌| 1.75G/1.84G [00:17<00:00, 175MB/s]
+ 95%|█████████▌| 1.75G/1.84G [00:17<00:00, 175MB/s] 97%|█████████▋| 1.78G/1.84G [00:17<00:00, 142MB/s] 96%|█████████▌| 1.76G/1.84G [00:17<00:00, 140MB/s] 97%|█████████▋| 1.78G/1.84G [00:17<00:00, 142MB/s]
+ 96%|█████████▌| 1.76G/1.84G [00:17<00:00, 140MB/s] 97%|█████████▋| 1.78G/1.84G [00:17<00:00, 142MB/s] 98%|█████████▊| 1.80G/1.84G [00:17<00:00, 148MB/s] 99%|█████████▉| 1.81G/1.84G [00:17<00:00, 153MB/s] 98%|█████████▊| 1.80G/1.84G [00:17<00:00, 148MB/s] 99%|█████████▉| 1.81G/1.84G [00:17<00:00, 153MB/s]
+ 98%|█████████▊| 1.80G/1.84G [00:17<00:00, 148MB/s] 99%|█████████▉| 1.81G/1.84G [00:17<00:00, 153MB/s]100%|█████████▉| 1.83G/1.84G [00:17<00:00, 169MB/s]100%|██████████| 1.84G/1.84G [00:17<00:00, 111MB/s]
+
+100%|█████████▉| 1.83G/1.84G [00:17<00:00, 169MB/s]100%|██████████| 1.84G/1.84G [00:17<00:00, 111MB/s]
+
+100%|█████████▉| 1.83G/1.84G [00:17<00:00, 169MB/s]100%|██████████| 1.84G/1.84G [00:17<00:00, 111MB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/sekhar826/pixel-2-session1-ce-checkpoints/versions/3
+License(s): other
+Downloading checkpoint-step-000000011886-2b25421bccdf.pt.sha256 to /kaggle/working/pixel2-balanced-smoke/parent
+  0%|          | 0.00/65.0 [00:00<?, ?B/s]100%|██████████| 65.0/65.0 [00:00<00:00, 245kB/s]
+
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/sekhar826/pixel-2-session1-ce-checkpoints/versions/3
+License(s): other
+Downloading checkpoint-step-000000011886-2b25421bccdf.pt.sha256 to /kaggle/working/pixel2-balanced-smoke/parent
+
+  0%|          | 0.00/65.0 [00:00<?, ?B/s]100%|██████████| 65.0/65.0 [00:00<00:00, 245kB/s]
+
+  0%|          | 0.00/65.0 [00:00<?, ?B/s]100%|██████████| 65.0/65.0 [00:00<00:00, 245kB/s]
+{"stage": "parent_verified", "elapsed_s": 27.91, "step": 11886, "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952", "bytes": 1971392075}
+{"stage": "parent_verified", "elapsed_s": 27.91, "step": 11886, "sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952", "bytes": 1971392075}
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Output file downloaded to /kaggle/working/pixel2-balanced-smoke/legacy/recovery-v4/data.json
+Kernel log downloaded to /kaggle/working/pixel2-balanced-smoke/legacy/pixel-2-unified-foundation-recovery-v4.log 
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Output file downloaded to /kaggle/working/pixel2-balanced-smoke/legacy/recovery-v4/data.json
+Kernel log downloaded to /kaggle/working/pixel2-balanced-smoke/legacy/pixel-2-unified-foundation-recovery-v4.log 
+Repo card metadata block was not found. Setting CardData to empty.
+Repo card metadata block was not found. Setting CardData to empty.
+
+Repo card metadata block was not found. Setting CardData to empty.
+{"stage": "source_ready", "elapsed_s": 33.22, "domain": "code", "revision": "3e6ab65f2864931e041f6a82db9b5a6ec2b71ab4", "train": 320, "dev": 32, "scanned": 44, "rejected": 20}
+{"stage": "source_ready", "elapsed_s": 33.22, "domain": "code", "revision": "3e6ab65f2864931e041f6a82db9b5a6ec2b71ab4", "train": 320, "dev": 32, "scanned": 44, "rejected": 20}
+{"stage": "source_ready", "elapsed_s": 33.96, "domain": "math", "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594", "train": 320, "dev": 32, "scanned": 39, "rejected": 0}
+{"stage": "source_ready", "elapsed_s": 33.96, "domain": "math", "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594", "train": 320, "dev": 32, "scanned": 39, "rejected": 0}
+{"stage": "source_ready", "elapsed_s": 34.9, "domain": "story", "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64", "train": 320, "dev": 32, "scanned": 445, "rejected": 0}
+{"stage": "source_ready", "elapsed_s": 34.9, "domain": "story", "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64", "train": 320, "dev": 32, "scanned": 445, "rejected": 0}
+{"stage": "source_ready", "elapsed_s": 35.91, "domain": "reasoning", "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f", "train": 320, "dev": 32, "scanned": 928, "rejected": 0}
+{"stage": "source_ready", "elapsed_s": 35.91, "domain": "reasoning", "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f", "train": 320, "dev": 32, "scanned": 928, "rejected": 0}
+{"stage": "fatal", "elapsed_s": 43.14, "error": "RuntimeError('Dataset scripts are no longer supported, but found peS2o.py')", "trace": "Traceback (most recent call last):\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 361, in <module>\n    else:main()\n         ~~~~^^\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 345, in main\n    p=prepare();assert remaining()>180,'not enough smoke time after data preparation'\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 222, in prepare\n    new=[f.result() for f in fs]\n         ~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 453, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 143, in prepare_pool\n    else:ds=load_dataset(repo,config,**kw)\n            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1688, in load_dataset\n    builder_instance = load_dataset_builder(\n        path=path,\n    ...<10 lines>...\n        **config_kwargs,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1315, in load_dataset_builder\n    dataset_module = dataset_module_factory(\n        path,\n    ...<5 lines>...\n        cache_dir=cache_dir,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1207, in dataset_module_factory\n    raise e1 from None\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1167, in dataset_module_factory\n    raise RuntimeError(f\"Dataset scripts are no longer supported, but found {filename}\")\nRuntimeError: Dataset scripts are no longer supported, but found peS2o.py\n"}
+Traceback (most recent call last):
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 361, in <module>
+    else:main()
+         ~~~~^^
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 345, in main
+    p=prepare();assert remaining()>180,'not enough smoke time after data preparation'
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 222, in prepare
+    new=[f.result() for f in fs]
+         ~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 143, in prepare_pool
+    else:ds=load_dataset(repo,config,**kw)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1688, in load_dataset
+    builder_instance = load_dataset_builder(
+        path=path,
+    ...<10 lines>...
+        **config_kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1315, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+        path,
+    ...<5 lines>...
+        cache_dir=cache_dir,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1207, in dataset_module_factory
+    raise e1 from None
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1167, in dataset_module_factory
+    raise RuntimeError(f"Dataset scripts are no longer supported, but found {filename}")
+RuntimeError: Dataset scripts are no longer supported, but found peS2o.py
+{"stage": "fatal", "elapsed_s": 43.14, "error": "RuntimeError('Dataset scripts are no longer supported, but found peS2o.py')", "trace": "Traceback (most recent call last):\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 361, in <module>\n    else:main()\n         ~~~~^^\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 345, in main\n    p=prepare();assert remaining()>180,'not enough smoke time after data preparation'\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 222, in prepare\n    new=[f.result() for f in fs]\n         ~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 453, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/kaggle/working/pixel2-balanced-smoke/smoke.py\", line 143, in prepare_pool\n    else:ds=load_dataset(repo,config,**kw)\n            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1688, in load_dataset\n    builder_instance = load_dataset_builder(\n        path=path,\n    ...<10 lines>...\n        **config_kwargs,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1315, in load_dataset_builder\n    dataset_module = dataset_module_factory(\n        path,\n    ...<5 lines>...\n        cache_dir=cache_dir,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1207, in dataset_module_factory\n    raise e1 from None\n  File \"/usr/local/lib/python3.13/dist-packages/datasets/load.py\", line 1167, in dataset_module_factory\n    raise RuntimeError(f\"Dataset scripts are no longer supported, but found {filename}\")\nRuntimeError: Dataset scripts are no longer supported, but found peS2o.py\n"}
+Traceback (most recent call last):
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 361, in <module>
+    else:main()
+         ~~~~^^
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 345, in main
+    p=prepare();assert remaining()>180,'not enough smoke time after data preparation'
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 222, in prepare
+    new=[f.result() for f in fs]
+         ~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 143, in prepare_pool
+    else:ds=load_dataset(repo,config,**kw)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1688, in load_dataset
+    builder_instance = load_dataset_builder(
+        path=path,
+    ...<10 lines>...
+        **config_kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1315, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+        path,
+    ...<5 lines>...
+        cache_dir=cache_dir,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1207, in dataset_module_factory
+    raise e1 from None
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1167, in dataset_module_factory
+    raise RuntimeError(f"Dataset scripts are no longer supported, but found {filename}")
+RuntimeError: Dataset scripts are no longer supported, but found peS2o.py
+
+Traceback (most recent call last):
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 361, in <module>
+    else:main()
+         ~~~~^^
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 345, in main
+    p=prepare();assert remaining()>180,'not enough smoke time after data preparation'
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 222, in prepare
+    new=[f.result() for f in fs]
+         ~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/kaggle/working/pixel2-balanced-smoke/smoke.py", line 143, in prepare_pool
+    else:ds=load_dataset(repo,config,**kw)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1688, in load_dataset
+    builder_instance = load_dataset_builder(
+        path=path,
+    ...<10 lines>...
+        **config_kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1315, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+        path,
+    ...<5 lines>...
+        cache_dir=cache_dir,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1207, in dataset_module_factory
+    raise e1 from None
+  File "/usr/local/lib/python3.13/dist-packages/datasets/load.py", line 1167, in dataset_module_factory
+    raise RuntimeError(f"Dataset scripts are no longer supported, but found {filename}")
+RuntimeError: Dataset scripts are no longer supported, but found peS2o.py
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=600)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+TimeoutExpired                            Traceback (most recent call last)
+/tmp/ipykernel_23/3660258320.py in <cell line: 0>()
+    374 p=subprocess.Popen([sys.executable,'-u',str(worker)],env=env,start_new_session=True)
+    375 try:
+--> 376     code=p.wait(timeout=max(1,deadline-time.monotonic()))
+    377     if code:raise RuntimeError('smoke exited '+str(code))
+    378 finally:
+
+/usr/lib/python3.13/subprocess.py in wait(self, timeout)
+   1279             endtime = _time() + timeout
+   1280         try:
+-> 1281             return self._wait(timeout=timeout)
+   1282         except KeyboardInterrupt:
+   1283             # https://bugs.python.org/issue25942
+
+/usr/lib/python3.13/subprocess.py in _wait(self, timeout)
+   2076                     remaining = self._remaining_time(endtime)
+   2077                     if remaining <= 0:
+-> 2078                         raise TimeoutExpired(self.args, timeout)
+   2079                     delay = min(delay * 2, remaining, .05)
+   2080                     time.sleep(delay)
+
+TimeoutExpired: Command '['/usr/bin/python3', '-u', '/kaggle/working/pixel2-balanced-smoke/smoke.py']' timed out after 559.999066675 seconds
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 47628 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 346503 bytes to __results__.html
