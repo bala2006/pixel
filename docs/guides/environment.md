@@ -1,0 +1,3 @@
+# Reproducible environments
+
+CPU development: Python 3.10+ (CI uses 3.11), `pip install -e ".[dev]"`, `python -m pytest`. GPU environment is platform-specific. Install `.[training]` into a compatible CUDA-enabled PyTorch environment, not over the provider's CUDA build. Run `python scripts/research/capture_environment.py` and record the output and `python -m pip freeze` for each attempt; pin exact resolved versions and source revisions in its manifest. Kaggle T4 uses sm75; do not assume BF16/FP8 tensor-core or newer CUDA-kernel support. No lockfile is claimed until an actual resolved target environment is captured. Historical environments remain in their original run evidence.

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "R1",
+      "question": "Inherited vs random initialization",
+      "status": "EXPLORATORY",
+      "evidence": "docs/pixel2/runs/tests9-14-v1",
+      "limitation": "Matched controls and broader evaluation required."
+    },
+    {
+      "id": "R2",
+      "question": "Nested MoE quality and efficiency",
+      "status": "EXPLORATORY",
+      "evidence": "docs/pixel2/runs/test5-standalone-v6",
+      "limitation": "Matched dense and fixed routing comparisons required."
+    },
+    {
+      "id": "R3",
+      "question": "CE vs knowledge transfer",
+      "status": "EXPLORATORY",
+      "evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09",
+      "limitation": "No full matched-budget confirmatory comparison."
+    },
+    {
+      "id": "R4",
+      "question": "Staged vs mixed training",
+      "status": "EXPLORATORY",
+      "evidence": "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json",
+      "limitation": "Short dev pilot without control; no long-run causal conclusion."
+    },
+    {
+      "id": "R5",
+      "question": "Recovery and throughput",
+      "status": "EXPLORATORY",
+      "evidence": "docs/pixel2/runs/throughput-benchmark/README.md",
+      "limitation": "Remote replay and optimization benchmark incomplete."
+    },
+    {
+      "id": "R6",
+      "question": "On-device quantized inference",
+      "status": "NOT_RUN",
+      "limitation": "Actual Android benchmark required."
+    },
+    {
+      "id": "R7",
+      "question": "Long context, vision and agents",
+      "status": "NOT_RUN",
+      "limitation": "Functional held-out evaluation required."
+    }
+  ]
+}

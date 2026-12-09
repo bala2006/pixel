@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "historical_commit": "342dfdffb0903d37f8c041bc95c041bfdb3cbbb4",
+  "groups": {
+    "architecture": [
+      {
+        "path": "experiments/pixel2/test4-full-depth-v3.py",
+        "blob_sha": "2799324863818daeb1c2c1b886b20850c5bec062"
+      },
+      {
+        "path": "experiments/pixel2/test4-full-depth.py",
+        "blob_sha": "4240e21b130fcf3847585e455ab7b32bc0e8ad99"
+      },
+      {
+        "path": "experiments/pixel2/test5-test6-runner.py",
+        "blob_sha": "fc707bbf2fb48232807aba43a690ebe0754deea3"
+      }
+    ],
+    "distillation": [
+      {
+        "path": "experiments/pixel2/test3-weight-transfer.py",
+        "blob_sha": "9c77eb0c38daca9b36be112efaa887cfbb8a4748"
+      },
+      {
+        "path": "experiments/pixel2/test6-functional-compression.py",
+        "blob_sha": "c84f8750780cb3c8f2cd98d5700be7195e6960dd"
+      },
+      {
+        "path": "experiments/pixel2/tests9-14-transfer.py",
+        "blob_sha": "1d36a52ff41459e237d5a03391c09850388e9e16"
+      }
+    ],
+    "recovery": [
+      {
+        "path": "experiments/pixel2/session1-recovery-v17.ipynb",
+        "blob_sha": "34215fa082355d9796bb868fc7dbe87a02f7ac3e"
+      },
+      {
+        "path": "experiments/pixel2/session1-recovery-v3.ipynb",
+        "blob_sha": "1e62e5f2f98f104a84359ca48b118815d4a8f309"
+      },
+      {
+        "path": "experiments/pixel2/unified_foundation_recovery_v1.py",
+        "blob_sha": "254a06d8f04f12906d5c61fb5a8ea778ce33afeb"
+      },
+      {
+        "path": "experiments/pixel2/unified_foundation_recovery_v2.py",
+        "blob_sha": "78f5cfa6ffed9e71e1e7c4a2d7a0f4823dd52e81"
+      },
+      {
+        "path": "experiments/pixel2/unified_foundation_recovery_v3.py",
+        "blob_sha": "45f07314cc493f21b0851ab5a53f18ccf881adeb"
+      },
+      {
+        "path": "experiments/pixel2/unified_foundation_recovery_v4.py",
+        "blob_sha": "1217c8400080b3d8ddb11b206769db3d8839ddf9"
+      },
+      {
+        "path": "experiments/pixel2/unified_foundation_recovery_v5.py",
+        "blob_sha": "29ba4ad06abe9d384fce75844c80c0b5d5d3e526"
+      },
+      {
+        "path": "experiments/pixel2/unified_foundation_recovery_v6.py",
+        "blob_sha": "6582ea29cf717a06076814f4978060ef47c94cf9"
+      },
+      {
+        "path": "experiments/pixel2/unified_foundation_recovery_v7.py",
+        "blob_sha": "115f4c891e3b71e7fcc58ae729b18b1f26a80e62"
+      }
+    ],
+    "throughput": [
+      {
+        "path": "experiments/pixel2/optimization-sweep.py",
+        "blob_sha": "6e061af0c3c4b04eae1c0a4f49ec264871b56827"
+      },
+      {
+        "path": "experiments/pixel2/optimization_worker.py",
+        "blob_sha": "cc30fc68b64ed055b2ed5b33fb70ce37ebbcff4b"
+      },
+      {
+        "path": "experiments/pixel2/test2-throughput.py",
+        "blob_sha": "d4cc66c165b200ffbd8cb0b9e4ec086ae0bb08d5"
+      },
+      {
+        "path": "experiments/pixel2/test5-full-depth-throughput-v2.py",
+        "blob_sha": "ef8dc09033290027dc3ea18c18439c88eb043788"
+      },
+      {
+        "path": "experiments/pixel2/test5-full-depth-throughput-v3.py",
+        "blob_sha": "b005ab8073d0a9a50bcab3fc52acee2616fa9ac4"
+      },
+      {
+        "path": "experiments/pixel2/test5-full-depth-throughput.py",
+        "blob_sha": "9a76acc82c99c6ca61f2d45fdf48658d62a03bcb"
+      },
+      {
+        "path": "experiments/pixel2/test7-training-optimization.py",
+        "blob_sha": "2c09b785296fe5aa7d3cb6fa902c390aa74be06e"
+      },
+      {
+        "path": "experiments/pixel2/throughput_benchmark_v1.py",
+        "blob_sha": "34df9820bd8b18f40bda4eaba29a8e7758f85be2"
+      },
+      {
+        "path": "experiments/pixel2/throughput_benchmark_v2.py",
+        "blob_sha": "cfeca6d3b1b27f14fe620a3fc8c38bb1339024df"
+      },
+      {
+        "path": "experiments/pixel2/throughput_benchmark_worker_v1.py",
+        "blob_sha": "ccb4a398d9240f65147bdbaf131d096f873fccaf"
+      },
+      {
+        "path": "experiments/pixel2/throughput_benchmark_worker_v2.py",
+        "blob_sha": "4be3b0ad759b15d9a3252834eca0082f13519989"
+      }
+    ],
+    "smoke": [
+      {
+        "path": "experiments/pixel2/balanced_ddp_smoke_v1.py",
+        "blob_sha": "72adbb2a39d68cd65b31c0e67d415b5db68baebd"
+      },
+      {
+        "path": "experiments/pixel2/balanced_ddp_smoke_v2.py",
+        "blob_sha": "263ae1c41681f34c47ecda33e711d9e9dde79270"
+      },
+      {
+        "path": "experiments/pixel2/balanced_ddp_smoke_worker.py",
+        "blob_sha": "975dfb04e6fd518027bf89857a49ccea3286897e"
+      },
+      {
+        "path": "experiments/pixel2/balanced_ddp_smoke_worker_v2.py",
+        "blob_sha": "a900bfbb5c29c0196748aa597f58e3e2ea1070a5"
+      },
+      {
+        "path": "experiments/pixel2/balanced_mixture_smoke_v1.py",
+        "blob_sha": "fc9cf60372bcdbf6cb11bd453f6660ef59c98671"
+      },
+      {
+        "path": "experiments/pixel2/balanced_mixture_smoke_v2.py",
+        "blob_sha": "5afd655d628f78dc3cdabd500cc2ae85a7eae43c"
+      },
+      {
+        "path": "experiments/pixel2/balanced_mixture_smoke_worker.py",
+        "blob_sha": "d7a128e0e2d2d5d111ab6e95e1ef1b38358ca47e"
+      },
+      {
+        "path": "experiments/pixel2/session1-preproduction-v16.ipynb",
+        "blob_sha": "8de431bae48e424d570e43629b3673468534f2d0"
+      },
+      {
+        "path": "experiments/pixel2/session1-readiness-v11.ipynb",
+        "blob_sha": "b120b67fc554710e5bcebbca8a714be78239b916"
+      },
+      {
+        "path": "experiments/pixel2/session1-readiness-v15.ipynb",
+        "blob_sha": "d54902d3b028471a8b935280c70c61af710643eb"
+      },
+      {
+        "path": "experiments/pixel2/session1-stream-readiness-v2.py",
+        "blob_sha": "df697f3fb4b27ac36961332d274476aac53a9198"
+      },
+      {
+        "path": "experiments/pixel2/session1-stream-readiness.py",
+        "blob_sha": "2962e2aa2c76279fc109c1d980b659296ec2babc"
+      },
+      {
+        "path": "experiments/pixel2/smoke-v2.py",
+        "blob_sha": "5b84784b3b536620630c2e69909ce4498d07c814"
+      },
+      {
+        "path": "experiments/pixel2/smoke-v3.py",
+        "blob_sha": "1d051bf7db14584e8cb266bd920fa92ff3ff73e2"
+      },
+      {
+        "path": "experiments/pixel2/test8-readiness-pilot.py",
+        "blob_sha": "332d3ef5faa12a19af1e4880a980fdc2a710f044"
+      },
+      {
+        "path": "experiments/pixel2/test8-readiness-v2.py",
+        "blob_sha": "fd3a30d724eee241e267d58201b795e65b21d8cd"
+      },
+      {
+        "path": "experiments/pixel2/test8-readiness-v7.py",
+        "blob_sha": "fd3a30d724eee241e267d58201b795e65b21d8cd"
+      },
+      {
+        "path": "experiments/pixel2/test8-readiness.py",
+        "blob_sha": "8e3f2a7cb3f53f30614a3539a90159f285abfa44"
+      }
+    ],
+    "production": [
+      {
+        "path": "experiments/pixel2/session1-control-v18.ipynb",
+        "blob_sha": "79aa40a0756055918d4b9a13295b51900212f6ae"
+      },
+      {
+        "path": "experiments/pixel2/session1-production.ipynb",
+        "blob_sha": "f068fafe72a9f3d14bd70783256ed7a1d7bd687f"
+      },
+      {
+        "path": "experiments/pixel2/session1_ce_production.py",
+        "blob_sha": "e807b397e5d67c02b7a94baf2bcab411e517579d"
+      },
+      {
+        "path": "experiments/pixel2/session1_ce_production_v2.py",
+        "blob_sha": "63299ce9e2d89d5cb2c791240fea7b9e6baf6386"
+      },
+      {
+        "path": "experiments/pixel2/session1_ce_production_v3.py",
+        "blob_sha": "235ba41798b57275acce8ebf050844712993b895"
+      },
+      {
+        "path": "experiments/pixel2/session1_stream_worker.py",
+        "blob_sha": "b7737d8b8b09e0d7295286fd3b288289625c2554"
+      }
+    ],
+    "support": [
+      {
+        "path": "experiments/pixel2/assemble_metrics.py",
+        "blob_sha": "72179da2f0abb17345bdb5bddcb5476cadf9c8eb"
+      },
+      {
+        "path": "experiments/pixel2/direct_rank_launcher.py",
+        "blob_sha": "36088c1a403f08ae43c4744ef824ed60d68e2eb9"
+      },
+      {
+        "path": "experiments/pixel2/rank_entry.py",
+        "blob_sha": "79fa259d7c406635d9e81b52bc40972356895196"
+      }
+    ]
+  }
+}

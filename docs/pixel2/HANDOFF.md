@@ -1,3 +1,7 @@
+# Pixel 2 handoff
+
+**Current authority:** [STATUS.md](../../STATUS.md), [research index](../../research/pixel2/README.md), [rules](rules.md). The following is preserved historical context; outdated branch and job instructions are superseded.
+
 # Pixel 2 — research handoff
 
 > **Current snapshot (2026-12-09 IST):** The owner authorized consolidation of all Pixel branches into `master`. This supersedes earlier branch-isolation instructions below, which describe historical policy. V3 production failed; last remotely verified parent step 11886 (dataset v3). [Balanced DDP V2](runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json) completed 100 updates and passed retention; step 11986 is a smoke-only locally verified checkpoint. [Throughput benchmark V2](runs/throughput-benchmark/README.md) is cancelled at the owner's request; do not restart until authorized. No eight-hour launch. See [optimization plan](throughput-optimization.md).

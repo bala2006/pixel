@@ -12,7 +12,7 @@ Effective 2026-12-09. Applies to every human or AI contributor, every experiment
 
 ## 2. Required repository layout and file contracts
 
-Use existing historical paths for legacy evidence; new runs use the following canonical layout. Use lowercase kebab-case identifiers, UTC ISO-8601 timestamps, explicit schema versions and units. One immutable attempt directory per notebook version/run, never overwrite an earlier attempt. Registry keys include experiment ID, attempt ID and actual provider run/version. Paths below are relative to `docs/pixel2/` unless explicitly repository-root relative.
+Use existing historical paths for legacy evidence. New runs use the following canonical layout under repository-root `research/pixel2/`; original `docs/pixel2/` evidence is not relocated. Use lowercase kebab-case identifiers, UTC ISO-8601 timestamps, explicit schema versions and units. One immutable attempt directory per notebook version/run, never overwrite an earlier attempt. Registry keys include experiment ID, attempt ID and actual provider run/version. Historical scientific definitions and this rules file remain under `docs/pixel2/`. New `runs/`, `paper/` and registry records are under `research/pixel2/`; use links back to the exact legacy evidence. The canonical top-level entry points are `RULES.md` and `STATUS.md`.
 
 | File/path | Required contents |
 |---|---|

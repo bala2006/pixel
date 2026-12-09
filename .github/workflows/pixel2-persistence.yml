@@ -1,25 +1,24 @@
-name: Pixel 2 persistence and telemetry
+name: Pixel correctness and research contracts
 on:
   pull_request:
-    branches: [pixel-2-research-plan]
-    paths: ['src/pixel2/**','tests/pixel2/**','experiments/pixel2/**','.github/workflows/pixel2-persistence.yml']
+    branches: [master]
   push:
-    branches: ['pixel2/session1-stream-readiness']
-    paths: ['src/pixel2/**','tests/pixel2/**','experiments/pixel2/**','.github/workflows/pixel2-persistence.yml']
+    branches: [master]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   cpu-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m compileall -q src/pixel2 experiments/pixel2 tests/pixel2
-      - run: PYTHONPATH=src python -m unittest discover -s tests/pixel2 -p 'test_metric_segments.py' -v
-      - run: PYTHONPATH=src python -m unittest discover -s tests/pixel2 -p 'test_persistent_checkpoint.py' -v
-      - run: PYTHONPATH=src python -m unittest discover -s tests/pixel2 -p 'test_process_watchdog.py' -v
-      - run: PYTHONPATH=src python -m unittest discover -s tests/pixel2 -p 'test_checkpoint_transition.py' -v
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m compileall -q src tests scripts
+      - run: python -m pytest tests/pixel2 -q
+      - run: python -m pytest tests/test_model.py tests/test_data.py tests/test_smoke.py -q
+      - run: python scripts/research/validate_registry.py

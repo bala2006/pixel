@@ -1,0 +1,19 @@
+# Pixel — current verified status
+
+Snapshot: 2026-12-09 IST. Canonical branch `master`. **Kaggle throughput benchmark V2 is CANCEL_ACKNOWLEDGED; keep it stopped until the owner authorizes restart.**
+
+| Item | Verified state |
+|---|---|
+| Production CE V3 | ERROR; quality regression, prolonged shutdown |
+| Durable parent | step 11886, private dataset version 3, SHA-256 `2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952` |
+| Balanced DDP smoke V2 | COMPLETE, 100 updates, 261398 supervised tokens, 3840.856 t/s, retention passed, both ranks clean exit |
+| Smoke-only checkpoint | step 11986, local SHA-256 `0590fb9db3ac1767864ca941d114730c262dba422e8e62ceb502a0127c6a3ea5`; not promoted |
+| Throughput V1 versions 1–3 | cancelled by user while queued, no measured result |
+| Throughput V1 version 4 | ERROR, parent mount absent, no timed cases |
+| Throughput V2 version 1 | cancelled by user while queued; fallback code unvalidated |
+| Production readiness | BLOCKED; no long-run authorization |
+| Repository migration | shared component candidate; GPU parity and full streaming integration pending |
+
+[Balanced results](docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json) · [Throughput attempts](docs/pixel2/runs/throughput-benchmark/README.md) · [Historical handoff](docs/pixel2/HANDOFF.md) · [Research register](research/pixel2/registry.json).
+
+This file is the current status index. Older snapshots are historical, not live state. Recheck provider status/quota before any authorized launch.

@@ -8,5 +8,14 @@ build/
 dist/
 
 # Local immutable datasets and run outputs are rebuilt from manifests.
-data/
-runs/
+/data/
+/runs/
+
+# Local-only artifacts (private data and weights must stay outside Git)
+/checkpoints/
+/artifacts/
+.env
+.env.*
+*.pt
+*.pth
+*.safetensors
