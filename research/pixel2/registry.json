@@ -410,9 +410,9 @@
       "id": "qualification-v8",
       "experiment": "Live checkpoint durability and QA retention",
       "version": 8,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
       "evidence": "research/pixel2/runs/qualification/v8/README.md",
-      "notes": "Pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82; save before eval, external parent provenance, per-stage diagnosis and exact live cursor/update replay; QA-enriched B24. Short first pilot then bounded segments, full verified releases <=900s. Nonproduction."
+      "notes": "Pinned source 5418d39218cfe03b65c119688b5e13a8699bfa82; save before eval, external parent provenance, per-stage diagnosis and exact live cursor/update replay; QA-enriched B24. Short first pilot then bounded segments, full verified releases <=900s. Nonproduction. Kaggle kernel 150752625 version 8; private T4 setting, 3300s cap; source matches master. CI 48338880968 passed; PR20 merged. Actual GPU execution and results pending."
     }
   ]
 }
