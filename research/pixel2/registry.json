@@ -328,9 +328,11 @@
       "id": "prepared-cursor-cpu-v1",
       "experiment": "Unified prepared trainer cursor correctness",
       "version": 1,
-      "status": "PENDING CPU VALIDATION",
+      "status": "PASSED (CPU ONLY)",
       "evidence": "research/pixel2/runs/prepared-cursor/cpu-v1/README.md",
-      "notes": "No Kaggle run; test exact domain restore and mutation isolation. GPU parity and streaming remain unvalidated."
+      "notes": "No Kaggle run. Tested candidate e6a1ea22b8f124187db8a1292f63c67cf9e582a1; GPU parity and streaming remain unvalidated.",
+      "metrics": "27 Pixel 2 and 59 legacy CPU test progress marks, successful workflow and registry validation",
+      "result": "research/pixel2/runs/prepared-cursor/cpu-v1/decision.md"
     }
   ]
 }
