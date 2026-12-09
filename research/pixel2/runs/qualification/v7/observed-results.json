@@ -1,0 +1,699 @@
+{
+  "provider_status": "COMPLETE",
+  "qualification_status": "EXACT REPLAY PASS / LIVE TRAINING PARTIAL / CHECKPOINT NOT SAVED",
+  "kernel_id": 150752625,
+  "version": 7,
+  "source": "258e79c141028d5ae3242d348a1d4b6067e4b000",
+  "observed_last_log_seconds": 525.876309612,
+  "inputs": {
+    "stage": "inputs_verified",
+    "parent": "/tmp/pixel2-lab-inputs/dataset_v3/checkpoint-step-000000011886-2b25421bccdf.pt",
+    "parent_sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952",
+    "data": "/tmp/pixel2-lab-inputs/prepared/pixel2-balanced-ddp-smoke/prepared.json",
+    "data_sha256": "710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379",
+    "manifest_sha256": "5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588",
+    "source": "258e79c141028d5ae3242d348a1d4b6067e4b000",
+    "pool_counts": {
+      "fineweb": 512,
+      "story": 512,
+      "qa": 3600,
+      "math": 512,
+      "science": 512,
+      "code": 512,
+      "reasoning": 512
+    },
+    "held": 272,
+    "scope": "Full parent SHA and prepared manifest row hashes; prepared whole-file SHA recorded, not independently pinned"
+  },
+  "replay": {
+    "stage": "historical_exact_replay",
+    "exact_replay_pass": true,
+    "differing_fields": []
+  },
+  "optimizer_lr": {
+    "stage": "optimizer_lr_restored",
+    "lr": [
+      0.0001
+    ],
+    "scheduler_lr": [
+      0.0001
+    ]
+  },
+  "replay_record": {
+    "step": 11915,
+    "row_identity": [
+      {
+        "domain": "reasoning",
+        "sha": "7747869f00c3679225d5d9df53730f5af58fa96b35eb8e8ca9a1395bee3fb266",
+        "start": 38
+      },
+      {
+        "domain": "fineweb",
+        "sha": "821e7fa2e18a30fe95cd40632f674d7e1792b0ea44e21092324255e92c6e3d60",
+        "start": 0
+      },
+      {
+        "domain": "science",
+        "sha": "70ca6e2925cc36e1a69e01af0bfa387ae1ad7ecd6137ac9b5159cf8369539389",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "96bd1ac69e5f91f2cab4ec34558835bf203e506a736319d827462e510f2df641",
+        "start": 88
+      },
+      {
+        "domain": "reasoning",
+        "sha": "4af1c61b1b18e2dcca033875a0d7e8f0b98c189228b48d2ef04108cfb3b9308f",
+        "start": 108
+      },
+      {
+        "domain": "qa",
+        "sha": "7a176475e81857be2d43e76d09f751bb4b54cf4ce4d5d60e36b4e51ddf0093d7",
+        "start": 97
+      },
+      {
+        "domain": "science",
+        "sha": "e08cafa1a837b41088b4280bf453a68ddd38a73552c7d15102e37faa685f94e3",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "b01a4103743134ded044efb6ab3701f1634bc73d621a79a3700f1e92f94c1d8d",
+        "start": 54
+      },
+      {
+        "domain": "science",
+        "sha": "54494219074fd040864430244034a005be0c6c06ffba932caf01f845eaf0fe18",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "4fe901c92c59e827d3e41cd745c2578c8921e84550d02020ef395923b9e482da",
+        "start": 0
+      },
+      {
+        "domain": "code",
+        "sha": "e8f47e795d31292479405b8f8164aad0d7c0c882b610e6b4dc830af46e7edcd8",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "c5fb0b525fdc197fca970d12067edbdf04199427c7c2bad24b6307a5c2cbcd65",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "68943253e94ae742fe84e0eaf0eae23bab41f8a959ec260c4315c354deeefc5d",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "483d76500da471de0398b7a548d1e9391bf10fc8086445100047c447fe1e2c11",
+        "start": 0
+      },
+      {
+        "domain": "code",
+        "sha": "29f370059304e86a7c5d08c2053bf4e145b33ec940ad205a616c3222f48fbd20",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "5153ac596d99e51b6fcb0524879acd6ad4b2cd7a539261dfe05b37ce9e6bb78c",
+        "start": 94
+      },
+      {
+        "domain": "code",
+        "sha": "e50c068f6af89cd25a450ca217c5f072475f6e68df21dfb1886f9fb58dc9b772",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "77eb7b6036045f66ddc0c746f5498d39b2e6ef3b001cd643b818599b6a27ab21",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "19fe6339e1a989578ec9b4b38e45e0b0f307b25ff42b76d0e7e5821abf722c1d",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "18ecb2ca417ec51349424c7d94ebfce726b7cd9e0c8a560682a9a47f1333d3cd",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "7ace1a753a3ce4c69869f1329a46c9fe49a5b5fe5b0e5bc3dcc29d745319a53c",
+        "start": 70
+      },
+      {
+        "domain": "math",
+        "sha": "c7a24f1b05c05ae2d8b3a01c8fbb09f55df131aa83c319d83a6cdc15141fd27d",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "8543a8d79ba66e662128f15c1160c64bcafdc8a52ae3e575d254eb2deec1be1a",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "f0b885688171476e09505d702f6f829093bbd33ca18365be8821700158d950fa",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "a5a8cf520c916bc11c3643b26074893dfa5ef943b096eb28c0a1322324205628",
+        "start": 0
+      },
+      {
+        "domain": "code",
+        "sha": "931d9932db62c65f252c8c0231c54d44ebb12ae9ff277e5180498f4867259ec8",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "88ca3580123e211572950551d8d0acc56e2b53576e6a413984006476933396f6",
+        "start": 0
+      },
+      {
+        "domain": "science",
+        "sha": "004915eb07ead90c9cac758cf4edbc8f7387ace92a66b3695421fd4196911b0e",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "bccf864a4ec86a8cd8f0302ffe381a53b6efe90a3aa65200f5e679e4980c1e2a",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "6b0c16564fcf554b5c5796592ec365b01e5a53cdb465f143394801172126741a",
+        "start": 0
+      },
+      {
+        "domain": "story",
+        "sha": "d09df73a0b5af0a4098bc6004c91a33cf38b70f39ba70c479e751e9ef6b1a149",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "eccc1005444bdd6c738519c235dfc258171aefe55cb38c7b2f2ebaea7fdd27f0",
+        "start": 78
+      },
+      {
+        "domain": "story",
+        "sha": "79fe82d1384f49e99db9c73f35fc5c692e0b405b987075af2ae2f2a8e60afa44",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "7464acfdf449bc219d98f1af9004458d09fc007f194e0d2f3f2dc93df521d9a6",
+        "start": 87
+      },
+      {
+        "domain": "code",
+        "sha": "51df46e26f117cf545645df80a2b0247d9fc487ef65b19f23800a3905495e115",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "f7cad97b4f8003bcc11f0b1b9fe8168959990639427e550763274db8426fde5e",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "3403c93add3658b252096196801c12dd52c1fffc2074e3b31154bb3df5be4e06",
+        "start": 101
+      },
+      {
+        "domain": "science",
+        "sha": "272947a46a6957b2c518e45b1ec32a9202edd6ab3a48b0a40bf690d9a2517030",
+        "start": 0
+      },
+      {
+        "domain": "math",
+        "sha": "f15be772d0b9718b5f8908fd6cfa985ce1789aacf8accf9123cd8b086a89ce41",
+        "start": 0
+      },
+      {
+        "domain": "qa",
+        "sha": "9b5c1772d6d814537bb49dec5b8e9c1f099a14944a9906235d68e6c9f8671953",
+        "start": 96
+      },
+      {
+        "domain": "science",
+        "sha": "e73bfc4a1ccdeae5d92563d31984638ebe4c5e73c2ddf33969490ebcf5e23d9f",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "750786d553f8aa4a36b3fd0b46cf3b51a330ae8c7155bb9a638bbf55a13125d5",
+        "start": 0
+      },
+      {
+        "domain": "reasoning",
+        "sha": "64b87e9d208dd236619a47fc0a0e33d9e00105a8dafccab1b80aed95c5d758ed",
+        "start": 105
+      },
+      {
+        "domain": "qa",
+        "sha": "6650212d8c08a16b7d336289ac31d0059ca4197bb91224c82cc65657286d9bbd",
+        "start": 85
+      },
+      {
+        "domain": "code",
+        "sha": "ff5a2d091ee35151a9851441b1ef3ff1a9b97eb759345353cf9d8334caf241b8",
+        "start": 0
+      },
+      {
+        "domain": "fineweb",
+        "sha": "c9460f7066ce95ebe3dfd8dea7c3c523144040b6ebd9dee9e7c594e7311b6a1b",
+        "start": 0
+      },
+      {
+        "domain": "science",
+        "sha": "2ec45c2aae347aeccd1ee06912835862830e543edf7656c0e3c2b59195a25c65",
+        "start": 0
+      },
+      {
+        "domain": "code",
+        "sha": "aa2201d087e48885d5ef41e286c5d0d375c8896af50f40a1984a59874bfc865a",
+        "start": 0
+      }
+    ],
+    "loss": 3.602731704711914,
+    "grad_norm": 2.314469575881958,
+    "scale": 256,
+    "lr": 0.0001,
+    "pre": [
+      {
+        "model": "8c59d8a07b8ff4a840e82d9a05cdea885a76ca5028f751ea861fdae954f59511",
+        "optimizer": "ed424dddadc2c94a981458eaed8f1529586486cfff2fb4dc0a8e679e99d804fc",
+        "scheduler": "0bbb2d55e09e7eefeb34b7c346b7bba6009008c6439ce789ad10976238e65e09",
+        "scaler": "9146dcd6ea6c265585555de63d1e71fe2562d14b8d7a86a688592a1d4ed1980f",
+        "cursor": {
+          "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+          "positions": [
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192
+          ],
+          "step": 28
+        },
+        "rng": "de5c979dee786f21a2343f4e4477219ac2923f9e5bf0256181db08b184ed7281"
+      },
+      {
+        "model": "8c59d8a07b8ff4a840e82d9a05cdea885a76ca5028f751ea861fdae954f59511",
+        "optimizer": "ed424dddadc2c94a981458eaed8f1529586486cfff2fb4dc0a8e679e99d804fc",
+        "scheduler": "0bbb2d55e09e7eefeb34b7c346b7bba6009008c6439ce789ad10976238e65e09",
+        "scaler": "9146dcd6ea6c265585555de63d1e71fe2562d14b8d7a86a688592a1d4ed1980f",
+        "cursor": {
+          "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+          "positions": [
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192
+          ],
+          "step": 28
+        },
+        "rng": "d5a9cfa35e7391e2b03381c1df2430fb91a0343d723d2ec0ff6dff60146c27d9"
+      }
+    ],
+    "post": [
+      {
+        "model": "84f6068fddc69ce837a2034907eb3143cd1c3f24febb4c39ab9a5c71e1e88ca1",
+        "optimizer": "8e4fb8b22c83c4dc2b522d5315d47f57668d04b75b1c7f09c6b5a3b16103fc3e",
+        "scheduler": "d9917916ced85daae6dcb6933a002b4bded6598e111064214fe095f29cbcca77",
+        "scaler": "53b54af099631e0a362b3c6e5187dab11d3dcaefce7f3e19fe2d8224972b5a13",
+        "cursor": {
+          "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+          "positions": [
+            199,
+            199,
+            199,
+            199,
+            199,
+            199,
+            198
+          ],
+          "step": 29
+        },
+        "rng": "de5c979dee786f21a2343f4e4477219ac2923f9e5bf0256181db08b184ed7281"
+      },
+      {
+        "model": "84f6068fddc69ce837a2034907eb3143cd1c3f24febb4c39ab9a5c71e1e88ca1",
+        "optimizer": "8e4fb8b22c83c4dc2b522d5315d47f57668d04b75b1c7f09c6b5a3b16103fc3e",
+        "scheduler": "d9917916ced85daae6dcb6933a002b4bded6598e111064214fe095f29cbcca77",
+        "scaler": "53b54af099631e0a362b3c6e5187dab11d3dcaefce7f3e19fe2d8224972b5a13",
+        "cursor": {
+          "identity": "98c49ceb36709fb974e517ca863c714282c20cc63b3a7edb09cca7b4b92097c4",
+          "positions": [
+            199,
+            199,
+            199,
+            199,
+            199,
+            199,
+            198
+          ],
+          "step": 29
+        },
+        "rng": "d5a9cfa35e7391e2b03381c1df2430fb91a0343d723d2ec0ff6dff60146c27d9"
+      }
+    ]
+  },
+  "live_sources": {
+    "stage": "live_sources",
+    "sources": {
+      "fineweb": {
+        "repo": "HuggingFaceFW/fineweb-edu",
+        "config": "sample-10BT",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "license": "odc-by",
+        "split": "train"
+      },
+      "story": {
+        "repo": "roneneldan/TinyStories",
+        "config": null,
+        "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+        "license": "cdla-sharing-1.0",
+        "split": "train"
+      },
+      "math": {
+        "repo": "HuggingFaceTB/finemath",
+        "config": "finemath-3plus",
+        "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+        "license": "odc-by",
+        "split": "train"
+      },
+      "science": {
+        "repo": "allenai/peS2o",
+        "config": "v2",
+        "revision": "214d71ee91966ed493468c6a2d4fa3dbc8d63d8b",
+        "license": "['odc-by']",
+        "split": "train",
+        "shards": [
+          "data/v2/train-00000-of-00020.json.gz",
+          "data/v2/train-00001-of-00020.json.gz",
+          "data/v2/train-00002-of-00020.json.gz",
+          "data/v2/train-00003-of-00020.json.gz",
+          "data/v2/train-00004-of-00020.json.gz",
+          "data/v2/train-00005-of-00020.json.gz",
+          "data/v2/train-00006-of-00020.json.gz",
+          "data/v2/train-00007-of-00020.json.gz",
+          "data/v2/train-00008-of-00020.json.gz",
+          "data/v2/train-00009-of-00020.json.gz",
+          "data/v2/train-00010-of-00020.json.gz",
+          "data/v2/train-00011-of-00020.json.gz",
+          "data/v2/train-00012-of-00020.json.gz",
+          "data/v2/train-00013-of-00020.json.gz",
+          "data/v2/train-00014-of-00020.json.gz",
+          "data/v2/train-00015-of-00020.json.gz",
+          "data/v2/train-00016-of-00020.json.gz",
+          "data/v2/train-00017-of-00020.json.gz",
+          "data/v2/train-00018-of-00020.json.gz",
+          "data/v2/train-00019-of-00020.json.gz"
+        ]
+      },
+      "code": {
+        "repo": "codeparrot/codeparrot-clean-train",
+        "config": null,
+        "revision": "3e6ab65f2864931e041f6a82db9b5a6ec2b71ab4",
+        "license": "unspecified",
+        "split": "train"
+      },
+      "reasoning": {
+        "repo": "tasksource/ruletaker",
+        "config": null,
+        "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f",
+        "license": "apache-2.0",
+        "split": "train"
+      },
+      "qa": {
+        "repo": "rajpurkar/squad",
+        "config": null,
+        "revision": "7b6d24c440a36b6815f21b70d25016731768db1f",
+        "license": "cc-by-sa-4.0",
+        "split": "train"
+      }
+    },
+    "resumed": false,
+    "step": 11914
+  },
+  "live": {
+    "updates": 158,
+    "last_step": 12072,
+    "supervised_tokens": 653451,
+    "training_seconds": 180.54723964699997,
+    "supervised_tps": 3619.2799251741867,
+    "domain_tokens": {
+      "fineweb": 131068,
+      "story": 119522,
+      "qa": 6546,
+      "math": 134360,
+      "science": 120442,
+      "code": 135555,
+      "reasoning": 5958
+    },
+    "source_wait_seconds": 37.516920615000004,
+    "peak_reserved_gib": 5.34375,
+    "peak_allocated_gib": 5.068286418914795,
+    "natural_retries": 0,
+    "quality": {
+      "stage": "live_quality",
+      "tag": "after",
+      "scores": {
+        "flash": {
+          "scores": {
+            "story": {
+              "ce": 2.749652847470973,
+              "accuracy": 0.49209486166007904,
+              "tokens": 4048,
+              "perplexity": 15.637202447444816
+            },
+            "raw": {
+              "ce": 5.223690494261414,
+              "accuracy": 0.22473771397018222,
+              "tokens": 1811,
+              "perplexity": 185.61794354489106
+            },
+            "qa": {
+              "ce": 2.7690262272953987,
+              "accuracy": 0.6041666666666666,
+              "tokens": 96,
+              "perplexity": 15.943101491391168
+            },
+            "instruction": {
+              "ce": 3.735790658504405,
+              "accuracy": 0.331306990881459,
+              "tokens": 987,
+              "perplexity": 41.92115778315667
+            },
+            "fineweb": {
+              "ce": 4.666233941912651,
+              "accuracy": 0.24658203125,
+              "tokens": 4096,
+              "perplexity": 106.2966682450474
+            },
+            "story_fresh": {
+              "ce": 3.3160061779250185,
+              "accuracy": 0.3745019920318725,
+              "tokens": 2510,
+              "perplexity": 27.550100346266664
+            },
+            "math": {
+              "ce": 4.656187896180483,
+              "accuracy": 0.2870702924576706,
+              "tokens": 3898,
+              "perplexity": 105.23415302891338
+            },
+            "science": {
+              "ce": 4.877824453645199,
+              "accuracy": 0.25298554368321813,
+              "tokens": 3182,
+              "perplexity": 131.3446065531529
+            },
+            "code": {
+              "ce": 5.044721394777298,
+              "accuracy": 0.2294921875,
+              "tokens": 4096,
+              "perplexity": 155.20105335034802
+            },
+            "reasoning": {
+              "ce": 0.13115399618717757,
+              "accuracy": 0.9034090909090909,
+              "tokens": 176,
+              "perplexity": 1.1401433455215801
+            }
+          },
+          "qa_exact": 0,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        },
+        "pro": {
+          "scores": {
+            "story": {
+              "ce": 2.82568803417824,
+              "accuracy": 0.4943181818181818,
+              "tokens": 4048,
+              "perplexity": 16.8725498843424
+            },
+            "raw": {
+              "ce": 5.203181552728982,
+              "accuracy": 0.22584207620099392,
+              "tokens": 1811,
+              "perplexity": 181.84988748870956
+            },
+            "qa": {
+              "ce": 2.766327897707621,
+              "accuracy": 0.59375,
+              "tokens": 96,
+              "perplexity": 15.90013973746886
+            },
+            "instruction": {
+              "ce": 3.7077574183996447,
+              "accuracy": 0.3282674772036474,
+              "tokens": 987,
+              "perplexity": 40.76229118583234
+            },
+            "fineweb": {
+              "ce": 4.637234792113304,
+              "accuracy": 0.251708984375,
+              "tokens": 4096,
+              "perplexity": 103.2584214415236
+            },
+            "story_fresh": {
+              "ce": 3.299562625961,
+              "accuracy": 0.37171314741035855,
+              "tokens": 2510,
+              "perplexity": 27.100783149157536
+            },
+            "math": {
+              "ce": 4.638018166242103,
+              "accuracy": 0.28681375064135456,
+              "tokens": 3898,
+              "perplexity": 103.33934310929372
+            },
+            "science": {
+              "ce": 4.84734519512529,
+              "accuracy": 0.25989943431803897,
+              "tokens": 3182,
+              "perplexity": 127.40171379469966
+            },
+            "code": {
+              "ce": 5.007771708071232,
+              "accuracy": 0.230712890625,
+              "tokens": 4096,
+              "perplexity": 149.57107651899156
+            },
+            "reasoning": {
+              "ce": 0.13166844929483804,
+              "accuracy": 0.9147727272727273,
+              "tokens": 176,
+              "perplexity": 1.1407300467110475
+            }
+          },
+          "qa_exact": 0,
+          "qa_n": 4,
+          "nonempty": 14,
+          "n": 14,
+          "repetitive": 0
+        }
+      }
+    },
+    "failure": {
+      "stage": "case_failed",
+      "case": "live-segment-1",
+      "kind": "live",
+      "reason": "case heartbeat"
+    },
+    "checkpoint_saved": false,
+    "second_segment": "NOT_RUN"
+  },
+  "releases": [
+    {
+      "stage": "release_verified",
+      "sequence": 1,
+      "elapsed_s": 87.997663101,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_candidate_reference",
+      "sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 2,
+      "elapsed_s": 160.983591404,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_candidate_reference",
+      "sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f"
+    },
+    {
+      "stage": "release_verified",
+      "sequence": 3,
+      "elapsed_s": 509.738506035,
+      "verification": "FULL_BYTES_VERIFIED",
+      "checkpoint_kind": "durable_candidate_reference",
+      "sha256": "183052813e272e3c87b71f855e7094b52846dd33a373cbf8f1067f585dcb609f"
+    }
+  ],
+  "remote": {
+    "id": 14206524,
+    "private": true,
+    "latest_version": 3,
+    "versions": [
+      {
+        "version": 3,
+        "status": "Ready"
+      },
+      {
+        "version": 2,
+        "status": "Ready"
+      },
+      {
+        "version": 1,
+        "status": "Ready"
+      }
+    ],
+    "all_releases_reference_v6_candidate": true
+  },
+  "quota_used_seconds": 57528.1583705,
+  "quota_delta_seconds": 526.4850000000006,
+  "quota_remaining_seconds": 50471.8416295,
+  "artifact_inventory": [
+    "pixel2-qualification/attempts.json",
+    "pixel2-qualification/deterministic-candidate-replay/execution.log.txt",
+    "pixel2-qualification/deterministic-candidate-replay/gpu-telemetry.jsonl",
+    "pixel2-qualification/deterministic-candidate-replay/metrics.jsonl",
+    "pixel2-qualification/deterministic-candidate-replay/replay.json",
+    "pixel2-qualification/inputs.json",
+    "pixel2-qualification/live-segment-1-live/after-evaluation.json",
+    "pixel2-qualification/live-segment-1-live/execution.log.txt",
+    "pixel2-qualification/live-segment-1-live/gpu-telemetry.jsonl",
+    "pixel2-qualification/live-segment-1-live/metrics.jsonl",
+    "pixel2-qualification/live-segment-1-live/sample-ledger.jsonl",
+    "pixel2-qualification/live-segment-1-live/source-manifest.json",
+    "pixel2-qualification/release-1.json",
+    "pixel2-qualification/release-2.json",
+    "pixel2-qualification/release-3.json",
+    "pixel2-qualification/restore-comparison.json",
+    "pixel2-qualification/summary.json"
+  ],
+  "limitations": [
+    "After live quality log, worker stopped emitting output and was killed by 110s heartbeat watchdog. Exact operation responsible unknown; checkpoint absent in output inventory.",
+    "All releases reference V6 candidate step11914. Step12072 live training weights not durably saved; original canonical parent step11886 unchanged.",
+    "Equal domain mean weighting, not equal supervised token counts. QA and reasoning answer-only tokens sparse; QA generation exact match falls to 0/4 both models on reused tiny dev set.",
+    "No second segment, no exact live cursor replay, no sustained 15-30 minute training or production promotion."
+  ]
+}
