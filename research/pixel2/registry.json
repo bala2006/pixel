@@ -338,9 +338,9 @@
       "id": "optimization-lab-v1",
       "experiment": "Consolidated optimization laboratory",
       "version": 1,
-      "status": "RUNNING AT STATUS CHECK",
+      "status": "ERROR / INPUT RETRIEVAL TIMEOUT",
       "evidence": "research/pixel2/runs/optimization-lab/v1/README.md",
-      "notes": "Kaggle kernel 150728251 version 1; exact code cell roundtrip matched, private NvidiaTeslaT4 setting, 2700s requested cap. GPU count, progress and performance not yet verified. Initial bare slug submission was rejected without a kernel ID; corrected owner-qualified slug accepted."
+      "notes": "Kaggle kernel 150728251 version 1; exact code cell roundtrip matched, private NvidiaTeslaT4 setting, 2700s requested cap. GPU count, progress and performance not yet verified. Initial bare slug submission was rejected without a kernel ID; corrected owner-qualified slug accepted. Terminal logs: checkpoint download exceeded 110s; no benchmark cases started."
     }
   ]
 }
