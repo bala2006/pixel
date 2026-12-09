@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "mode": "smoke",
+  "objective": "baseline",
+  "batch_per_rank": 16,
+  "world_size": 2,
+  "sequence_length": 128,
+  "max_updates": 100,
+  "learning_rate": 0.0001,
+  "precision": "fp16",
+  "parent_step": 11886,
+  "parent_sha256": "2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952",
+  "seed": 731827,
+  "domain_weights": {
+    "fineweb": 0.14285714285714285,
+    "story": 0.14285714285714285,
+    "qa": 0.14285714285714285,
+    "math": 0.14285714285714285,
+    "science": 0.14285714285714285,
+    "code": 0.14285714285714285,
+    "reasoning": 0.14285714285714285
+  },
+  "production_authorized": false
+}
