@@ -112,13 +112,15 @@ def main():
                 prof.export_chrome_trace(str(root/("trace-rank%d.json"%rank)))
             else:stats=synchronized_step(ddp,opt,scaler,batch,c["mode"],scheduler)
             cur.commit(plan);torch.cuda.synchronize(d)
+            if c.get("empty_cache_every",0) and (i+1)%c["empty_cache_every"]==0:torch.cuda.empty_cache();torch.cuda.synchronize(d)
             elapsed=time.monotonic()-t
             n=sum(len(r["ids"])-1-r["start"] for rows in plan.rank_rows for r in rows)
             total+=n
             if i>=warm:
                 count+=n;times.append(elapsed);retries+=stats["natural_retries"]
+            memory=gather(dict(rank=rank,allocated_gib=torch.cuda.memory_allocated(d)/2**30,reserved_gib=torch.cuda.memory_reserved(d)/2**30,inactive_split_gib=torch.cuda.memory_stats(d).get("inactive_split_bytes.all.current",0)/2**30,peak_allocated_gib=torch.cuda.max_memory_allocated(d)/2**30,peak_reserved_gib=torch.cuda.max_memory_reserved(d)/2**30))
             if rank==0:
-                row=dict(update=i+1,warmup=i<warm,global_supervised_tokens=n,raw_input_tokens=sum(len(r["ids"])-1 for rows in plan.rank_rows for r in rows),padded_positions=c["batch"]*2*128,domain_supervised_tokens={k:sum(len(r["ids"])-1-r["start"] for rows in plan.rank_rows for r in rows if r["kind"]==k) for k in DOMAINS},lr=opt.param_groups[0]["lr"],rank_rows=[[dict(domain=r["kind"],row_sha256=row_hash(r),label_start=r["start"]) for r in rows] for rows in plan.rank_rows],**stats)
+                row=dict(rank_memory=memory,update=i+1,warmup=i<warm,global_supervised_tokens=n,raw_input_tokens=sum(len(r["ids"])-1 for rows in plan.rank_rows for r in rows),padded_positions=c["batch"]*2*128,domain_supervised_tokens={k:sum(len(r["ids"])-1-r["start"] for rows in plan.rank_rows for r in rows if r["kind"]==k) for k in DOMAINS},lr=opt.param_groups[0]["lr"],rank_rows=[[dict(domain=r["kind"],row_sha256=row_hash(r),label_start=r["start"]) for r in rows] for rows in plan.rank_rows],**stats)
                 with (root/"sample-ledger.jsonl").open("a") as f:f.write(json.dumps(row,allow_nan=False)+"\n")
                 log("update",case=c["id"],update=i+1,loss=stats["loss"],seconds=elapsed)
             if a.save and i+1 in (warm+measure//2,warm+measure):
