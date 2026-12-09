@@ -11,3 +11,7 @@ Workflow 48377104862 failed the new equal-weight assertion because the test sele
 ## Submission
 
 Kaggle accepted version14 of kernel150752625; status not yet reported. Source cells match canonical notebook. Corrected CPU validation workflow 48377336316 passed; PR23 merged. Eight-hour timeout requested (provider metadata does not independently echo it). Actual GPU allocation and initial gate results pending. No unconditional promotion.
+
+## V14 cancellation
+
+Provider CANCEL_ACKNOWLEDGED, owner stopped while queued. GPU quota unchanged at 59922.403370500s used; no measured execution results. Dataset lookup denied, so absence was not independently verified. Same notebook retried as V15.

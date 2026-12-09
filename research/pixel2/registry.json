@@ -491,9 +491,17 @@
       "id": "guarded-foundation-v1",
       "experiment": "Guarded eight-hour seven-domain foundation training",
       "version": 1,
-      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
       "evidence": "research/pixel2/runs/guarded-foundation/v1/README.md",
-      "notes": "Owner explicitly authorized eight-hour training budget. Pinned source a19480d402be5adbc2044ead6240aad4074abe45; V6 step11914 quality-passing candidate; raw-offset cursor, QA rehearsal, equal domain loss, 8-update initial gate followed by three exact next-update replays. Fail closed on any error, quality regression, exhausted source or missed remote verification. 28800s notebook cap, 28560s internal budget, <=900s independently verified checkpoint intervals. No unconditional promotion. Kaggle kernel 150752625 version 14; code matches canonical notebook. CPU CI 48377104862 failed due test indexing error, corrected and CI 48377336316 passed. PR23 merged. Private NvidiaTeslaT4 requested, 28800s requested timeout, internal 28560s; actual provider timeout, GPU allocation, initial gate and training progress unverified."
+      "notes": "Owner explicitly authorized eight-hour training budget. Pinned source a19480d402be5adbc2044ead6240aad4074abe45; V6 step11914 quality-passing candidate; raw-offset cursor, QA rehearsal, equal domain loss, 8-update initial gate followed by three exact next-update replays. Fail closed on any error, quality regression, exhausted source or missed remote verification. 28800s notebook cap, 28560s internal budget, <=900s independently verified checkpoint intervals. No unconditional promotion. Kaggle kernel 150752625 version 14; code matches canonical notebook. CPU CI 48377104862 failed due test indexing error, corrected and CI 48377336316 passed. PR23 merged. Private NvidiaTeslaT4 requested, 28800s requested timeout, internal 28560s; actual provider timeout, GPU allocation, initial gate and training progress unverified. Kaggle V14 CANCEL_ACKNOWLEDGED; user reported queued cancellation; GPU quota unchanged at 59922.403370500s used and 0 reserved. Evidence dataset lookup denied; absence not independently established."
+    },
+    {
+      "id": "guarded-foundation-v1-retry-v15",
+      "experiment": "Guarded eight-hour seven-domain foundation training (queued retry)",
+      "version": 15,
+      "status": "RUNNING AT STATUS CHECK",
+      "evidence": "research/pixel2/runs/guarded-foundation/v1-retry-v15/README.md",
+      "notes": "Owner authorized retry after queued V14 cancellation. Exact same pinned V1 notebook, source a19480d402be5adbc2044ead6240aad4074abe45; CPU CI 48377336316 passed. Kernel 150752625 v15, private T4 setting, 28800s requested timeout; actual allocation and initial gates not verified."
     }
   ]
 }
