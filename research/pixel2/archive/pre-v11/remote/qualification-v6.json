@@ -1,0 +1,259 @@
+{
+  "qualification_version": 6,
+  "dataset": "sekhar826/pixel-2-convergence-replay-v4-evidence",
+  "metadata": {
+    "id": 14204407,
+    "is_private": true,
+    "latest_version": 4
+  },
+  "versions": [
+    {
+      "version": 4,
+      "status": "Ready"
+    },
+    {
+      "version": 3,
+      "status": "Ready"
+    },
+    {
+      "version": 2,
+      "status": "Ready"
+    },
+    {
+      "version": 1,
+      "status": "Ready"
+    }
+  ],
+  "latest_inventory": {
+    "version": 4,
+    "files": [
+      {
+        "name": "release-metadata.json",
+        "total_bytes": "211"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "total_bytes": "2922"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/after-evaluation.json",
+        "total_bytes": "23277"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/before-evaluation.json",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/execution.log.txt",
+        "total_bytes": "29173"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/gpu-telemetry.jsonl",
+        "total_bytes": "3078"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/metrics.jsonl",
+        "total_bytes": "170999"
+      },
+      {
+        "name": "release/evidence/chunked-b16-quality/quality-summary.json",
+        "total_bytes": "914"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/after-evaluation.json",
+        "total_bytes": "23169"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/before-evaluation.json",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/execution.log.txt",
+        "total_bytes": "21003"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/gpu-telemetry.jsonl",
+        "total_bytes": "2067"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/metrics.jsonl",
+        "total_bytes": "163221"
+      },
+      {
+        "name": "release/evidence/chunked-b24-lr15-quality/quality-summary.json",
+        "total_bytes": "949"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/after-evaluation.json",
+        "total_bytes": "23031"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/before-evaluation.json",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/execution.log.txt",
+        "total_bytes": "20526"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/gpu-telemetry.jsonl",
+        "total_bytes": "2051"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/metrics.jsonl",
+        "total_bytes": "162768"
+      },
+      {
+        "name": "release/evidence/chunked-b24-quality/quality-summary.json",
+        "total_bytes": "921"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/after-evaluation.json",
+        "total_bytes": "23209"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/before-evaluation.json",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/execution.log.txt",
+        "total_bytes": "16339"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/gpu-telemetry.jsonl",
+        "total_bytes": "1889"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/metrics.jsonl",
+        "total_bytes": "158630"
+      },
+      {
+        "name": "release/evidence/chunked-b32-lr2-quality/quality-summary.json",
+        "total_bytes": "937"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/after-evaluation.json",
+        "total_bytes": "22938"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/before-evaluation.json",
+        "total_bytes": "3548"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/execution.log.txt",
+        "total_bytes": "29014"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/gpu-telemetry.jsonl",
+        "total_bytes": "2414"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/metrics.jsonl",
+        "total_bytes": "317291"
+      },
+      {
+        "name": "release/evidence/chunked-b32-matched-updates-quality/quality-summary.json",
+        "total_bytes": "936"
+      },
+      {
+        "name": "release/evidence/convergence-comparisons.json",
+        "total_bytes": "6757"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/after-evaluation.json",
+        "total_bytes": "23031"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/before-evaluation.json",
+        "total_bytes": "23148"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/checkpoints/checkpoint-step-000000011914-183052813e27.pt.sha256",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/checkpoints/manifest.json",
+        "total_bytes": "851"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/execution.log.txt",
+        "total_bytes": "30924"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/expected-replay.json",
+        "total_bytes": "9557"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/gpu-telemetry.jsonl",
+        "total_bytes": "5323"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/metrics.jsonl",
+        "total_bytes": "162678"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-quality/quality-summary.json",
+        "total_bytes": "1330"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/execution.log.txt",
+        "total_bytes": "8188"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/gpu-telemetry.jsonl",
+        "total_bytes": "1535"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/metrics.jsonl",
+        "total_bytes": "5805"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/replay.json",
+        "total_bytes": "9557"
+      },
+      {
+        "name": "release/evidence/historical-control.json",
+        "total_bytes": "4824"
+      },
+      {
+        "name": "release/evidence/historical-replay-comparison.json",
+        "total_bytes": "20663"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "total_bytes": "790"
+      },
+      {
+        "name": "release/evidence/matched-update-arm.json",
+        "total_bytes": "1098"
+      },
+      {
+        "name": "release/evidence/release-1.json",
+        "total_bytes": "486"
+      },
+      {
+        "name": "release/evidence/release-2.json",
+        "total_bytes": "486"
+      },
+      {
+        "name": "release/evidence/release-3.json",
+        "total_bytes": "472"
+      },
+      {
+        "name": "release/evidence/restore-comparison.json",
+        "total_bytes": "20556"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "total_bytes": "11393"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "total_bytes": "7238"
+      }
+    ],
+    "next_page_token": null
+  },
+  "source_record": "research/pixel2/runs/qualification/v6/observed-results.json",
+  "scope": "Metadata and latest version file inventory only; see existing observed results for verified candidate checkpoint versions, hashes and prior artifact inventory. Separate bytes not downloaded."
+}

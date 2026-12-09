@@ -1,0 +1,215 @@
+{
+  "qualification_version": 3,
+  "dataset": "sekhar826/pixel-2-qualification-v3-evidence",
+  "metadata": {
+    "id": 14201764,
+    "is_private": true,
+    "latest_version": 5
+  },
+  "versions": [
+    {
+      "version": 5,
+      "status": "Ready"
+    },
+    {
+      "version": 4,
+      "status": "Ready"
+    },
+    {
+      "version": 3,
+      "status": "Ready"
+    },
+    {
+      "version": 2,
+      "status": "Ready"
+    },
+    {
+      "version": 1,
+      "status": "Ready"
+    }
+  ],
+  "latest_inventory": {
+    "version": 5,
+    "files": [
+      {
+        "name": "release-metadata.json",
+        "total_bytes": "212"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "total_bytes": "2310"
+      },
+      {
+        "name": "release/evidence/candidate-profile-profile/execution.log.txt",
+        "total_bytes": "2465"
+      },
+      {
+        "name": "release/evidence/candidate-profile-profile/gpu-telemetry.jsonl",
+        "total_bytes": "1025"
+      },
+      {
+        "name": "release/evidence/candidate-profile-profile/result.json",
+        "total_bytes": "986"
+      },
+      {
+        "name": "release/evidence/candidate-profile-profile/sample-ledger.jsonl",
+        "total_bytes": "43010"
+      },
+      {
+        "name": "release/evidence/candidate-profile-profile/trace-rank0.json",
+        "total_bytes": "44745850"
+      },
+      {
+        "name": "release/evidence/candidate-profile-profile/trace-rank1.json",
+        "total_bytes": "44513231"
+      },
+      {
+        "name": "release/evidence/chunked-b32-actual-batch-parity/execution.log.txt",
+        "total_bytes": "1681"
+      },
+      {
+        "name": "release/evidence/chunked-b32-actual-batch-parity/gpu-telemetry.jsonl",
+        "total_bytes": "2213"
+      },
+      {
+        "name": "release/evidence/chunked-b32-actual-batch-parity/parity.json",
+        "total_bytes": "1319"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/execution.log.txt",
+        "total_bytes": "6782"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1722"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/result.json",
+        "total_bytes": "2611"
+      },
+      {
+        "name": "release/evidence/chunked-b32-repeat-benchmark/sample-ledger.jsonl",
+        "total_bytes": "301156"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "total_bytes": "790"
+      },
+      {
+        "name": "release/evidence/prior-screening-results.json",
+        "total_bytes": "20943"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/after-evaluation.json",
+        "total_bytes": "22892"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/before-evaluation.json",
+        "total_bytes": "23168"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/checkpoints/checkpoint-step-000000011907-515a7935da16.pt.sha256",
+        "total_bytes": "65"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/checkpoints/manifest.json",
+        "total_bytes": "824"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/execution.log.txt",
+        "total_bytes": "19214"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/expected-replay.json",
+        "total_bytes": "8950"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/gpu-telemetry.jsonl",
+        "total_bytes": "3441"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/metrics.jsonl",
+        "total_bytes": "158644"
+      },
+      {
+        "name": "release/evidence/quality-candidate-quality/quality-summary.json",
+        "total_bytes": "1289"
+      },
+      {
+        "name": "release/evidence/quality-candidate-replay/execution.log.txt",
+        "total_bytes": "731"
+      },
+      {
+        "name": "release/evidence/quality-candidate-replay/gpu-telemetry.jsonl",
+        "total_bytes": "1010"
+      },
+      {
+        "name": "release/evidence/quality-candidate-replay/metrics.jsonl",
+        "total_bytes": "7558"
+      },
+      {
+        "name": "release/evidence/quality-candidate-replay/replay.json",
+        "total_bytes": "8950"
+      },
+      {
+        "name": "release/evidence/quality-comparison.json",
+        "total_bytes": "3223"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/after-evaluation.json",
+        "total_bytes": "23212"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/before-evaluation.json",
+        "total_bytes": "23168"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/execution.log.txt",
+        "total_bytes": "31325"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/gpu-telemetry.jsonl",
+        "total_bytes": "2908"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/metrics.jsonl",
+        "total_bytes": "170937"
+      },
+      {
+        "name": "release/evidence/quality-control-quality/quality-summary.json",
+        "total_bytes": "904"
+      },
+      {
+        "name": "release/evidence/release-1.json",
+        "total_bytes": "481"
+      },
+      {
+        "name": "release/evidence/release-2.json",
+        "total_bytes": "481"
+      },
+      {
+        "name": "release/evidence/release-3.json",
+        "total_bytes": "481"
+      },
+      {
+        "name": "release/evidence/release-4.json",
+        "total_bytes": "466"
+      },
+      {
+        "name": "release/evidence/restore-comparison.json",
+        "total_bytes": "19275"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "total_bytes": "6036"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "total_bytes": "5666"
+      }
+    ],
+    "next_page_token": null
+  },
+  "source_record": "research/pixel2/runs/qualification/v3/observed-results.json",
+  "scope": "Metadata and latest version file inventory only; see existing observed results for verified candidate checkpoint versions, hashes and prior artifact inventory. Separate bytes not downloaded."
+}

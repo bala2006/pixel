@@ -12,3 +12,8 @@ Audited commit `3a87cb942a6656c0fc1eb4cffacfa4da4ebe13d0`. Scope: all 49 registe
 - The active V11 run is excluded. Archive terminal results when it ends, including failed gates and all accessible logs; never promote without explicit gate evidence.
 
 This is a best-effort evidence audit, not a claim of full byte-level historical completeness.
+
+## Supplemental archival records
+
+- [CPU CI log index](ci/index.json): six successful validation workflow logs, redacted for temporary URLs and credentials.
+- Private evidence dataset metadata and latest version inventories: [V2](remote/qualification-v2.json), [V3](remote/qualification-v3.json), [V6](remote/qualification-v6.json), [V7](remote/qualification-v7.json). These are pointers and file listings, not a byte-level mirror of private artifacts.

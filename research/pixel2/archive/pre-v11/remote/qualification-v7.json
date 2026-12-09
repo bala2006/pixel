@@ -1,0 +1,103 @@
+{
+  "qualification_version": 7,
+  "dataset": "sekhar826/pixel-2-recovery-stream-v7-evidence",
+  "metadata": {
+    "id": 14206524,
+    "is_private": true,
+    "latest_version": 3
+  },
+  "versions": [
+    {
+      "version": 3,
+      "status": "Ready"
+    },
+    {
+      "version": 2,
+      "status": "Ready"
+    },
+    {
+      "version": 1,
+      "status": "Ready"
+    }
+  ],
+  "latest_inventory": {
+    "version": 3,
+    "files": [
+      {
+        "name": "release-metadata.json",
+        "total_bytes": "211"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "total_bytes": "816"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/execution.log.txt",
+        "total_bytes": "8541"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/gpu-telemetry.jsonl",
+        "total_bytes": "2207"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/metrics.jsonl",
+        "total_bytes": "5805"
+      },
+      {
+        "name": "release/evidence/deterministic-candidate-replay/replay.json",
+        "total_bytes": "9557"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "total_bytes": "857"
+      },
+      {
+        "name": "release/evidence/live-segment-1-live/after-evaluation.json",
+        "total_bytes": "22923"
+      },
+      {
+        "name": "release/evidence/live-segment-1-live/execution.log.txt",
+        "total_bytes": "98995"
+      },
+      {
+        "name": "release/evidence/live-segment-1-live/gpu-telemetry.jsonl",
+        "total_bytes": "11659"
+      },
+      {
+        "name": "release/evidence/live-segment-1-live/metrics.jsonl",
+        "total_bytes": "88111"
+      },
+      {
+        "name": "release/evidence/live-segment-1-live/sample-ledger.jsonl",
+        "total_bytes": "829790"
+      },
+      {
+        "name": "release/evidence/live-segment-1-live/source-manifest.json",
+        "total_bytes": "2268"
+      },
+      {
+        "name": "release/evidence/release-1.json",
+        "total_bytes": "486"
+      },
+      {
+        "name": "release/evidence/release-2.json",
+        "total_bytes": "486"
+      },
+      {
+        "name": "release/evidence/restore-comparison.json",
+        "total_bytes": "20528"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "total_bytes": "1350"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "total_bytes": "2450"
+      }
+    ],
+    "next_page_token": null
+  },
+  "source_record": "research/pixel2/runs/qualification/v7/observed-results.json",
+  "scope": "Metadata and latest version file inventory only; see existing observed results for verified candidate checkpoint versions, hashes and prior artifact inventory. Separate bytes not downloaded."
+}

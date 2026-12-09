@@ -1,0 +1,175 @@
+{
+  "qualification_version": 2,
+  "dataset": "sekhar826/pixel-2-qualification-v1-evidence",
+  "metadata": {
+    "id": 14200982,
+    "is_private": true,
+    "latest_version": 1
+  },
+  "versions": [
+    {
+      "version": 1,
+      "status": "Ready"
+    }
+  ],
+  "latest_inventory": {
+    "version": 1,
+    "files": [
+      {
+        "name": "release-metadata.json",
+        "total_bytes": "211"
+      },
+      {
+        "name": "release/evidence/attempts.json",
+        "total_bytes": "2945"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/execution.log.txt",
+        "total_bytes": "5280"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1374"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/result.json",
+        "total_bytes": "2158"
+      },
+      {
+        "name": "release/evidence/chunked-b24-benchmark/sample-ledger.jsonl",
+        "total_bytes": "179719"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/execution.log.txt",
+        "total_bytes": "5273"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1375"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/result.json",
+        "total_bytes": "2148"
+      },
+      {
+        "name": "release/evidence/chunked-b32-benchmark/sample-ledger.jsonl",
+        "total_bytes": "232308"
+      },
+      {
+        "name": "release/evidence/inputs.json",
+        "total_bytes": "790"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/execution.log.txt",
+        "total_bytes": "5482"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1366"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/result.json",
+        "total_bytes": "2141"
+      },
+      {
+        "name": "release/evidence/masked-b16-fallback-benchmark/sample-ledger.jsonl",
+        "total_bytes": "126943"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/execution.log.txt",
+        "total_bytes": "5493"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "2559"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/result.json",
+        "total_bytes": "2133"
+      },
+      {
+        "name": "release/evidence/masked-b24-benchmark/sample-ledger.jsonl",
+        "total_bytes": "179501"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/execution.log.txt",
+        "total_bytes": "5441"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1372"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/result.json",
+        "total_bytes": "2167"
+      },
+      {
+        "name": "release/evidence/masked-b24-cache-benchmark/sample-ledger.jsonl",
+        "total_bytes": "179620"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/execution.log.txt",
+        "total_bytes": "5528"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1379"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/result.json",
+        "total_bytes": "2219"
+      },
+      {
+        "name": "release/evidence/masked-b24-split-benchmark/sample-ledger.jsonl",
+        "total_bytes": "179702"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/execution.log.txt",
+        "total_bytes": "5220"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1376"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/result.json",
+        "total_bytes": "2136"
+      },
+      {
+        "name": "release/evidence/masked-b32-benchmark/sample-ledger.jsonl",
+        "total_bytes": "232384"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/execution.log.txt",
+        "total_bytes": "5524"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/gpu-telemetry.jsonl",
+        "total_bytes": "1382"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/result.json",
+        "total_bytes": "2209"
+      },
+      {
+        "name": "release/evidence/masked-b32-split-benchmark/sample-ledger.jsonl",
+        "total_bytes": "232418"
+      },
+      {
+        "name": "release/evidence/screening-results.json",
+        "total_bytes": "18708"
+      },
+      {
+        "name": "release/evidence/summary.json",
+        "total_bytes": "943"
+      },
+      {
+        "name": "release/release-manifest.json",
+        "total_bytes": "4732"
+      }
+    ],
+    "next_page_token": null
+  },
+  "source_record": "research/pixel2/runs/qualification/v2/observed-results.json",
+  "scope": "Metadata and latest version file inventory only; see existing observed results for verified candidate checkpoint versions, hashes and prior artifact inventory. Separate bytes not downloaded."
+}
