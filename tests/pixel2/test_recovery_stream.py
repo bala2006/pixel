@@ -35,3 +35,11 @@ def test_recovery_entrypoints_compile():
     base=Path(__file__).resolve().parents[2]/"experiments/pixel2"
     for n in ("recovery_worker.py","live_pilot_worker.py","recovery_stream_runner.py"):
         compile((base/n).read_text(),n,"exec")
+
+
+def test_recovery_stream_notebook_compiles():
+    import json
+    from pathlib import Path
+    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v7.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v7","exec")
