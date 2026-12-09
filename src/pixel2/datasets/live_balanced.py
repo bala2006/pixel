@@ -1,7 +1,7 @@
 """Bounded rank-zero seven-domain live source cursor. No silent replay or wrap."""
 import copy,gzip,hashlib,json,random,urllib.request
 from pathlib import Path
-from pixel2.datasets import DOMAINS,row_hash,validate_row
+from pixel2.datasets.balanced import DOMAINS,row_hash,validate_row
 from pixel2.research.recorder import atomic_json
 
 SOURCES={
