@@ -37,3 +37,8 @@ def test_qualification_schedule_and_compile(monkeypatch):
     assert q.next_deadline(100,300,800)==800
     assert [q.matched_updates(b) for b in (16,24,32)]==[42,28,21]
     with pytest.raises(ValueError):q.matched_updates(40)
+
+def test_qualification_notebook_compiles():
+    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v1.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v1","exec")
