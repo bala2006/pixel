@@ -21,3 +21,5 @@ Snapshot: 2026-12-09 IST. Canonical branch `master`. **Kaggle throughput benchma
 [Balanced results](docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json) · [Throughput attempts](docs/pixel2/runs/throughput-benchmark/README.md) · [Historical handoff](docs/pixel2/HANDOFF.md) · [Research register](research/pixel2/registry.json).
 
 This file is the current status index. Older snapshots are historical, not live state. Recheck provider status/quota before any authorized launch.
+
+Pre-V11 archive audit: [evidence inventory and explicit gaps](research/pixel2/archive/pre-v11/README.md). Active V11 excluded from the completed-run audit.

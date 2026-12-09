@@ -1,0 +1,1721 @@
+{
+  "schema_version": 1,
+  "scope": "All registered attempts before active qualification-v11; V11 not modified or queried for outputs",
+  "audited_commit": "3a87cb942a6656c0fc1eb4cffacfa4da4ebe13d0",
+  "registered_prior_attempts": 49,
+  "primary_references_resolved": 49,
+  "repaired_primary_references": 30,
+  "attempts": [
+    {
+      "id": "smoke-v1",
+      "status": "FAILED",
+      "primary_evidence": "docs/pixel2/runs/test-01.md",
+      "artifact_paths": [
+        "docs/pixel2/runs/test-01.md"
+      ],
+      "log_files": [],
+      "coverage": "HISTORICAL_ORIGINAL_LOG_UNAVAILABLE"
+    },
+    {
+      "id": "smoke-v2",
+      "status": "FAILED",
+      "primary_evidence": "docs/pixel2/runs/test-01.md",
+      "artifact_paths": [
+        "docs/pixel2/runs/test-01.md"
+      ],
+      "log_files": [],
+      "coverage": "HISTORICAL_ORIGINAL_LOG_UNAVAILABLE"
+    },
+    {
+      "id": "smoke-v4",
+      "status": "PASSED",
+      "primary_evidence": "docs/pixel2/runs/smoke-v4/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/smoke-v4/logs.json",
+        "docs/pixel2/runs/smoke-v4/loss.svg",
+        "docs/pixel2/runs/smoke-v4/metadata.json",
+        "docs/pixel2/runs/smoke-v4/metrics.csv",
+        "docs/pixel2/runs/smoke-v4/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/smoke-v4/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test2-v1",
+      "status": "PASSED",
+      "primary_evidence": "docs/pixel2/runs/test2-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test2-v1/logs.json",
+        "docs/pixel2/runs/test2-v1/metadata.json",
+        "docs/pixel2/runs/test2-v1/metrics.csv",
+        "docs/pixel2/runs/test2-v1/results.json",
+        "docs/pixel2/runs/test2-v1/throughput.svg"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test2-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test3-v3",
+      "status": "COMPLETE / FIDELITY POOR",
+      "primary_evidence": "docs/pixel2/runs/test3-v3/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test3-v3/agreement.svg",
+        "docs/pixel2/runs/test3-v3/kl.svg",
+        "docs/pixel2/runs/test3-v3/logs.json",
+        "docs/pixel2/runs/test3-v3/metadata.json",
+        "docs/pixel2/runs/test3-v3/metrics.csv",
+        "docs/pixel2/runs/test3-v3/reconstruction.svg",
+        "docs/pixel2/runs/test3-v3/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test3-v3/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test4-v2",
+      "status": "FAILED",
+      "primary_evidence": "docs/pixel2/runs/test4-v2/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test4-v2/error.json",
+        "docs/pixel2/runs/test4-v2/logs.json",
+        "docs/pixel2/runs/test4-v2/metadata.json",
+        "docs/pixel2/runs/test4-v2/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test4-v2/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test4-v3",
+      "status": "PASSED",
+      "primary_evidence": "docs/pixel2/runs/test4-v3/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test4-v3/logs.json",
+        "docs/pixel2/runs/test4-v3/metadata.json",
+        "docs/pixel2/runs/test4-v3/metrics.csv",
+        "docs/pixel2/runs/test4-v3/results.json",
+        "docs/pixel2/runs/test4-v3/text-loss.svg",
+        "docs/pixel2/runs/test4-v3/vision-loss.svg"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test4-v3/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test5-standalone-v1",
+      "status": "FAILED",
+      "primary_evidence": "docs/pixel2/runs/test5-standalone-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test5-standalone-v1/logs.json",
+        "docs/pixel2/runs/test5-standalone-v1/metadata.json",
+        "docs/pixel2/runs/test5-standalone-v1/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test5-standalone-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test5-standalone-v4",
+      "status": "FAILED",
+      "primary_evidence": "docs/pixel2/runs/test5-standalone-v4/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test5-standalone-v4/diagnostics.csv",
+        "docs/pixel2/runs/test5-standalone-v4/results.json"
+      ],
+      "log_files": [],
+      "coverage": "HISTORICAL_ORIGINAL_LOG_UNAVAILABLE"
+    },
+    {
+      "id": "test5-standalone-v6",
+      "status": "PASSED",
+      "primary_evidence": "docs/pixel2/runs/test5-standalone-v6/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test5-standalone-v6/logs.json",
+        "docs/pixel2/runs/test5-standalone-v6/metadata.json",
+        "docs/pixel2/runs/test5-standalone-v6/metrics.csv",
+        "docs/pixel2/runs/test5-standalone-v6/results.json",
+        "docs/pixel2/runs/test5-standalone-v6/throughput.svg"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test5-standalone-v6/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test6-standalone-v5",
+      "status": "COMPLETE / PARTIAL FIDELITY",
+      "primary_evidence": "docs/pixel2/runs/test6-standalone-v5/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test6-standalone-v5/kl.svg",
+        "docs/pixel2/runs/test6-standalone-v5/logs.json",
+        "docs/pixel2/runs/test6-standalone-v5/metadata.json",
+        "docs/pixel2/runs/test6-standalone-v5/metrics.csv",
+        "docs/pixel2/runs/test6-standalone-v5/results.json",
+        "docs/pixel2/runs/test6-standalone-v5/updates.csv"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test6-standalone-v5/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test7-v2",
+      "status": "PASSED",
+      "primary_evidence": "docs/pixel2/runs/test7-v2/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test7-v2/logs.json",
+        "docs/pixel2/runs/test7-v2/metadata.json",
+        "docs/pixel2/runs/test7-v2/metrics.csv",
+        "docs/pixel2/runs/test7-v2/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test7-v2/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test8-v4",
+      "status": "FAILED",
+      "primary_evidence": "docs/pixel2/runs/test8-v4/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test8-v4/logs.json",
+        "docs/pixel2/runs/test8-v4/metadata.json",
+        "docs/pixel2/runs/test8-v4/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test8-v4/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test8-v7",
+      "status": "PASSED / OPERATIONAL SMOKE ONLY",
+      "primary_evidence": "docs/pixel2/runs/test8-v7/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/test8-v7/logs.json",
+        "docs/pixel2/runs/test8-v7/loss.svg",
+        "docs/pixel2/runs/test8-v7/metadata.json",
+        "docs/pixel2/runs/test8-v7/metrics.csv",
+        "docs/pixel2/runs/test8-v7/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/test8-v7/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test9-fused-v1",
+      "status": "EXECUTED / PRELIMINARY",
+      "primary_evidence": "docs/pixel2/runs/tests9-14-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/tests9-14-v1/layer-error.svg",
+        "docs/pixel2/runs/tests9-14-v1/layer-metrics.csv",
+        "docs/pixel2/runs/tests9-14-v1/logs.json",
+        "docs/pixel2/runs/tests9-14-v1/metadata.json",
+        "docs/pixel2/runs/tests9-14-v1/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/tests9-14-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test10-fused-v1",
+      "status": "EXECUTED / PRELIMINARY",
+      "primary_evidence": "docs/pixel2/runs/tests9-14-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/tests9-14-v1/layer-error.svg",
+        "docs/pixel2/runs/tests9-14-v1/layer-metrics.csv",
+        "docs/pixel2/runs/tests9-14-v1/logs.json",
+        "docs/pixel2/runs/tests9-14-v1/metadata.json",
+        "docs/pixel2/runs/tests9-14-v1/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/tests9-14-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test11-fused-v1",
+      "status": "EXECUTED / PRELIMINARY",
+      "primary_evidence": "docs/pixel2/runs/tests9-14-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/tests9-14-v1/layer-error.svg",
+        "docs/pixel2/runs/tests9-14-v1/layer-metrics.csv",
+        "docs/pixel2/runs/tests9-14-v1/logs.json",
+        "docs/pixel2/runs/tests9-14-v1/metadata.json",
+        "docs/pixel2/runs/tests9-14-v1/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/tests9-14-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test12-fused-v1",
+      "status": "EXECUTED / PRELIMINARY",
+      "primary_evidence": "docs/pixel2/runs/tests9-14-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/tests9-14-v1/layer-error.svg",
+        "docs/pixel2/runs/tests9-14-v1/layer-metrics.csv",
+        "docs/pixel2/runs/tests9-14-v1/logs.json",
+        "docs/pixel2/runs/tests9-14-v1/metadata.json",
+        "docs/pixel2/runs/tests9-14-v1/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/tests9-14-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test13-fused-v1",
+      "status": "EXECUTED / PRELIMINARY",
+      "primary_evidence": "docs/pixel2/runs/tests9-14-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/tests9-14-v1/layer-error.svg",
+        "docs/pixel2/runs/tests9-14-v1/layer-metrics.csv",
+        "docs/pixel2/runs/tests9-14-v1/logs.json",
+        "docs/pixel2/runs/tests9-14-v1/metadata.json",
+        "docs/pixel2/runs/tests9-14-v1/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/tests9-14-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "test14-fused-v1",
+      "status": "EXECUTED / PRELIMINARY",
+      "primary_evidence": "docs/pixel2/runs/tests9-14-v1/results.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/tests9-14-v1/layer-error.svg",
+        "docs/pixel2/runs/tests9-14-v1/layer-metrics.csv",
+        "docs/pixel2/runs/tests9-14-v1/logs.json",
+        "docs/pixel2/runs/tests9-14-v1/metadata.json",
+        "docs/pixel2/runs/tests9-14-v1/results.json"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/tests9-14-v1/logs.json"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-v1",
+      "status": "COMPLETE / DIAGNOSTIC",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/v1/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v1/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v1/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v1/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v1/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-v2",
+      "status": "COMPLETE / CE SELECTED",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/v2/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v2/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v2/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v2/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v2/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-v3",
+      "status": "COMPLETE / QA GATE FAILED",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/v3/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v3/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v3/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v3/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v3/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-v4",
+      "status": "COMPLETE / PARENT RETAINED",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/v4/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v4/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v4/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v4/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v4/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-v5",
+      "status": "COMPLETE / ROPE NOT SELECTED",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/v5/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v5/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v5/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v5/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v5/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-v6",
+      "status": "COMPLETE / PARTIAL IMPROVEMENT",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/v6/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v6/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v6/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v6/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v6/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-v7",
+      "status": "CANCELLED / DEFERRED",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/v7/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v7/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v7/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v7/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/v7/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "foundation-recovery-preproduction-smoke",
+      "status": "WORKER CHECKS PASSED / NOTEBOOK EXIT UNRESOLVED",
+      "primary_evidence": "docs/pixel2/runs/foundation-recovery-2026-12-09/preproduction-smoke/events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/preproduction-smoke/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/preproduction-smoke/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/preproduction-smoke/events.json",
+        "docs/pixel2/runs/foundation-recovery-2026-12-09/preproduction-smoke/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "session1-ce-production-v2",
+      "status": "CANCELLED / REMOTE VERIFICATION FAILURE",
+      "primary_evidence": "docs/pixel2/runs/session1-ce-production-2026-12-09/checkpoint-10532-report.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/README.md",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/checkpoint-10532-report.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/inspection-v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-accessible-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/inspection-v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-accessible-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "session1-ce-production-v3",
+      "status": "ERROR / QUALITY REGRESSION / PROLONGED SHUTDOWN",
+      "primary_evidence": "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-events.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/README.md",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/checkpoint-10532-report.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/inspection-v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-accessible-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/inspection-v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-execution.log.txt",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-accessible-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-events.json",
+        "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "balanced-ddp-smoke-v2",
+      "status": "COMPLETE",
+      "primary_evidence": "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json",
+      "artifact_paths": [
+        "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json",
+        "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/events.json",
+        "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/events.json",
+        "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "throughput-v1-version1",
+      "status": "CANCELLED",
+      "primary_evidence": "docs/pixel2/runs/throughput-benchmark/README.md",
+      "artifact_paths": [
+        "docs/pixel2/runs/throughput-benchmark/README.md"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "throughput-v1-version2",
+      "status": "CANCELLED",
+      "primary_evidence": "docs/pixel2/runs/throughput-benchmark/README.md",
+      "artifact_paths": [
+        "docs/pixel2/runs/throughput-benchmark/README.md"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "throughput-v1-version3",
+      "status": "CANCELLED",
+      "primary_evidence": "docs/pixel2/runs/throughput-benchmark/README.md",
+      "artifact_paths": [
+        "docs/pixel2/runs/throughput-benchmark/README.md"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "throughput-v1-version4",
+      "status": "FAILED",
+      "primary_evidence": "docs/pixel2/runs/throughput-benchmark/v1-version4/execution.log.txt",
+      "artifact_paths": [
+        "docs/pixel2/runs/throughput-benchmark/v1-version4/execution.log.txt"
+      ],
+      "log_files": [
+        "docs/pixel2/runs/throughput-benchmark/v1-version4/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "throughput-v2-version1",
+      "status": "CANCELLED",
+      "primary_evidence": "docs/pixel2/runs/throughput-benchmark/README.md",
+      "artifact_paths": [
+        "docs/pixel2/runs/throughput-benchmark/README.md"
+      ],
+      "log_files": [],
+      "coverage": "SUMMARY_OR_SHARED_RECORD_PRESENT"
+    },
+    {
+      "id": "prepared-cursor-cpu-v1",
+      "status": "PASSED (CPU ONLY)",
+      "primary_evidence": "research/pixel2/runs/prepared-cursor/cpu-v1/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/prepared-cursor/cpu-v1/README.md",
+        "research/pixel2/runs/prepared-cursor/cpu-v1/decision.md",
+        "research/pixel2/runs/prepared-cursor/cpu-v1/execution.log.txt"
+      ],
+      "log_files": [
+        "research/pixel2/runs/prepared-cursor/cpu-v1/execution.log.txt"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "optimization-lab-v1",
+      "status": "ERROR / INPUT RETRIEVAL TIMEOUT",
+      "primary_evidence": "research/pixel2/runs/optimization-lab/v1/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/optimization-lab/v1/README.md",
+        "research/pixel2/runs/optimization-lab/v1/cpu-validation-excerpt.txt",
+        "research/pixel2/runs/optimization-lab/v1/launch.json",
+        "research/pixel2/runs/optimization-lab/v1/terminal-log.jsonl"
+      ],
+      "log_files": [
+        "research/pixel2/runs/optimization-lab/v1/terminal-log.jsonl"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "optimization-lab-v2",
+      "status": "COMPLETE / QUALIFICATION INCONCLUSIVE",
+      "primary_evidence": "research/pixel2/runs/optimization-lab/v2/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/optimization-lab/v2/README.md",
+        "research/pixel2/runs/optimization-lab/v2/launch.json",
+        "research/pixel2/runs/optimization-lab/v2/observed-results.json",
+        "research/pixel2/runs/optimization-lab/v2/terminal-log.jsonl"
+      ],
+      "log_files": [
+        "research/pixel2/runs/optimization-lab/v2/terminal-log.jsonl"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "qualification-v1",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
+      "primary_evidence": "research/pixel2/runs/qualification/v1/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v1/README.md",
+        "research/pixel2/runs/qualification/v1/launch.json"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "qualification-v2",
+      "status": "ERROR / SCREENING COMPLETE / REMOTE VERIFY FAILED",
+      "primary_evidence": "research/pixel2/runs/qualification/v2/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v2/README.md",
+        "research/pixel2/runs/qualification/v2/launch.json",
+        "research/pixel2/runs/qualification/v2/observed-results.json",
+        "research/pixel2/runs/qualification/v2/terminal-log.jsonl"
+      ],
+      "log_files": [
+        "research/pixel2/runs/qualification/v2/terminal-log.jsonl"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "qualification-v3",
+      "status": "COMPLETE / QUALITY AND EXACT REPLAY GATES FAILED",
+      "primary_evidence": "research/pixel2/runs/qualification/v3/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v3/README.md",
+        "research/pixel2/runs/qualification/v3/launch.json",
+        "research/pixel2/runs/qualification/v3/observed-results.json",
+        "research/pixel2/runs/qualification/v3/terminal-log.jsonl"
+      ],
+      "log_files": [
+        "research/pixel2/runs/qualification/v3/terminal-log.jsonl"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "qualification-v4",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
+      "primary_evidence": "research/pixel2/runs/qualification/v4/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v4/README.md",
+        "research/pixel2/runs/qualification/v4/launch.json"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "qualification-v5",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
+      "primary_evidence": "research/pixel2/runs/qualification/v5/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v5/README.md",
+        "research/pixel2/runs/qualification/v5/launch.json"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "qualification-v6",
+      "status": "COMPLETE / QUALITY PASS / EXACT REPLAY FAIL",
+      "primary_evidence": "research/pixel2/runs/qualification/v6/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v6/README.md",
+        "research/pixel2/runs/qualification/v6/launch.json",
+        "research/pixel2/runs/qualification/v6/observed-results.json",
+        "research/pixel2/runs/qualification/v6/terminal-log.jsonl"
+      ],
+      "log_files": [
+        "research/pixel2/runs/qualification/v6/terminal-log.jsonl"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "qualification-v7",
+      "status": "COMPLETE / EXACT REPLAY PASS / LIVE PILOT INCONCLUSIVE",
+      "primary_evidence": "research/pixel2/runs/qualification/v7/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v7/README.md",
+        "research/pixel2/runs/qualification/v7/launch.json",
+        "research/pixel2/runs/qualification/v7/observed-results.json",
+        "research/pixel2/runs/qualification/v7/terminal-log.jsonl"
+      ],
+      "log_files": [
+        "research/pixel2/runs/qualification/v7/terminal-log.jsonl"
+      ],
+      "coverage": "CAPTURED_LOGS_PRESENT"
+    },
+    {
+      "id": "qualification-v8",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
+      "primary_evidence": "research/pixel2/runs/qualification/v8/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v8/README.md",
+        "research/pixel2/runs/qualification/v8/launch.json"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "qualification-v9",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
+      "primary_evidence": "research/pixel2/runs/qualification/v9/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v9/README.md",
+        "research/pixel2/runs/qualification/v9/launch.json"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    },
+    {
+      "id": "qualification-v10",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
+      "primary_evidence": "research/pixel2/runs/qualification/v10/README.md",
+      "artifact_paths": [
+        "research/pixel2/runs/qualification/v10/README.md",
+        "research/pixel2/runs/qualification/v10/launch.json"
+      ],
+      "log_files": [],
+      "coverage": "QUEUED_CANCELLATION_NO_EXECUTION_EXPECTED"
+    }
+  ],
+  "preexisting_evidence_blobs": [
+    {
+      "path": "docs/pixel2/runs/PROTOCOL.md",
+      "git_blob_sha": "2d782a5e35d70ea638f22e05fc710e137229a752",
+      "bytes": 614
+    },
+    {
+      "path": "docs/pixel2/runs/README.md",
+      "git_blob_sha": "c3d354c60682c446a470dc264d680fa52d037487",
+      "bytes": 2697
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/README.md",
+      "git_blob_sha": "e5127af61f5dcc611b8b792772be9caa8f625548",
+      "bytes": 9306
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/ddp-v1/events.json",
+      "git_blob_sha": "972199810d8daee3ab8aac13432e6c439570ec4a",
+      "bytes": 8052
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/ddp-v1/execution.log.txt",
+      "git_blob_sha": "1a233299318bd69a2b6609c821942f5399ebeb19",
+      "bytes": 39088
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/evaluation-summary.json",
+      "git_blob_sha": "82ab59f84a3437f1b88d3eebff023468363f663b",
+      "bytes": 19399
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/events.json",
+      "git_blob_sha": "05f0e4f7c18c44521831eaca6b823a19ece8ef6f",
+      "bytes": 19996
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/ddp-v2/execution.log.txt",
+      "git_blob_sha": "b70cdb521a6465819f1a3fe78aaaac88f47a5472",
+      "bytes": 22216
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/v1/execution.log.txt",
+      "git_blob_sha": "37e5bf854a5fd03e6678e79ae0a15f1996c6f25b",
+      "bytes": 15193
+    },
+    {
+      "path": "docs/pixel2/runs/balanced-mixture-smoke/v2/execution.log.txt",
+      "git_blob_sha": "87143b2a99f4bbd25126619182c680afd147d410",
+      "bytes": 43426
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/README.md",
+      "git_blob_sha": "cbeb482377b7643949d35fe9e08be689ae28eb4b",
+      "bytes": 16141
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/preproduction-smoke/events.json",
+      "git_blob_sha": "e682745856776e1ce6a31244c6755d531317e34c",
+      "bytes": 103214
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/preproduction-smoke/execution.log.txt",
+      "git_blob_sha": "5bb29b22997838adcf6e402312f2e36d70bd2e95",
+      "bytes": 88241
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/production-v2-v3-handoff.md",
+      "git_blob_sha": "9a1ec5097327810cdfe2858a0898e06ed41d1c02",
+      "bytes": 3978
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v1/events.json",
+      "git_blob_sha": "c82e5cd492793fdb581ef4d58daaf8106228ed6c",
+      "bytes": 53714
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v1/execution.log.txt",
+      "git_blob_sha": "adfcbf9e206ce081893424abeaa799b8233f8e7c",
+      "bytes": 253396
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v2/events.json",
+      "git_blob_sha": "60721eec1a9fa949731321dde931431603246d52",
+      "bytes": 198165
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v2/execution.log.txt",
+      "git_blob_sha": "ebd63e50d2549635416b37d61f58481c5384bace",
+      "bytes": 211486
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v3/events.json",
+      "git_blob_sha": "52dcc91241e9c4d7860ae4341b60d02c3cdf2629",
+      "bytes": 190803
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v3/execution.log.txt",
+      "git_blob_sha": "f23731c02f6ebb77553768ff495d93fd037ac762",
+      "bytes": 186041
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v4/events.json",
+      "git_blob_sha": "9341fddaa487b04a41301b2d17d17b42ac8aab2e",
+      "bytes": 655356
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v4/execution.log.txt",
+      "git_blob_sha": "be23b9d9a472f45d9b293460c5d71b49169d7be3",
+      "bytes": 518726
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v5/events.json",
+      "git_blob_sha": "9051e2ef66ca560338a78075fc86c785e0410864",
+      "bytes": 36203
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v5/execution.log.txt",
+      "git_blob_sha": "accf5be993bc76530ab936684d9d12f2654d8be7",
+      "bytes": 23899
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v6/events.json",
+      "git_blob_sha": "abed814c1e6560c69ea2f18b1bc6137877e6a0a5",
+      "bytes": 34992
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v6/execution.log.txt",
+      "git_blob_sha": "445205311b594d13be0b0ffa837c2b10a0de4677",
+      "bytes": 23202
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v7/events.json",
+      "git_blob_sha": "cc1d99f06f7107c8a7e1436dc6346c3becab830d",
+      "bytes": 409
+    },
+    {
+      "path": "docs/pixel2/runs/foundation-recovery-2026-12-09/v7/execution.log.txt",
+      "git_blob_sha": "7666e977f94adcf88de1583ca26527dc3987eb0d",
+      "bytes": 79
+    },
+    {
+      "path": "docs/pixel2/runs/optimization-sweep-v1.md",
+      "git_blob_sha": "c0d1eafef5d30ad0413a7236c1834950a16f9673",
+      "bytes": 2370
+    },
+    {
+      "path": "docs/pixel2/runs/optimization-sweep-v3/README.md",
+      "git_blob_sha": "e20b2058f402d38e18f0d7dc971f42ab747e99d3",
+      "bytes": 1929
+    },
+    {
+      "path": "docs/pixel2/runs/optimization-sweep-v3/logs.json",
+      "git_blob_sha": "6bd674c93c107bfbde61899bccdd749c797cfb4f",
+      "bytes": 52720
+    },
+    {
+      "path": "docs/pixel2/runs/optimization-sweep-v3/metadata.json",
+      "git_blob_sha": "36b02288f03976e098d80254d2ebab22debfb3e1",
+      "bytes": 626
+    },
+    {
+      "path": "docs/pixel2/runs/optimization-sweep-v3/metrics.csv",
+      "git_blob_sha": "3e3515ce7b84247174c4444179b8997d11ff24cf",
+      "bytes": 1181
+    },
+    {
+      "path": "docs/pixel2/runs/optimization-sweep-v3/results.json",
+      "git_blob_sha": "8670ef572678d0726f33501dd61ae809a895c962",
+      "bytes": 60513
+    },
+    {
+      "path": "docs/pixel2/runs/registry.json",
+      "git_blob_sha": "3766abb5be064540109c21ded16c893555051d2b",
+      "bytes": 13187
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/README.md",
+      "git_blob_sha": "07a7c6fe47e53c18b5e08ce430784f706dc6464c",
+      "bytes": 8701
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/checkpoint-10532-report.json",
+      "git_blob_sha": "e79bb8838e17d9c131a26e123599ea5009f78a28",
+      "bytes": 28559
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/inspection-v2-execution.log.txt",
+      "git_blob_sha": "9a074eb624438382b95d329224a68a327c8b2cb9",
+      "bytes": 24961
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-events.json",
+      "git_blob_sha": "ca0c1cd872da5b211c761d9cbc008b91916cf099",
+      "bytes": 97153
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/v2-execution.log.txt",
+      "git_blob_sha": "189e6bdc3c53130725107838238a390371655a1b",
+      "bytes": 104796
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-accessible-events.json",
+      "git_blob_sha": "890c16a3f79949f76aa5508121dc78bb0470c5df",
+      "bytes": 147
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-events.json",
+      "git_blob_sha": "37d6c48b5c7ea1a139e7ec4be041015a3f1b9237",
+      "bytes": 233272
+    },
+    {
+      "path": "docs/pixel2/runs/session1-ce-production-2026-12-09/v3-terminal-execution.log.txt",
+      "git_blob_sha": "8c5a892e387c59bdfb30650a19c51cc015fa60ba",
+      "bytes": 222125
+    },
+    {
+      "path": "docs/pixel2/runs/session1-control-v20/README.md",
+      "git_blob_sha": "b6e101c2c7c6fd0a67949861ecc2001241219a75",
+      "bytes": 718
+    },
+    {
+      "path": "docs/pixel2/runs/session1-control-v20/events.json",
+      "git_blob_sha": "690cb70b5c6ca93b66107217cf3e7386e2f38d66",
+      "bytes": 17611
+    },
+    {
+      "path": "docs/pixel2/runs/session1-control-v20/logs.json",
+      "git_blob_sha": "8fff6c3bb2435116cd4fc1f36a106a214ed3c67f",
+      "bytes": 33433
+    },
+    {
+      "path": "docs/pixel2/runs/session1-control-v20/metadata.json",
+      "git_blob_sha": "93d3de4b3494a9ab3a1262c26236a5868418a828",
+      "bytes": 749
+    },
+    {
+      "path": "docs/pixel2/runs/session1-control-v20/metrics.csv",
+      "git_blob_sha": "194ef7d3b547f4681c0aad659f09b7867769215d",
+      "bytes": 1586
+    },
+    {
+      "path": "docs/pixel2/runs/session1-preproduction-v16/README.md",
+      "git_blob_sha": "7650eb03a3e4b08f152b9dae807ed32efcdee4a8",
+      "bytes": 1305
+    },
+    {
+      "path": "docs/pixel2/runs/session1-preproduction-v16/events.json",
+      "git_blob_sha": "c9a0cec6e8ca4f3d1cb0b6a096d4478dc9c104d9",
+      "bytes": 17991
+    },
+    {
+      "path": "docs/pixel2/runs/session1-preproduction-v16/logs.json",
+      "git_blob_sha": "2601db5dcece2cd9406d35ccdc844c5eb86867ae",
+      "bytes": 69688
+    },
+    {
+      "path": "docs/pixel2/runs/session1-preproduction-v16/metadata.json",
+      "git_blob_sha": "e577cb7de2e8b82ec656f2113ae8976f4bdf8b3a",
+      "bytes": 4050
+    },
+    {
+      "path": "docs/pixel2/runs/session1-preproduction-v16/metrics.csv",
+      "git_blob_sha": "f712bbb210be5e73a72bc8dde12c2b1d15171b6b",
+      "bytes": 1585
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/README.md",
+      "git_blob_sha": "872f2031e6698dbe5e99a0cdeafa2898cc2693bd",
+      "bytes": 750
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/events.json",
+      "git_blob_sha": "d941b6e430d707f4dd37b3eb8bf76c66b1874c14",
+      "bytes": 53774
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/historical-source/experiments/pixel2/session1_stream_worker.py",
+      "git_blob_sha": "6844dbd7d7e7240f8bcc8da78510708d3dc940d7",
+      "bytes": 24680
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/historical-source/src/pixel2/checkpoint_transition.py",
+      "git_blob_sha": "fd6f450ddb6cf97a3bf62b079f12485a1a5c8c7b",
+      "bytes": 5940
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/historical-source/src/pixel2/remote_checkpoint.py",
+      "git_blob_sha": "e27665b40eae669ec88ed79744dafdce69d6714b",
+      "bytes": 2702
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/logs.json",
+      "git_blob_sha": "07a0b1c53786279f0f2dc689cb3c7e11d2261428",
+      "bytes": 111850
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/recovery-evidence.json",
+      "git_blob_sha": "f69eced2e1e6a08dbd9895ccaf4496321c84105c",
+      "bytes": 7642
+    },
+    {
+      "path": "docs/pixel2/runs/session1-production-v2/step932-analysis.json",
+      "git_blob_sha": "468f801287530c5cb5c4351c7fc7576ef3292875",
+      "bytes": 8947
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v10/README.md",
+      "git_blob_sha": "1cdcef0a15e9966f128e3780a689c0d327622e17",
+      "bytes": 560
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v10/logs.json",
+      "git_blob_sha": "77a7b9a48375080fcb1563127a862662557a16aa",
+      "bytes": 5075
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v10/metadata.json",
+      "git_blob_sha": "1b9632fea8f0f87b932a289c671b64ae4359b953",
+      "bytes": 614
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v14/README.md",
+      "git_blob_sha": "dd6438311462d2a552a01bc69803b475aacde15a",
+      "bytes": 666
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v14/logs.json",
+      "git_blob_sha": "a794faedbca7c03f2db5de8a05fd2305986a420c",
+      "bytes": 38616
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v14/metadata.json",
+      "git_blob_sha": "b92c9da2ea1d3bfd938f197b5e0505315d847220",
+      "bytes": 611
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v15/README.md",
+      "git_blob_sha": "3555c0423de390e170d16685c1d8b547eb227111",
+      "bytes": 2442
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v15/events.json",
+      "git_blob_sha": "4850c4555354a0fa486379942e62ced9bc4278c5",
+      "bytes": 12850
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v15/metadata.json",
+      "git_blob_sha": "e43f1404894165afc996309624e87b522be2fbba",
+      "bytes": 3214
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v15/metrics.csv",
+      "git_blob_sha": "d478b8ea1c77246cfeef7c83c6957eebba56ca64",
+      "bytes": 319
+    },
+    {
+      "path": "docs/pixel2/runs/session1-readiness-v15/user-captured-log.txt",
+      "git_blob_sha": "b18755cb872c94d05fbfdcb13b53be6ffee648c8",
+      "bytes": 38583
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/README.md",
+      "git_blob_sha": "047d28e075d55a53aeea0a5801adcbf460582813",
+      "bytes": 713
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/evaluation.json",
+      "git_blob_sha": "72f507edf0c36483810405f29e7b48130869a9b0",
+      "bytes": 1112
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/events.json",
+      "git_blob_sha": "24d234b12dcecf95d72338cbea1169a0c8556257",
+      "bytes": 34197
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/expert_utilization.json",
+      "git_blob_sha": "7eb3e684734792b6e8f81232b33caa767845919b",
+      "bytes": 4875
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/logs.json",
+      "git_blob_sha": "a0baa588a0c79cd7096489e2286becdae443995f",
+      "bytes": 66247
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/metadata.json",
+      "git_blob_sha": "68522da449f843a08055b40d86b65b8ac519e304",
+      "bytes": 705
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/metrics.json",
+      "git_blob_sha": "6b6189388320b2113219ee7a94ce639570062b3a",
+      "bytes": 1188
+    },
+    {
+      "path": "docs/pixel2/runs/session1-recovery-v17/training_history.csv",
+      "git_blob_sha": "039e3a377311ca6bc3ec1cf8301f2abbfae5862a",
+      "bytes": 1570
+    },
+    {
+      "path": "docs/pixel2/runs/session1-v7-terminal-2026-12-08/README.md",
+      "git_blob_sha": "cfab0cc3869cfa0db541d930e04bb9585833dac9",
+      "bytes": 1255
+    },
+    {
+      "path": "docs/pixel2/runs/session1-v7-terminal-2026-12-08/terminal-log-redacted.json",
+      "git_blob_sha": "ec80cde7e41f92e02d99290dffe31122566527c8",
+      "bytes": 1001347
+    },
+    {
+      "path": "docs/pixel2/runs/smoke-v4/logs.json",
+      "git_blob_sha": "cbbaecce2bff6fdbae83cf535b9af5e42a17b3e2",
+      "bytes": 50064
+    },
+    {
+      "path": "docs/pixel2/runs/smoke-v4/loss.svg",
+      "git_blob_sha": "15b61dcf19887109b478bf4d291e2d7c2e6511c0",
+      "bytes": 16513
+    },
+    {
+      "path": "docs/pixel2/runs/smoke-v4/metadata.json",
+      "git_blob_sha": "7972f61d9913481ca4ca05ef4c425f7ef647fed4",
+      "bytes": 1062
+    },
+    {
+      "path": "docs/pixel2/runs/smoke-v4/metrics.csv",
+      "git_blob_sha": "f3fc8decfe4d86281b5f4d6c28cebcf08f26ef04",
+      "bytes": 17001
+    },
+    {
+      "path": "docs/pixel2/runs/smoke-v4/results.json",
+      "git_blob_sha": "1b209ec5d0b657e13d16897084816ba33eebb003",
+      "bytes": 50313
+    },
+    {
+      "path": "docs/pixel2/runs/test-01.md",
+      "git_blob_sha": "2a991785cc27dae265334f98548abda790e7741f",
+      "bytes": 1877
+    },
+    {
+      "path": "docs/pixel2/runs/test-02.md",
+      "git_blob_sha": "9ea121e29d6561e9ef1aaa8ae316bb8f4c0bc14c",
+      "bytes": 1081
+    },
+    {
+      "path": "docs/pixel2/runs/test-03.md",
+      "git_blob_sha": "0d85949610030cd0673253ccb074720ef90b8ee3",
+      "bytes": 4331
+    },
+    {
+      "path": "docs/pixel2/runs/test-04.md",
+      "git_blob_sha": "59b242a6b5e0cff575cc1c2ba10c788a0e1be589",
+      "bytes": 4360
+    },
+    {
+      "path": "docs/pixel2/runs/test-05.md",
+      "git_blob_sha": "ef12d9ae8e078a76c84bcd879192850a3910505f",
+      "bytes": 3238
+    },
+    {
+      "path": "docs/pixel2/runs/test-06.md",
+      "git_blob_sha": "127cc281addd36006a2f9d9f194135a87c9584b3",
+      "bytes": 2388
+    },
+    {
+      "path": "docs/pixel2/runs/test-07.md",
+      "git_blob_sha": "78a27213bbc567877d7c0e641a09ce7766ae4802",
+      "bytes": 1101
+    },
+    {
+      "path": "docs/pixel2/runs/test-08.md",
+      "git_blob_sha": "a3799003e6b1263758cc0c2f2b23be8001712d9e",
+      "bytes": 2405
+    },
+    {
+      "path": "docs/pixel2/runs/test-09.md",
+      "git_blob_sha": "3e3bb11e604a6c9e2245ec81b161bacdbafb3e50",
+      "bytes": 1017
+    },
+    {
+      "path": "docs/pixel2/runs/test-10.md",
+      "git_blob_sha": "8a26e361b578e8321dc7729024c4a3ea083e005c",
+      "bytes": 1082
+    },
+    {
+      "path": "docs/pixel2/runs/test-11.md",
+      "git_blob_sha": "a9abe92892a19da94cb8934b8da8f9fedad02a4b",
+      "bytes": 1176
+    },
+    {
+      "path": "docs/pixel2/runs/test-12.md",
+      "git_blob_sha": "48eaedf5d5c064010fb8aa7fc89e3c6957872025",
+      "bytes": 1309
+    },
+    {
+      "path": "docs/pixel2/runs/test-13.md",
+      "git_blob_sha": "22caea8517bfdca46722757905599b37d153e959",
+      "bytes": 1075
+    },
+    {
+      "path": "docs/pixel2/runs/test-14.md",
+      "git_blob_sha": "a5c1706eedc811cc2ab845515dd2f5ac2112c727",
+      "bytes": 1140
+    },
+    {
+      "path": "docs/pixel2/runs/test-15.md",
+      "git_blob_sha": "228f968e8a76acda748fdc5f737e5d4361cdcb19",
+      "bytes": 419
+    },
+    {
+      "path": "docs/pixel2/runs/test15-16-v1/logs.json",
+      "git_blob_sha": "775beff00e97932642b82fbc85f85778acadcf92",
+      "bytes": 1848
+    },
+    {
+      "path": "docs/pixel2/runs/test15-16-v1/metadata.json",
+      "git_blob_sha": "4959cc41fbfc79f705f1e81f9093ee6be83d109d",
+      "bytes": 612
+    },
+    {
+      "path": "docs/pixel2/runs/test2-v1/logs.json",
+      "git_blob_sha": "178bea2f986a5a360211644d6038b0c11b9651b1",
+      "bytes": 10133
+    },
+    {
+      "path": "docs/pixel2/runs/test2-v1/metadata.json",
+      "git_blob_sha": "9512dc7725a57d9ef018c01ea547b720c6bb5b2b",
+      "bytes": 1059
+    },
+    {
+      "path": "docs/pixel2/runs/test2-v1/metrics.csv",
+      "git_blob_sha": "c5ba8806880c9e95584fd00fe5473aed78bf85a5",
+      "bytes": 696
+    },
+    {
+      "path": "docs/pixel2/runs/test2-v1/results.json",
+      "git_blob_sha": "b0eb9322a0f51566d5ae500e50aaf57d245e4d0e",
+      "bytes": 3462
+    },
+    {
+      "path": "docs/pixel2/runs/test2-v1/throughput.svg",
+      "git_blob_sha": "103324256ca6c17f05d709ddf1808e5324765ddb",
+      "bytes": 3422
+    },
+    {
+      "path": "docs/pixel2/runs/test3-v3/agreement.svg",
+      "git_blob_sha": "cb9b4bd02243dec94e83377a1eae3422ca0fe07f",
+      "bytes": 3744
+    },
+    {
+      "path": "docs/pixel2/runs/test3-v3/kl.svg",
+      "git_blob_sha": "7d2e6b092d75cd30fd278122c082ef067619f2df",
+      "bytes": 3782
+    },
+    {
+      "path": "docs/pixel2/runs/test3-v3/logs.json",
+      "git_blob_sha": "6e032619db5f70929c5bde603a1127e69590219e",
+      "bytes": 9217
+    },
+    {
+      "path": "docs/pixel2/runs/test3-v3/metadata.json",
+      "git_blob_sha": "b90653a8e7b71977982c646ca14d15c8f696048f",
+      "bytes": 1017
+    },
+    {
+      "path": "docs/pixel2/runs/test3-v3/metrics.csv",
+      "git_blob_sha": "70a30a50d9d936aec6cb3391919ac76559c1ee81",
+      "bytes": 2491
+    },
+    {
+      "path": "docs/pixel2/runs/test3-v3/reconstruction.svg",
+      "git_blob_sha": "b31a76537d6a49a82536f3033e146c291764b567",
+      "bytes": 3789
+    },
+    {
+      "path": "docs/pixel2/runs/test3-v3/results.json",
+      "git_blob_sha": "427ab5403c89cda5869bbb3233b816740fd9b668",
+      "bytes": 6888
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v2/error.json",
+      "git_blob_sha": "e331969b1a82046053e44f85d85dd7372d2c0b68",
+      "bytes": 1187
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v2/logs.json",
+      "git_blob_sha": "c737929e152a9736f6ee6d7dc510694bdf83b5af",
+      "bytes": 5096
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v2/metadata.json",
+      "git_blob_sha": "d0bb3eede420f8c3c6d1ba96783b6d69803211c2",
+      "bytes": 826
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v2/results.json",
+      "git_blob_sha": "482ca44d7651ca5b5720af8fde7e99a10e9a4cd6",
+      "bytes": 1460
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v3/logs.json",
+      "git_blob_sha": "785be49a09594b41693596b09618bccaadb53b69",
+      "bytes": 33854
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v3/metadata.json",
+      "git_blob_sha": "010118f99b2e2ab31c3f3c6cd6ee593a9caa5561",
+      "bytes": 1498
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v3/metrics.csv",
+      "git_blob_sha": "b033b1459501d2fc2df5d0d927d73cee74279803",
+      "bytes": 2890
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v3/results.json",
+      "git_blob_sha": "ecbf0de38dc53bd6b05a2a138dd3b51aa055c39d",
+      "bytes": 12803
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v3/text-loss.svg",
+      "git_blob_sha": "30551d0e57dcebe5ead56c3de32d4489d47bfbde",
+      "bytes": 3739
+    },
+    {
+      "path": "docs/pixel2/runs/test4-v3/vision-loss.svg",
+      "git_blob_sha": "5d97d4ccbebbe4521fc4056900b4d77b2d6f6e8d",
+      "bytes": 2271
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v1/logs.json",
+      "git_blob_sha": "a181a1a6e1696d16866d5b3e3a53b6d7579a068a",
+      "bytes": 15134
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v1/metadata.json",
+      "git_blob_sha": "912c8851797fb0432c7a1e522eb98fa5e40a8147",
+      "bytes": 857
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v1/results.json",
+      "git_blob_sha": "e38a053caf03ee4c18a4dfc54491beb62dc88d8d",
+      "bytes": 1254
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v4/diagnostics.csv",
+      "git_blob_sha": "eb25208c84ec3a53df9574bad5a8b6fdb524351d",
+      "bytes": 2740
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v4/results.json",
+      "git_blob_sha": "a620c8a450aa98dc8223d5b89c74a8cdf681b34a",
+      "bytes": 16401
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v6/logs.json",
+      "git_blob_sha": "d696e1ab281a2545442d34ea4f70bef742044bd4",
+      "bytes": 26630
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v6/metadata.json",
+      "git_blob_sha": "5e5001b659ac9cd82bb39ffd5b43a903f4238d11",
+      "bytes": 1054
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v6/metrics.csv",
+      "git_blob_sha": "fd7edfea8f6197283d37988a7eaa5df88814110b",
+      "bytes": 990
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v6/results.json",
+      "git_blob_sha": "15f08ca62ffc7fc01ecde73885f418229113aa0b",
+      "bytes": 19749
+    },
+    {
+      "path": "docs/pixel2/runs/test5-standalone-v6/throughput.svg",
+      "git_blob_sha": "fcadba18d4e973f51129e4ec8ff5a724568b0ef3",
+      "bytes": 2956
+    },
+    {
+      "path": "docs/pixel2/runs/test6-standalone-v5/kl.svg",
+      "git_blob_sha": "325acda57eeae94954960142423a0d2dda1bb5e6",
+      "bytes": 2915
+    },
+    {
+      "path": "docs/pixel2/runs/test6-standalone-v5/logs.json",
+      "git_blob_sha": "b1370ec4562ca1cec99f454a333fdc3627413751",
+      "bytes": 130583
+    },
+    {
+      "path": "docs/pixel2/runs/test6-standalone-v5/metadata.json",
+      "git_blob_sha": "305e3e0f1aad7c53330501e9db2cc499dc725854",
+      "bytes": 974
+    },
+    {
+      "path": "docs/pixel2/runs/test6-standalone-v5/metrics.csv",
+      "git_blob_sha": "4945b1949173092808024909eb3542d1b20c1a89",
+      "bytes": 1774
+    },
+    {
+      "path": "docs/pixel2/runs/test6-standalone-v5/results.json",
+      "git_blob_sha": "e148251ca9e038e7ad8c2b00b51c2a43612b858b",
+      "bytes": 79371
+    },
+    {
+      "path": "docs/pixel2/runs/test6-standalone-v5/updates.csv",
+      "git_blob_sha": "107bf506b8462c1dd5b2f42c8def309bdff39ed0",
+      "bytes": 30223
+    },
+    {
+      "path": "docs/pixel2/runs/test7-v2/logs.json",
+      "git_blob_sha": "243ee0c04f4578e14ecc53fe05566647d49d3e51",
+      "bytes": 33873
+    },
+    {
+      "path": "docs/pixel2/runs/test7-v2/metadata.json",
+      "git_blob_sha": "d1a223bcd36630f72d45f448f020e0394697e6c4",
+      "bytes": 769
+    },
+    {
+      "path": "docs/pixel2/runs/test7-v2/metrics.csv",
+      "git_blob_sha": "b6405bcc6e50f9617a4afae00fa775bd07b6aba7",
+      "bytes": 2819
+    },
+    {
+      "path": "docs/pixel2/runs/test7-v2/results.json",
+      "git_blob_sha": "305a6b3d8cb616b76ec94d68b6fe0ec9852b59fc",
+      "bytes": 14567
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v4/logs.json",
+      "git_blob_sha": "e64a9c250497489c5b013769b857ab745469ba72",
+      "bytes": 2758
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v4/metadata.json",
+      "git_blob_sha": "4eba564a54b9aeab199619b296870fb981ae603e",
+      "bytes": 818
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v4/results.json",
+      "git_blob_sha": "2bd8fcab56478015936e252d536a4d11054511d6",
+      "bytes": 202
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v7/logs.json",
+      "git_blob_sha": "f60cf320d3b440d7a79506da80137c10cb8d647d",
+      "bytes": 79866
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v7/loss.svg",
+      "git_blob_sha": "d023c7f35ee0b06e2b5bb3fa8208ba454f28492e",
+      "bytes": 10476
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v7/metadata.json",
+      "git_blob_sha": "1d5a3afa378b4098fbbdd665909557687f6bb3c6",
+      "bytes": 617
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v7/metrics.csv",
+      "git_blob_sha": "d6ea6eb8fbcbee61c82156d82b67256aee5988be",
+      "bytes": 24717
+    },
+    {
+      "path": "docs/pixel2/runs/test8-v7/results.json",
+      "git_blob_sha": "688be534705f2b28e12160b785c75bd9b7cfb05b",
+      "bytes": 2612
+    },
+    {
+      "path": "docs/pixel2/runs/tests9-14-v1/layer-error.svg",
+      "git_blob_sha": "3b0c9bfc1152397a1d24b2e17e049785673749f5",
+      "bytes": 2770
+    },
+    {
+      "path": "docs/pixel2/runs/tests9-14-v1/layer-metrics.csv",
+      "git_blob_sha": "b9ca2c63ecaccf6253fb90ce3ee264a7f79f9118",
+      "bytes": 1441
+    },
+    {
+      "path": "docs/pixel2/runs/tests9-14-v1/logs.json",
+      "git_blob_sha": "a02cd38fc9c964ad7d0e3ede5cac18059e1fd69b",
+      "bytes": 17273
+    },
+    {
+      "path": "docs/pixel2/runs/tests9-14-v1/metadata.json",
+      "git_blob_sha": "c3a7da5bc71257fe5cf61d130bcfde22081fcfc4",
+      "bytes": 626
+    },
+    {
+      "path": "docs/pixel2/runs/tests9-14-v1/results.json",
+      "git_blob_sha": "67a29d12e5939be178a3ab055f70af3da75ab950",
+      "bytes": 10819
+    },
+    {
+      "path": "docs/pixel2/runs/throughput-benchmark/README.md",
+      "git_blob_sha": "a768c614385985b08431b47962c202475ffec5af",
+      "bytes": 1302
+    },
+    {
+      "path": "docs/pixel2/runs/throughput-benchmark/v1-version4/execution.log.txt",
+      "git_blob_sha": "56540ab624bd4ca3849a8d390786dcfc07aaed19",
+      "bytes": 4120
+    },
+    {
+      "path": "research/pixel2/runs/README.md",
+      "git_blob_sha": "523db8a150e1f4d4827efd0e55ffe017102d9cd2",
+      "bytes": 340
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v1/README.md",
+      "git_blob_sha": "2d5b6b9459c202da9843b8e8bf45a0c35882a059",
+      "bytes": 2276
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v1/cpu-validation-excerpt.txt",
+      "git_blob_sha": "a4f7a4c3826da0603d040e85251dbf14859b7f8d",
+      "bytes": 622
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v1/launch.json",
+      "git_blob_sha": "063702fc35408c3c1f914fb59ed357c3ea1d77a9",
+      "bytes": 1077
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v1/terminal-log.jsonl",
+      "git_blob_sha": "bcfad6bf2860543f454b3b0db7c4719d3f72b63f",
+      "bytes": 21395
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v2/README.md",
+      "git_blob_sha": "bf02506ba1b1741b3b6c2aad63e0a70cfc1b5f79",
+      "bytes": 3258
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v2/launch.json",
+      "git_blob_sha": "1ad7fc9f6bb8aa2ba02ef6c8ac385270031b73c9",
+      "bytes": 1044
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v2/observed-results.json",
+      "git_blob_sha": "5ec8109f1e11f64a54c558d0388c60f74be1a9c3",
+      "bytes": 44667
+    },
+    {
+      "path": "research/pixel2/runs/optimization-lab/v2/terminal-log.jsonl",
+      "git_blob_sha": "98e2bb6e946a8c23c4fc4c5555820a80b4b80ed3",
+      "bytes": 181712
+    },
+    {
+      "path": "research/pixel2/runs/prepared-cursor/cpu-v1/README.md",
+      "git_blob_sha": "795ade1fbfd5c7229c82e98ecf8d857d524eca53",
+      "bytes": 1596
+    },
+    {
+      "path": "research/pixel2/runs/prepared-cursor/cpu-v1/decision.md",
+      "git_blob_sha": "ced2c662d642209dc75bdc046aa6077ca9df2390",
+      "bytes": 1431
+    },
+    {
+      "path": "research/pixel2/runs/prepared-cursor/cpu-v1/execution.log.txt",
+      "git_blob_sha": "610e86b77380453bc271b91651de339e666764d7",
+      "bytes": 622
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v1/README.md",
+      "git_blob_sha": "8d9487920a904a70483c6eb19a7ecd35c6766b51",
+      "bytes": 1175
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v1/launch.json",
+      "git_blob_sha": "0d20364cdb960c46f8c9732958e896204a9ce8a6",
+      "bytes": 655
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v10/README.md",
+      "git_blob_sha": "418d9d40cd20de07234a520fe9da076562c2c39a",
+      "bytes": 629
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v10/launch.json",
+      "git_blob_sha": "30c4df75e778747fa010c97278b138ed05d16bb0",
+      "bytes": 404
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v2/README.md",
+      "git_blob_sha": "b363d831f3b019d0421bb806235c57c0e7e9cb95",
+      "bytes": 1572
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v2/launch.json",
+      "git_blob_sha": "8cf931cf3fe033e91d7c1da4240cf55bb76558d9",
+      "bytes": 414
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v2/observed-results.json",
+      "git_blob_sha": "ddf1a65b5ce3d56a7f06b10c82f898cdac9417e0",
+      "bytes": 32154
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v2/terminal-log.jsonl",
+      "git_blob_sha": "6d58944dcbbc3d6e8e9c930e02a89ef5261ecc6a",
+      "bytes": 162145
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v3/README.md",
+      "git_blob_sha": "df2171c21b8bd3ee81cfde462965197af4f8b497",
+      "bytes": 2448
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v3/launch.json",
+      "git_blob_sha": "649661b778b88dfb1195a81f72680672c107b63a",
+      "bytes": 499
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v3/observed-results.json",
+      "git_blob_sha": "e1475fda578988efbbc8824510c441572473bfc7",
+      "bytes": 40363
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v3/terminal-log.jsonl",
+      "git_blob_sha": "2ed376402ba3bdfc1a0b7bc7d97b4e913ba5a8b0",
+      "bytes": 210962
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v4/README.md",
+      "git_blob_sha": "73da82fcd76bb8005d50735ab2c75d8c038e8c9d",
+      "bytes": 1044
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v4/launch.json",
+      "git_blob_sha": "a25ecc6f5e5aac0f8dcb25b26c5e42bb9bf03405",
+      "bytes": 494
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v5/README.md",
+      "git_blob_sha": "b62628077858ff045618a85152cd658cd1fdc2fd",
+      "bytes": 614
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v5/launch.json",
+      "git_blob_sha": "7ace6bd6d547009f389eb6fa2204870a62915ce1",
+      "bytes": 403
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v6/README.md",
+      "git_blob_sha": "8c68373cf6678f27102d1bb0197db92e0d3b1da9",
+      "bytes": 1627
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v6/launch.json",
+      "git_blob_sha": "6ec3fe06f80fb3317a9241ca0435f13c4bc0a2d1",
+      "bytes": 408
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v6/observed-results.json",
+      "git_blob_sha": "9cfb73cc478fcedf75c71b75daca58fa63449c25",
+      "bytes": 86125
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v6/terminal-log.jsonl",
+      "git_blob_sha": "d7ea16da8de0281e2dafd968cd029f1bb6d6b3b3",
+      "bytes": 426882
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v7/README.md",
+      "git_blob_sha": "3205a139b0e0c53025fc385665152c9437aad540",
+      "bytes": 2043
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v7/launch.json",
+      "git_blob_sha": "06affe49fcc4becb66a6b48362f1dff952bf3ee9",
+      "bytes": 463
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v7/observed-results.json",
+      "git_blob_sha": "416aeac2f85ab7ac85157a060993511827dd5cae",
+      "bytes": 22535
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v7/terminal-log.jsonl",
+      "git_blob_sha": "487567687859ab006ec56e090b34f4bdfcd2c474",
+      "bytes": 267254
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v8/README.md",
+      "git_blob_sha": "f615b0f0e13259ae0a4948479a4f4584acbc986a",
+      "bytes": 1216
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v8/launch.json",
+      "git_blob_sha": "afdf8c6ace4b5de904c3462407ebce45ddec106c",
+      "bytes": 458
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v9/README.md",
+      "git_blob_sha": "8b604b3187b0b311f6aa9955128df0a9e59089dc",
+      "bytes": 626
+    },
+    {
+      "path": "research/pixel2/runs/qualification/v9/launch.json",
+      "git_blob_sha": "82e7d8686e638052081026775c69003cd9763c1b",
+      "bytes": 403
+    }
+  ],
+  "limitations": [
+    "Historical raw logs for Smoke V1/V2 and Test5 V4 not recovered; preserve contemporaneous reports/diagnostics, do not fabricate.",
+    "Numeric versionLabel lookups for qualification versions 1,2,4,5,8,9,10 rejected; cancellations recorded from existing confirmations. No execution output expected from queued stops.",
+    "Kaggle download returns temporary signed URLs, not bytes; container DNS cannot resolve kaggleusercontent.com. Separate per-rank metrics, GPU telemetry, traces, sample ledgers, and evaluation samples not present in GitHub remain in private versioned artifact inventories where available. Terminal logs and structured observed records preserved. No claim every output byte mirrored.",
+    "Weights, optimizer binaries, raw training records, signed URLs and credentials excluded from GitHub. No claim of full historical experiment coverage beyond registered evidence."
+  ]
+}

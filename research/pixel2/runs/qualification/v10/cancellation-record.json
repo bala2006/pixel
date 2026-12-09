@@ -1,0 +1,8 @@
+{
+  "qualification_version": 10,
+  "provider_status": "CANCEL_ACKNOWLEDGED",
+  "scope": "Retrospective record from archived cancellation confirmation; no raw execution log recovered; owner reported cancellation while queued",
+  "source": "research/pixel2/runs/qualification/v10/README.md",
+  "launch": "research/pixel2/runs/qualification/v10/launch.json",
+  "numeric_version_log_retrieval": "Kaggle connector versionLabel lookup rejected numeric labels; no synthetic terminal log created"
+}
