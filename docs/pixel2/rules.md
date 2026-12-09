@@ -70,7 +70,7 @@ Checkpoint cadence: schedule 15-minute local atomic full-state saves for active 
 - Compare against preregistered metrics/controls; record per-variant results, sample size, confidence intervals or their absence, compute spent, trade-offs, surprising failures and next action. No cherry-picking. Use immutable result files; corrections append a dated erratum referencing superseded record.
 - Validate JSON/CSV schema, file links, checkpoint/manifest IDs, counts, units and checksums where accessible; check no secrets or prohibited content before commit. Run tests when executable changes are made. State unrun checks; never say CI passed without result.
 - For reproducibility: independent fresh-process or notebook restore and replay of next batch/update, verify tolerance and exact artifacts; regenerate summary tables/plots from raw records. Track deviations in `REPRODUCE.md`. A single matching scalar or embedding is not full-state bitwise proof.
-- Commit source and evidence with meaningful messages referencing attempt/claim ID. Open PR targeting `pixel-2-research-plan`, review changes, merge only into that branch, verify merge SHA and update handoff. If already integrated, link existing commit. No default-branch changes or history rewrites.
+- Commit source and evidence with meaningful messages referencing attempt/claim ID. Open PR targeting `master`, review changes, verify merge SHA and update handoff. If already integrated, link existing commit. Remove redundant merged branches only after verifying ancestry. Preserve immutable experiment pins; no history rewrites.
 
 ## 6. Claim evidence and paper gate
 
