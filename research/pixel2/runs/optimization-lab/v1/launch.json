@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "experiment_id": "optimization-lab",
+  "attempt_id": "v1",
+  "provider": "Kaggle",
+  "kernel_id": 150728251,
+  "notebook_version": 1,
+  "notebook_url": "https://www.kaggle.com/code/sekhar826/pixel-2-optimization-lab-v1",
+  "source_commit": "2a6c0a9777a17f631035aa7d391712705ec2f69e",
+  "merged_commit": "f48ff594ca13c78e4b1060034de364fc0c4a8e4f",
+  "notebook_blob_sha": "b461beac1437483d84cd5d34d5ef1d2a4eaa20a4",
+  "source_roundtrip_match": true,
+  "requested_session_cap_seconds": 2700,
+  "requested_machine_shape": "NvidiaTeslaT4",
+  "observed_machine_shape": "NvidiaTeslaT4",
+  "actual_gpu_count": null,
+  "private": true,
+  "provider_status_at_check": "RUNNING",
+  "actual_training_progress": null,
+  "actual_gpu_metrics": null,
+  "production_authorized": false,
+  "prior_submission_rejection": {
+    "error": "Invalid slug: 'pixel-2-optimization-lab-v1'",
+    "kernel_id": null,
+    "version": null,
+    "disposition": "Corrected to owner-qualified slug; no provider session returned"
+  },
+  "old_throughput_v2_status": "CANCEL_ACKNOWLEDGED"
+}

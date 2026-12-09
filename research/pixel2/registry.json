@@ -338,9 +338,9 @@
       "id": "optimization-lab-v1",
       "experiment": "Consolidated optimization laboratory",
       "version": 1,
-      "status": "PREREGISTERED / NOT SUBMITTED",
-      "evidence": "research/pixel2/optimization-lab-plan.md",
-      "notes": "Source pin 2a6c0a9777a17f631035aa7d391712705ec2f69e; proposed private Kaggle notebook, 2700s session cap; no production promotion. Actual provider attempt metadata and results appended after submission."
+      "status": "RUNNING AT STATUS CHECK",
+      "evidence": "research/pixel2/runs/optimization-lab/v1/README.md",
+      "notes": "Kaggle kernel 150728251 version 1; exact code cell roundtrip matched, private NvidiaTeslaT4 setting, 2700s requested cap. GPU count, progress and performance not yet verified. Initial bare slug submission was rejected without a kernel ID; corrected owner-qualified slug accepted."
     }
   ]
 }
