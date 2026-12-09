@@ -82,3 +82,8 @@ def test_reuse_screening_same_inputs(monkeypatch):
     assert len(cases)==8
     assert max((r for r in cases if q.safe_result(r)),key=lambda r:r["supervised_tps"])["case"]["id"]=="chunked-b32"
     with pytest.raises(ValueError,match="inputs differ"):q.prior_reports(q.PRIOR,dict(previous["inputs"],data_sha256="wrong"))
+
+def test_continuation_notebook_compiles():
+    n=json.loads((Path(__file__).resolve().parents[2]/"experiments/pixel2/qualification-v3.ipynb").read_text())
+    for cell in n["cells"]:
+        if cell["cell_type"]=="code":compile("".join(cell["source"]),"qualification-v3","exec")
