@@ -7,6 +7,7 @@ For long streaming jobs a separate durable source cursor is still required.
 from __future__ import annotations
 from dataclasses import dataclass
 import hashlib, random, struct
+from copy import deepcopy
 from typing import Mapping, Sequence
 import torch
 
@@ -36,7 +37,7 @@ class BalancedCursor:
     def __init__(self,pools:Mapping[str,Sequence[dict]],batch_per_rank=16,world_size=2,seed=731827,base_index=0,held=(),state=None):
         if set(pools)!=set(DOMAINS) or batch_per_rank<len(DOMAINS) or world_size<1:
             raise ValueError("Invalid mixture dimensions")
-        self.pools={k:tuple(pools[k]) for k in DOMAINS}
+        self.pools={k:tuple(deepcopy(r) for r in pools[k]) for k in DOMAINS}
         self.batch=batch_per_rank;self.world=world_size;self.seed=seed;self.base_index=base_index
         seen={row_hash(r) for r in held}; identities={}
         for k in DOMAINS:
@@ -54,9 +55,16 @@ class BalancedCursor:
         if state is not None:
             if state.get("identity")!=self.identity:raise ValueError("Cursor identity mismatch")
             p=state.get("positions");s=state.get("step")
-            if type(s) is not int or s<0 or not isinstance(p,list) or len(p)!=len(DOMAINS) or any(type(x) is not int or x<0 or x>len(self.pools[k]) for k,x in zip(DOMAINS,p)) or sum(p)!=s*self.batch*self.world:
+            if type(s) is not int or s<0 or not isinstance(p,list) or len(p)!=len(DOMAINS) or any(type(x) is not int or x<0 or x>len(self.pools[k]) for k,x in zip(DOMAINS,p)) or p!=self._expected_positions(s):
                 raise ValueError("Invalid cursor state")
             self.positions=p.copy();self.step=s
+    def _expected_positions(self,step):
+        # Every rank-batch consumes base rows from every domain. The extras
+        # traverse a contiguous cyclic domain sequence across ranks and steps.
+        base,extra=divmod(self.batch,len(DOMAINS))
+        batches=step*self.world
+        cycles,remainder=divmod(batches*extra,len(DOMAINS))
+        return [batches*base+cycles+int(j<remainder) for j in range(len(DOMAINS))]
     def state_dict(self):
         return dict(identity=self.identity,positions=self.positions.copy(),step=self.step)
     def plan(self):
@@ -68,7 +76,7 @@ class BalancedCursor:
             for j,k in enumerate(DOMAINS):
                 count=base+int(j in extras);end=p[j]+count
                 if end>len(self.pools[k]):raise EOFError("Prepared pool exhausted: "+k)
-                rows.extend(self.pools[k][p[j]:end]);p[j]=end
+                rows.extend(deepcopy(self.pools[k][p[j]:end]));p[j]=end
             random.Random(self.seed+self.world*(self.base_index+self.step)+rank).shuffle(rows)
             batches.append(tuple(rows))
         return PlannedBatch(self.step,tuple(self.positions),tuple(p),tuple(batches))

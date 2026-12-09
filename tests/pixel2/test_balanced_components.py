@@ -25,6 +25,37 @@ class BalancedTests(unittest.TestCase):
         self.assertEqual(c.step,0)
         a=BalancedCursor(pools());state=a.state_dict();state["step"]=1
         with self.assertRaises(ValueError):BalancedCursor(pools(),state=state)
+    def test_restore_rejects_redistributed_domain_positions(self):
+        c=BalancedCursor(pools())
+        c.commit(c.plan())
+        state=c.state_dict()
+        state["positions"][0]-=1
+        state["positions"][1]+=1
+        # Total consumed rows is unchanged but the per-domain replay is wrong.
+        with self.assertRaises(ValueError):
+            BalancedCursor(pools(),state=state)
+    def test_cursor_counts_match_all_batch_sizes(self):
+        for batch in range(7,49):
+            for world in (1,2,3):
+                p={k:[dict(kind=k,ids=[1,3+1000*j+i,2],start=i%2) for i in range(160)] for j,k in enumerate(DOMAINS)}
+                c=BalancedCursor(p,batch_per_rank=batch,world_size=world)
+                for _ in range(5):
+                    c.commit(c.plan())
+                    self.assertEqual(c.state_dict()["positions"],c._expected_positions(c.step))
+                restored=BalancedCursor(p,batch_per_rank=batch,world_size=world,state=c.state_dict())
+                self.assertEqual(restored.plan(),c.plan())
+    def test_mutated_input_or_issued_plan_cannot_rewrite_pool(self):
+        p=pools()
+        c=BalancedCursor(p)
+        original=c.plan()
+        p["fineweb"][0]["ids"][1]=65535
+        self.assertEqual(c.plan(),original)
+        issued=c.plan()
+        issued.rank_rows[0][0]["ids"][1]=65535
+        with self.assertRaises(ValueError):
+            c.commit(issued)
+        self.assertEqual(c.step,0)
+        self.assertEqual(c.plan(),original)
     def test_overlap(self):
         p=pools();p["qa"][0]["ids"]=p["story"][0]["ids"]
         with self.assertRaises(ValueError):BalancedCursor(p)
