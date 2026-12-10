@@ -526,6 +526,14 @@
       "status": "ERROR / BUFFERED RECOVERY PASS / QUALITY PASS / SIXTH REMOTE RELEASE DEADLINE FAIL",
       "evidence": "research/pixel2/runs/guarded-foundation/v3/README.md",
       "notes": "Owner authorized immediate retry. Reuse verified V17 step11922 and existing QA panel/baseline. Migrate without training; freeze three future batches and complete cursor states; verify independent full replay. Same loss/QA gates and <=900s remote releases. Source 83aeda040943fdb3e47528c14579233966a20c9b; 28800s cap. Kaggle kernel150752625 version18; source cells match canonical notebook. CPU CI48391551059 passed, PR25 merged. Private NvidiaTeslaT4 requested, 28800s requested timeout, 28560s internal budget. GPU migration/recovery and actual runtime unverified. Kaggle V18 203 updates step11922→12125,738766 supervised tokens, four quality gates passed, eight exact replay records passed, zero natural retries. Five verified releases, v5 step12062 last fully verified (512783 tokens); v6 step12125 later Ready in dataset14214234 but bytes unverified, missed deadline. Stop as designed; do not rerun before verifying v6. No further launch."
+    },
+    {
+      "id": "guarded-foundation-v4",
+      "experiment": "Eight-hour V18 continuation with flat independently verified checkpoint parts",
+      "version": 4,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/guarded-foundation/v4/README.md",
+      "notes": "Owner authorized continuation. Verify V18 late-ready v6 step12125, fallback to v5 step12062 only if verification fails. Retain buffered iterator and frozen QA panel. New flat part publication, strict <=900s remote verification. Source 88092eb040ffec9488376f4533c310752b782b7e; 28800s requested cap."
     }
   ]
 }
