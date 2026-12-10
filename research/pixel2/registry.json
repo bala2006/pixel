@@ -555,9 +555,17 @@
       "id": "guarded-foundation-v4-retry-v22",
       "experiment": "Eight-hour V18 continuation with flat independently verified checkpoint parts (queued retry)",
       "version": 22,
-      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "status": "CANCELLED / USER STOPPED WHILE QUEUED",
       "evidence": "research/pixel2/runs/guarded-foundation/v4-retry-v22/README.md",
-      "notes": "Owner authorized retry after V21 queued cancellation. Same pinned notebook/source 88092eb040ffec9488376f4533c310752b782b7e; CPU CI48511186887 passed. Preferred step12125 after independent byte verification; fallback step12062. Requested 28800s cap, <=900s verified releases. Actual GPU allocation and recovery pending."
+      "notes": "Owner authorized retry after V21 queued cancellation. Same pinned notebook/source 88092eb040ffec9488376f4533c310752b782b7e; CPU CI48511186887 passed. Preferred step12125 after independent byte verification; fallback step12062. Requested 28800s cap, <=900s verified releases. Actual GPU allocation and recovery pending. Kaggle V22 CANCEL_ACKNOWLEDGED; GPU quota unchanged at 64574.289370500s used, zero reserved. Evidence dataset lookup denied, absence not independently verified."
+    },
+    {
+      "id": "guarded-foundation-v4-retry-v23",
+      "experiment": "Eight-hour V18 continuation with flat independently verified checkpoint parts (queued retry)",
+      "version": 23,
+      "status": "RUNNING AT STATUS CHECK",
+      "evidence": "research/pixel2/runs/guarded-foundation/v4-retry-v23/README.md",
+      "notes": "Owner authorized retry after V22 queued cancellation. Same pinned notebook/source 88092eb040ffec9488376f4533c310752b782b7e; CPU CI48511186887 passed. Preferred step12125 after independent byte verification; fallback step12062. Requested 28800s cap, <=900s verified releases. Kaggle reports RUNNING; actual GPU allocation and recovery pending."
     }
   ]
 }
