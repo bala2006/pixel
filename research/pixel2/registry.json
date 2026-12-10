@@ -566,6 +566,14 @@
       "status": "ERROR / PARENT VALIDATION REJECTED BOTH / ZERO UPDATES",
       "evidence": "research/pixel2/runs/guarded-foundation/v4-retry-v23/README.md",
       "notes": "Owner authorized retry after V22 queued cancellation. Same pinned notebook/source 88092eb040ffec9488376f4533c310752b782b7e; CPU CI48511186887 passed. Preferred step12125 after independent byte verification; fallback step12062. Requested 28800s cap, <=900s verified releases. Kaggle reports RUNNING; actual GPU allocation and recovery pending. V23 quota delta138.549s, zero updates. Both v6/v5 rejected ValueError. Static inspection identifies unconditional quality-summary vs stage-tagged event mismatch if reached; exact rejection line suppressed. Old dataset v5/v6 still Ready; no evidence of corruption. New publisher not exercised."
+    },
+    {
+      "id": "guarded-foundation-v4-retry-v24",
+      "experiment": "Eight-hour V18 continuation after parent envelope repair",
+      "version": 24,
+      "status": "PREREGISTERED / NOT SUBMITTED",
+      "evidence": "research/pixel2/runs/guarded-foundation/v4-retry-v24/README.md",
+      "notes": "Owner authorized retry. V23 zero updates, quality event envelope mismatch corrected; phase-specific diagnostics. Source 150d15c89d711e5bf42d3fdd6bafedafd23f85dc; unchanged iterator, flat publication, strict payload and byte/replay checks, preferred step12125 fallback step12062. 28800s cap."
     }
   ]
 }
