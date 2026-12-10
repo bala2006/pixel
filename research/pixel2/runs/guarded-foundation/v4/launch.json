@@ -1,0 +1,28 @@
+{
+  "kernel_id": 150752625,
+  "version": 19,
+  "provider_status": null,
+  "source_commit": "88092eb040ffec9488376f4533c310752b782b7e",
+  "merge_commit": "40364945eda33506c0e9c92760468a6b66aced3a",
+  "ci_workflow": 48511186887,
+  "source_roundtrip_match": true,
+  "requested_session_timeout_seconds": 28800,
+  "internal_budget_seconds": 28560,
+  "release_interval_seconds": 900,
+  "requested_machine_shape": "NvidiaTeslaT4",
+  "actual_gpu_count": null,
+  "private": true,
+  "preferred_parent": {
+    "step": 12125,
+    "dataset": "sekhar826/pixel-2-guarded-foundation-v3-evidence/6",
+    "sha256": "b64d5bf1bc7b1079f160ea39134bafcfc91fc5d1b26ddd012288cf081d37932c",
+    "byte_verification_pending": true
+  },
+  "fallback_parent": {
+    "step": 12062,
+    "dataset": "sekhar826/pixel-2-guarded-foundation-v3-evidence/5",
+    "sha256": "f0a379b70b9b2bd3e5573c01b3769d715f8289a9722d5440715204deab693209"
+  },
+  "quota_before_seconds": 43425.7106295,
+  "production_authorized": true
+}

@@ -531,9 +531,9 @@
       "id": "guarded-foundation-v4",
       "experiment": "Eight-hour V18 continuation with flat independently verified checkpoint parts",
       "version": 4,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
       "evidence": "research/pixel2/runs/guarded-foundation/v4/README.md",
-      "notes": "Owner authorized continuation. Verify V18 late-ready v6 step12125, fallback to v5 step12062 only if verification fails. Retain buffered iterator and frozen QA panel. New flat part publication, strict <=900s remote verification. Source 88092eb040ffec9488376f4533c310752b782b7e; 28800s requested cap."
+      "notes": "Owner authorized continuation. Verify V18 late-ready v6 step12125, fallback to v5 step12062 only if verification fails. Retain buffered iterator and frozen QA panel. New flat part publication, strict <=900s remote verification. Source 88092eb040ffec9488376f4533c310752b782b7e; 28800s requested cap. Kaggle kernel150752625 version19; canonical notebook cells match. CI48511186887 passed, PR26 merged. Requested NvidiaTeslaT4, 28800s timeout, 28560s internal budget. Actual parent recovery, GPU allocation and flat remote publication timing pending."
     }
   ]
 }
