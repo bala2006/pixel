@@ -8,6 +8,7 @@ from lab_runner import prepare,case,changed,safe_result
 from pixel2.research.recorder import atomic_json
 from pixel2.research.flat_release import publish,INTERVAL
 from pixel2.quality_guard import retention_failures
+from pixel2.research.parent_quality import validate_parent_quality
 
 DATA_SHA="710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379"
 MANIFEST_SHA="5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588"
@@ -124,19 +125,27 @@ def run():
         atomic_json(inputs,inp)
         old=work/"v18";current=None;chosen=None
         for version,idx,step,sha in ((6,4,12125,"b64d5bf1bc7b1079f160ea39134bafcfc91fc5d1b26ddd012288cf081d37932c"),(5,3,12062,"f0a379b70b9b2bd3e5573c01b3769d715f8289a9722d5440715204deab693209")):
+            phase="download"
             try:
                 shutil.rmtree(old,ignore_errors=True);old.mkdir()
                 cli(["datasets","download","-d","sekhar826/pixel-2-guarded-foundation-v3-evidence/"+str(version),"-p",str(old),"--unzip","-o"],min(start+680,end-180),240)
+                phase="expanded_manifest_bytes"
                 mf=json.loads((old/"release/release-manifest.json").read_text());verify_expanded(old/"release",mf)
+                phase="release_identity"
                 if mf["sequence"]!=version or mf["checkpoint_sha256"]!=sha:raise ValueError("V18 release identity")
+                phase="checkpoint_load_and_identity"
                 path=old/"release/checkpoint";state,entry=load_latest(path)
                 if entry["sha256"]!=sha or entry["step"]!=step or state["identity"]["source"]!=training_source:raise ValueError("V18 checkpoint identity")
+                phase="buffered_cursor"
                 if state["dataset_cursor"]["schema"]!="buffered-raw-offset-v2" or not state["dataset_cursor"]["queue"]:raise ValueError("Missing buffered iterator")
                 del state
+                phase="quality_summary_payload"
                 q=json.loads((old/"release/evidence"/("segment-%03d-live"%idx)/"quality-summary.json").read_text())
-                if q!=prior["segments"][idx-1] or not q["retention_pass"] or not q["live_exact_replay_pass"]:raise ValueError("V18 quality record")
+                validate_parent_quality(q,prior["segments"][idx-1],step,sha)
+                phase="exact_replay_reference"
                 ref=old/"release/evidence"/("segment-%03d-live"%idx)/"expected-live-replay.json"
                 if json.loads(ref.read_text())!=prior["reference_records"][idx]["records"]:raise ValueError("V18 reference mismatch")
+                phase="frozen_qa_panel"
                 panel=root/"qa-panel.json";qa_baseline=root/"qa-baseline.json";expected=root/"initial-expected-live-replay.json"
                 for name,out in (("qa-panel.json",panel),("qa-baseline.json",qa_baseline)):
                     shutil.copyfile(old/"release/evidence"/name,out)
@@ -146,7 +155,7 @@ def run():
                 emit("resume_parent_verified",**chosen,verification="FULL_BYTES_VERIFIED",training_source=training_source,execution_source=source)
                 break
             except (OSError,ValueError,KeyError,RuntimeError,TimeoutError,subprocess.SubprocessError) as e:
-                emit("resume_parent_rejected",version=version,error_type=type(e).__name__)
+                emit("resume_parent_rejected",version=version,phase=phase,error_type=type(e).__name__,reason=str(e) if phase=="quality_summary_payload" and isinstance(e,ValueError) and str(e) in {"quality_event_envelope","quality_payload_mismatch","quality_checkpoint_identity","quality_gate_not_passed"} else None)
         if current is None:raise RuntimeError("Neither V18 checkpoint could be verified")
         parent=dict(kind="verified_candidate",sha256=chosen["sha256"],dataset="sekhar826/pixel-2-guarded-foundation-v3-evidence/"+str(chosen["version"]),step=chosen["step"],original_parent=parent)
         atomic_json(root/"resume-parent.json",chosen)
