@@ -571,9 +571,9 @@
       "id": "guarded-foundation-v4-retry-v24",
       "experiment": "Eight-hour V18 continuation after parent envelope repair",
       "version": 24,
-      "status": "PREREGISTERED / NOT SUBMITTED",
+      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
       "evidence": "research/pixel2/runs/guarded-foundation/v4-retry-v24/README.md",
-      "notes": "Owner authorized retry. V23 zero updates, quality event envelope mismatch corrected; phase-specific diagnostics. Source 150d15c89d711e5bf42d3fdd6bafedafd23f85dc; unchanged iterator, flat publication, strict payload and byte/replay checks, preferred step12125 fallback step12062. 28800s cap."
+      "notes": "Owner authorized retry. V23 zero updates, quality event envelope mismatch corrected; phase-specific diagnostics. Source 150d15c89d711e5bf42d3fdd6bafedafd23f85dc; unchanged iterator, flat publication, strict payload and byte/replay checks, preferred step12125 fallback step12062. 28800s cap. Kaggle accepted version24, canonical source roundtrip matched. CPU CI48525527870 passed, PR27 merged. Parent re-verification and actual GPU allocation pending."
     }
   ]
 }
