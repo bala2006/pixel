@@ -5,3 +5,7 @@ Source 150d15c89d711e5bf42d3fdd6bafedafd23f85dc. [Plan](../../../v23-parent-enve
 ## Submission
 
 Kaggle accepted kernel150752625 version24. Status not yet reported. Canonical notebook cells match. CPU CI48525527870 passed, PR27 merged. Actual GPU allocation, checkpoint verification and sustained training pending.
+
+## Cancellation
+
+Provider CANCEL_ACKNOWLEDGED, no logs, GPU quota unchanged. No new runtime error evidenced. Evidence dataset lookup denied, absence not independently verified. Same corrected notebook retried as V25.
