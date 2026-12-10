@@ -563,9 +563,9 @@
       "id": "guarded-foundation-v4-retry-v23",
       "experiment": "Eight-hour V18 continuation with flat independently verified checkpoint parts (queued retry)",
       "version": 23,
-      "status": "RUNNING AT STATUS CHECK",
+      "status": "ERROR / PARENT VALIDATION REJECTED BOTH / ZERO UPDATES",
       "evidence": "research/pixel2/runs/guarded-foundation/v4-retry-v23/README.md",
-      "notes": "Owner authorized retry after V22 queued cancellation. Same pinned notebook/source 88092eb040ffec9488376f4533c310752b782b7e; CPU CI48511186887 passed. Preferred step12125 after independent byte verification; fallback step12062. Requested 28800s cap, <=900s verified releases. Kaggle reports RUNNING; actual GPU allocation and recovery pending."
+      "notes": "Owner authorized retry after V22 queued cancellation. Same pinned notebook/source 88092eb040ffec9488376f4533c310752b782b7e; CPU CI48511186887 passed. Preferred step12125 after independent byte verification; fallback step12062. Requested 28800s cap, <=900s verified releases. Kaggle reports RUNNING; actual GPU allocation and recovery pending. V23 quota delta138.549s, zero updates. Both v6/v5 rejected ValueError. Static inspection identifies unconditional quality-summary vs stage-tagged event mismatch if reached; exact rejection line suppressed. Old dataset v5/v6 still Ready; no evidence of corruption. New publisher not exercised."
     }
   ]
 }

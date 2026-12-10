@@ -1,0 +1,136 @@
+{"stream_name":"stderr","time":8.648546626,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name":"stderr","time":8.648596046,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name":"stderr","time":8.648622325,"data":"0.00s - to python to disable frozen modules.\n"}
+{"stream_name":"stderr","time":8.648627591,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name":"stderr","time":9.248704146,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name":"stderr","time":9.248736573,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name":"stderr","time":9.248745916,"data":"0.00s - to python to disable frozen modules.\n"}
+{"stream_name":"stderr","time":9.248748904,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name":"stderr","time":10.410351424,"data":"hint: Using 'master' as the name for the initial branch. This default branch name\n"}
+{"stream_name":"stderr","time":10.410379408,"data":"hint: is subject to change. To configure the initial branch name to use in all\n"}
+{"stream_name":"stderr","time":10.410385541,"data":"hint: of your new repositories, which will suppress this warning, call:\n"}
+{"stream_name":"stderr","time":10.410390015,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.410393658,"data":"hint: \tgit config --global init.defaultBranch <name>\n"}
+{"stream_name":"stderr","time":10.410397925,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.410401396,"data":"hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n"}
+{"stream_name":"stderr","time":10.410406816,"data":"hint: 'development'. The just-created branch can be renamed via this command:\n"}
+{"stream_name":"stderr","time":10.410414558,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.410417133,"data":"hint: \tgit branch -m <name>\n"}
+{"stream_name":"stdout","time":10.414863897,"data":"Initialized empty Git repository in /tmp/pixel2-qualification-source/.git/\n"}
+{"stream_name":"stderr","time":10.613060833,"data":"hint: Using 'master' as the name for the initial branch. This default branch name\n"}
+{"stream_name":"stderr","time":10.61308154,"data":"hint: is subject to change. To configure the initial branch name to use in all\n"}
+{"stream_name":"stderr","time":10.613084855,"data":"hint: of your new repositories, which will suppress this warning, call:\n"}
+{"stream_name":"stderr","time":10.613103664,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.613108032,"data":"hint: \tgit config --global init.defaultBranch <name>\n"}
+{"stream_name":"stderr","time":10.613112454,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.613116152,"data":"hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n"}
+{"stream_name":"stderr","time":10.613120237,"data":"hint: 'development'. The just-created branch can be renamed via this command:\n"}
+{"stream_name":"stderr","time":10.613124356,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.613127872,"data":"hint: \tgit branch -m <name>\n"}
+{"stream_name":"stderr","time":10.613131643,"data":"\n"}
+{"stream_name":"stderr","time":10.613135100000001,"data":"hint: Using 'master' as the name for the initial branch. This default branch name\n"}
+{"stream_name":"stderr","time":10.613138824,"data":"hint: is subject to change. To configure the initial branch name to use in all\n"}
+{"stream_name":"stderr","time":10.613152278,"data":"hint: of your new repositories, which will suppress this warning, call:\n"}
+{"stream_name":"stderr","time":10.613156396,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.613160564,"data":"hint: \tgit config --global init.defaultBranch <name>\n"}
+{"stream_name":"stderr","time":10.613164525,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.613168403,"data":"hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\n"}
+{"stream_name":"stderr","time":10.61317268,"data":"hint: 'development'. The just-created branch can be renamed via this command:\n"}
+{"stream_name":"stderr","time":10.613176488,"data":"hint: \n"}
+{"stream_name":"stderr","time":10.613180343,"data":"hint: \tgit branch -m <name>\n"}
+{"stream_name":"stdout","time":10.617255244999999,"data":"Initialized empty Git repository in /tmp/pixel2-qualification-source/.git/\n"}
+{"stream_name":"stderr","time":11.269135775,"data":"From https://github.com/bala2006/pixel\n"}
+{"stream_name":"stderr","time":11.269162352,"data":" * branch            88092eb040ffec9488376f4533c310752b782b7e -> FETCH_HEAD\n"}
+{"stream_name":"stderr","time":11.406705449,"data":"HEAD is now at 88092eb Use portable streaming gzip writer for opaque evidence archives\n"}
+{"stream_name":"stderr","time":11.471282769,"data":"From https://github.com/bala2006/pixel\n"}
+{"stream_name":"stderr","time":11.471315749,"data":" * branch            88092eb040ffec9488376f4533c310752b782b7e -> FETCH_HEAD\n"}
+{"stream_name":"stderr","time":11.471327664,"data":"HEAD is now at 88092eb Use portable streaming gzip writer for opaque evidence archives\n"}
+{"stream_name":"stderr","time":11.47133064,"data":"\n"}
+{"stream_name":"stderr","time":11.471332917,"data":"From https://github.com/bala2006/pixel\n"}
+{"stream_name":"stderr","time":11.471340151,"data":" * branch            88092eb040ffec9488376f4533c310752b782b7e -> FETCH_HEAD\n"}
+{"stream_name":"stderr","time":11.471342636,"data":"HEAD is now at 88092eb Use portable streaming gzip writer for opaque evidence archives\n"}
+{"stream_name":"stdout","time":18.030439047,"data":"{\"stage\": \"input_preflight\", \"mount_present\": true}\n"}
+{"stream_name":"stdout","time":18.030768478,"data":"{\"stage\": \"input_retrieval_start\", \"method\": \"dataset_v3\", \"timeout_seconds\": 132}\n"}
+{"stream_name":"stdout","time":18.232698783,"data":"{\"stage\": \"input_preflight\", \"mount_present\": true}\n"}
+{"stream_name":"stdout","time":18.232829579,"data":"{\"stage\": \"input_retrieval_start\", \"method\": \"dataset_v3\", \"timeout_seconds\": 132}\n"}
+{"stream_name":"stdout","time":34.502185599,"data":"{\"stage\": \"input_retrieval_complete\", \"method\": \"dataset_v3\", \"elapsed_s\": 16.470918437999984}\n"}
+{"stream_name":"stdout","time":34.704964349,"data":"{\"stage\": \"input_retrieval_complete\", \"method\": \"dataset_v3\", \"elapsed_s\": 16.470918437999984}\n"}
+{"stream_name":"stdout","time":40.123290893,"data":"{\"stage\": \"parent_found\", \"method\": \"dataset_v3\", \"bytes\": 1971392075}\n"}
+{"stream_name":"stdout","time":40.123672971,"data":"{\"stage\": \"input_retrieval_start\", \"method\": \"smoke_prepared.json\", \"timeout_seconds\": 100}\n"}
+{"stream_name":"stdout","time":40.325754311,"data":"{\"stage\": \"parent_found\", \"method\": \"dataset_v3\", \"bytes\": 1971392075}\n"}
+{"stream_name":"stdout","time":40.325786835,"data":"{\"stage\": \"input_retrieval_start\", \"method\": \"smoke_prepared.json\", \"timeout_seconds\": 100}\n"}
+{"stream_name":"stdout","time":41.392280536,"data":"{\"stage\": \"input_retrieval_complete\", \"method\": \"smoke_prepared.json\", \"elapsed_s\": 1.2682003350000173}\n"}
+{"stream_name":"stdout","time":41.392330917,"data":"{\"stage\": \"input_retrieval_start\", \"method\": \"smoke_data-manifest.json\", \"timeout_seconds\": 100}\n"}
+{"stream_name":"stdout","time":41.596278787,"data":"{\"stage\": \"input_retrieval_complete\", \"method\": \"smoke_prepared.json\", \"elapsed_s\": 1.2682003350000173}\n"}
+{"stream_name":"stdout","time":41.596302453,"data":"{\"stage\": \"input_retrieval_start\", \"method\": \"smoke_data-manifest.json\", \"timeout_seconds\": 100}\n"}
+{"stream_name":"stdout","time":42.208735524,"data":"{\"stage\": \"input_retrieval_complete\", \"method\": \"smoke_data-manifest.json\", \"elapsed_s\": 0.8165762159999872}\n"}
+{"stream_name":"stdout","time":42.410978393,"data":"{\"stage\": \"input_retrieval_complete\", \"method\": \"smoke_data-manifest.json\", \"elapsed_s\": 0.8165762159999872}\n"}
+{"stream_name":"stdout","time":43.258226714,"data":"{\"stage\": \"inputs_verified\", \"parent\": \"/tmp/pixel2-lab-inputs/dataset_v3/checkpoint-step-000000011886-2b25421bccdf.pt\", \"parent_sha256\": \"2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952\", \"data\": \"/tmp/pixel2-lab-inputs/prepared/pixel2-balanced-ddp-smoke/prepared.json\", \"data_sha256\": \"710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379\", \"manifest_sha256\": \"5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588\", \"source\": \"88092eb040ffec9488376f4533c310752b782b7e\", \"pool_counts\": {\"fineweb\": 512, \"story\": 512, \"qa\": 3600, \"math\": 512, \"science\": 512, \"code\": 512, \"reasoning\": 512}, \"held\": 272, \"scope\": \"Full parent SHA and prepared manifest row hashes; prepared whole-file SHA recorded, not independently pinned\"}\n"}
+{"stream_name":"stdout","time":43.46078608,"data":"{\"stage\": \"inputs_verified\", \"parent\": \"/tmp/pixel2-lab-inputs/dataset_v3/checkpoint-step-000000011886-2b25421bccdf.pt\", \"parent_sha256\": \"2b25421bccdfdc91e426d6f73cc82c8a03db7284b3e485ceb2f8541156bde952\", \"data\": \"/tmp/pixel2-lab-inputs/prepared/pixel2-balanced-ddp-smoke/prepared.json\", \"data_sha256\": \"710763ca0bd2e9934a7cb4d4df7e6d3aacc2bcf8d6b6c4d52c4fb8df4e9a0379\", \"manifest_sha256\": \"5c6558072e84ae45970d6a040b3fd73a18d1254c8521f2d8c3351816ae273588\", \"source\": \"88092eb040ffec9488376f4533c310752b782b7e\", \"pool_counts\": {\"fineweb\": 512, \"story\": 512, \"qa\": 3600, \"math\": 512, \"science\": 512, \"code\": 512, \"reasoning\": 512}, \"held\": 272, \"scope\": \"Full parent SHA and prepared manifest row hashes; prepared whole-file SHA recorded, not independently pinned\"}\n"}
+{"stream_name":"stdout","time":82.177450749,"data":"{\"stage\": \"resume_parent_rejected\", \"version\": 6, \"error_type\": \"ValueError\"}\n"}
+{"stream_name":"stdout","time":82.380950632,"data":"{\"stage\": \"resume_parent_rejected\", \"version\": 6, \"error_type\": \"ValueError\"}\n"}
+{"stream_name":"stdout","time":128.405919087,"data":"{\"stage\": \"resume_parent_rejected\", \"version\": 5, \"error_type\": \"ValueError\"}\n"}
+{"stream_name":"stdout","time":128.410022107,"data":"{\"stage\": \"fatal\", \"error_type\": \"RuntimeError\", \"reason\": \"Neither V18 checkpoint could be verified\"}\n"}
+{"stream_name":"stderr","time":128.410653274,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":128.411104328,"data":"  File \"/tmp/pixel2-qualification-source/experiments/pixel2/guarded_foundation_v4_runner.py\", line 204, in <module>\n"}
+{"stream_name":"stderr","time":128.411126552,"data":"    if __name__==\"__main__\":run()\n"}
+{"stream_name":"stderr","time":128.411133171,"data":"                            ~~~^^\n"}
+{"stream_name":"stderr","time":128.411138519,"data":"  File \"/tmp/pixel2-qualification-source/experiments/pixel2/guarded_foundation_v4_runner.py\", line 150, in run\n"}
+{"stream_name":"stderr","time":128.411155787,"data":"    if current is None:raise RuntimeError(\"Neither V18 checkpoint could be verified\")\n"}
+{"stream_name":"stderr","time":128.411160414,"data":"                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":128.411164236,"data":"RuntimeError: Neither V18 checkpoint could be verified\n"}
+{"stream_name":"stdout","time":128.611429545,"data":"{\"stage\": \"resume_parent_rejected\", \"version\": 5, \"error_type\": \"ValueError\"}\n"}
+{"stream_name":"stdout","time":128.611455862,"data":"{\"stage\": \"fatal\", \"error_type\": \"RuntimeError\", \"reason\": \"Neither V18 checkpoint could be verified\"}\n"}
+{"stream_name":"stderr","time":128.612480369,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":128.612499478,"data":"  File \"/tmp/pixel2-qualification-source/experiments/pixel2/guarded_foundation_v4_runner.py\", line 204, in <module>\n"}
+{"stream_name":"stderr","time":128.612503401,"data":"    if __name__==\"__main__\":run()\n"}
+{"stream_name":"stderr","time":128.612505921,"data":"                            ~~~^^\n"}
+{"stream_name":"stderr","time":128.612508265,"data":"  File \"/tmp/pixel2-qualification-source/experiments/pixel2/guarded_foundation_v4_runner.py\", line 150, in run\n"}
+{"stream_name":"stderr","time":128.612510702,"data":"    if current is None:raise RuntimeError(\"Neither V18 checkpoint could be verified\")\n"}
+{"stream_name":"stderr","time":128.612513042,"data":"                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":128.612515454,"data":"RuntimeError: Neither V18 checkpoint could be verified\n"}
+{"stream_name":"stderr","time":128.612517688,"data":"\n"}
+{"stream_name":"stderr","time":128.612519853,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":128.612522209,"data":"  File \"/tmp/pixel2-qualification-source/experiments/pixel2/guarded_foundation_v4_runner.py\", line 204, in <module>\n"}
+{"stream_name":"stderr","time":128.612541013,"data":"    if __name__==\"__main__\":run()\n"}
+{"stream_name":"stderr","time":128.612545212,"data":"                            ~~~^^\n"}
+{"stream_name":"stderr","time":128.612548949,"data":"  File \"/tmp/pixel2-qualification-source/experiments/pixel2/guarded_foundation_v4_runner.py\", line 150, in run\n"}
+{"stream_name":"stderr","time":128.612552958,"data":"    if current is None:raise RuntimeError(\"Neither V18 checkpoint could be verified\")\n"}
+{"stream_name":"stderr","time":128.612556879,"data":"                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":128.612560764,"data":"RuntimeError: Neither V18 checkpoint could be verified\n"}
+{"stream_name":"stderr","time":131.610952235,"data":"Traceback (most recent call last):\n"}
+{"stream_name":"stderr","time":131.611738925,"data":"  File \"<string>\", line 1, in <module>\n"}
+{"stream_name":"stderr","time":131.611766763,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=28800)\n"}
+{"stream_name":"stderr","time":131.611773692,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":131.611778583,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+{"stream_name":"stderr","time":131.611793949,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+{"stream_name":"stderr","time":131.611797988,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+{"stream_name":"stderr","time":131.611801771,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+{"stream_name":"stderr","time":131.611806117,"data":"    raise error\n"}
+{"stream_name":"stderr","time":131.611811433,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+{"stream_name":"stderr","time":131.611824965,"data":"---------------------------------------------------------------------------\n"}
+{"stream_name":"stderr","time":131.611827601,"data":"Exception encountered at \"In [1]\":\n"}
+{"stream_name":"stderr","time":131.611830305,"data":"---------------------------------------------------------------------------\n"}
+{"stream_name":"stderr","time":131.611832892,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+{"stream_name":"stderr","time":131.611835441,"data":"/tmp/ipykernel_23/850781308.py in <cell line: 0>()\n"}
+{"stream_name":"stderr","time":131.611838201,"data":"     12 if subprocess.check_output([\"git\",\"-C\",str(root),\"rev-parse\",\"HEAD\"],text=True).strip()!=SOURCE:raise RuntimeError(\"Source identity mismatch\")\n"}
+{"stream_name":"stderr","time":131.61184142,"data":"     13 env=dict(os.environ,PYTHONPATH=str(root/\"src\"),PYTHONUNBUFFERED=\"1\",PIXEL_NOTEBOOK_START=str(start))\n"}
+{"stream_name":"stderr","time":131.611844451,"data":"---> 14 subprocess.run([sys.executable,\"-u\",str(root/\"experiments/pixel2/guarded_foundation_v4_runner.py\"),\"--output\",\"/kaggle/working/pixel2-qualification\",\"--seconds\",\"28560\"],cwd=root,env=env,check=True,timeout=max(1,int(28730-(time.monotonic()-start))))\n"}
+{"stream_name":"stderr","time":131.611847888,"data":"\n"}
+{"stream_name":"stderr","time":131.611850742,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+{"stream_name":"stderr","time":131.611853523,"data":"    576         retcode = process.poll()\n"}
+{"stream_name":"stderr","time":131.61185604,"data":"    577         if check and retcode:\n"}
+{"stream_name":"stderr","time":131.611858596,"data":"--> 578             raise CalledProcessError(retcode, process.args,\n"}
+{"stream_name":"stderr","time":131.61186121,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+{"stream_name":"stderr","time":131.611864733,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+{"stream_name":"stderr","time":131.611867375,"data":"\n"}
+{"stream_name":"stderr","time":131.611869987,"data":"CalledProcessError: Command '['/usr/bin/python3', '-u', '/tmp/pixel2-qualification-source/experiments/pixel2/guarded_foundation_v4_runner.py', '--output', '/kaggle/working/pixel2-qualification', '--seconds', '28560']' returned non-zero exit status 1.\n"}
+{"stream_name":"stderr","time":131.611872903,"data":"\n"}
+{"stream_name":"stderr","time":133.866254179,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+{"stream_name":"stderr","time":133.866281603,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+{"stream_name":"stderr","time":134.020089007,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+{"stream_name":"stderr","time":134.020116343,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+{"stream_name":"stderr","time":134.780046786,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+{"stream_name":"stderr","time":134.855055244,"data":"[NbConvertApp] Writing 12328 bytes to __notebook__.ipynb\n"}
+{"stream_name":"stderr","time":137.368505124,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+{"stream_name":"stderr","time":137.865349228,"data":"[NbConvertApp] Writing 290102 bytes to __results__.html\n"}
