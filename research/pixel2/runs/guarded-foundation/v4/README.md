@@ -7,3 +7,7 @@ Independently verify V18 remote dataset version6 step12125 and archived quality/
 ## Submission
 
 Kaggle accepted kernel150752625 version19; status not yet reported. Canonical notebook matches submitted code. CI48511186887 passed, PR26 merged. GPU allocation, preferred-parent re-verification and flat publication timing pending. No claim of eight-hour completion.
+
+## V19 cancellation
+
+Provider CANCEL_ACKNOWLEDGED; user reports stopped while queued. GPU quota unchanged at 64574.289370500s used. Evidence dataset absence not independently checked. Exact same notebook retried as V20.
