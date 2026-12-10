@@ -1,3 +1,7 @@
 # V25 corrected parent recovery retry
 
 Owner authorized restart after V24 cancelled. Source 150d15c89d711e5bf42d3fdd6bafedafd23f85dc; CPU CI48525527870 passed. Same corrected notebook accepted by Kaggle as version25, status not yet reported. Eight-hour requested cap, dual T4 requested, <=900s verified releases. Preferred step12125 and fallback step12062. No training configuration changes. V24 no logs, quota unchanged. Evidence dataset lookup denied, absence not independently verified. Actual GPU allocation and checkpoint recovery pending.
+
+## Terminal outcome
+
+Kaggle ERROR, GPU quota delta2051.45s. V18 step12125 fully reverified. 260 updates,938195 supervised tokens,345.987s training, zero numerical retries. All three exact iterator replay checks passed. Four flat releases all full-byte verified, max gap641.459s. Accepted step12296 dataset14236111 v3, SHA8e7ca80515657b3b257de37c2777aebb35c98d5fbe2eae7e032f6cc2e88308b9,616639 new tokens. Rejected diagnostic step12385 v4 SHA326a3164d03bb04dfe95226b7205fce7377a0fcf57b4cb3a6baab4e5f7c6fbe4. Sole failed legacy Flash QA PPL baseline13.652838, current16.561666, ratio1.213 vs allowed1.2; expanded 256 QA panel passes both modes. No crash, no eight-hour completion. Retain accepted parent; investigate disagreement between QA evaluations and do not silently change thresholds. No new launch. Raw provider logs (duplicates retained, sensitive URLs redacted) split into numbered files.

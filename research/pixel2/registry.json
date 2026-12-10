@@ -579,9 +579,9 @@
       "id": "guarded-foundation-v4-retry-v25",
       "experiment": "Eight-hour V18 continuation after parent envelope repair (cancelled retry)",
       "version": 25,
-      "status": "SUBMITTED / PROVIDER STATUS NOT REPORTED",
+      "status": "ERROR / EXACT RECOVERY AND FLAT RELEASE PASS / LEGACY FLASH QA PPL GATE FAIL",
       "evidence": "research/pixel2/runs/guarded-foundation/v4-retry-v25/README.md",
-      "notes": "Owner authorized restart. Exact same corrected V24 source 150d15c89d711e5bf42d3fdd6bafedafd23f85dc, CPU CI48525527870 passed. No new defect evidenced by cancellation. Preferred step12125, fallback step12062, 28800s cap, <=900s verification. GPU and recovery unverified."
+      "notes": "Owner authorized restart. Exact same corrected V24 source 150d15c89d711e5bf42d3fdd6bafedafd23f85dc, CPU CI48525527870 passed. No new defect evidenced by cancellation. Preferred step12125, fallback step12062, 28800s cap, <=900s verification. GPU and recovery unverified. V25 recovered V18 step12125 with full bytes. 260 updates,938195 tokens, all three replay checks and four releases passed <=900s. Quality-passing accepted step12296 v3 (616639 tokens); step12385 v4 rejected diagnostic, sole failure legacy Flash QA PPL 16.5617 vs13.6528 baseline and16.3834 limit. Expanded panel both pass, zero numerical retries. No new run."
     }
   ]
 }
