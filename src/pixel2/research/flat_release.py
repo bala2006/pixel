@@ -2,7 +2,7 @@
 Avoid Kaggle's nested archive extraction/ingestion path. Binary envelopes prevent
 archive sniffing; all evidence and checkpoint parts are independently verified.
 """
-import hashlib,io,json,os,shutil,subprocess,tarfile,time
+import gzip,hashlib,io,json,os,shutil,subprocess,tarfile,time
 from pathlib import Path
 from pixel2.research.recorder import atomic_json
 from pixel2.research.qualification_release import digest,remaining,INTERVAL
@@ -39,7 +39,7 @@ def snapshot(root,stage,seq,parent,checkpoint=None,part_bytes=PART_BYTES):
     # individually ingested members on every version.
     with archive.open("wb") as stream:
         stream.write(HEADER)
-        with tarfile.open(fileobj=stream,mode="w|gz",compresslevel=3) as tf:
+        with gzip.GzipFile(fileobj=stream,mode="wb",compresslevel=3,mtime=0) as compressed, tarfile.open(fileobj=compressed,mode="w|") as tf:
             for p in sorted(root.rglob("*")):
                 if not p.is_file() or p.is_symlink() or p.suffix==".pt" or p.name.endswith(".tmp"):continue
                 n="evidence/"+p.relative_to(root).as_posix()
